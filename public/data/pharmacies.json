@@ -1,0 +1,5110 @@
+{
+ "meta": {
+  "title": "دليل صيدليات طبرق",
+  "city": "طبرق، ليبيا",
+  "verified_on": "2026-12-23",
+  "generated_by": "azzubair.ly",
+  "count": 149,
+  "archived_count": 3,
+  "with_phone": 63,
+  "with_mobile": 62,
+  "with_whatsapp": 62,
+  "with_facebook": 31,
+  "with_google_rating": 94,
+  "directory_only": 7,
+  "from_facebook_posts": 1,
+  "areas": {
+   "غير مذكور": 100,
+   "حي الحدائق": 4,
+   "حي الزهور": 4,
+   "الطريق الدائري": 3,
+   "حي الحرية": 3,
+   "حي الشعبية": 3,
+   "شارع عمر المختار": 3,
+   "طريق 2000": 3,
+   "السنينات": 2,
+   "حي التسليح": 2,
+   "حي الخليج": 2,
+   "حي القدس": 2,
+   "حي المختار": 2,
+   "حي النصر": 2,
+   "شارع النصر": 2,
+   "البردي": 1,
+   "الحامية": 1,
+   "القاعدة البحرية": 1,
+   "المصطبة": 1,
+   "المطار القديم": 1,
+   "باب درنة": 1,
+   "حي إشبيليا": 1,
+   "حي الأندلس": 1,
+   "سوق العجاج": 1,
+   "طريق أمساعد": 1,
+   "طريق المطار": 1,
+   "مجمع دربن": 1
+  },
+  "source_mentions": {
+   "google_maps": 141,
+   "facebook_directory": 21,
+   "facebook_page": 24,
+   "facebook_post": 3,
+   "business_directory": 2
+  },
+  "methodology": {
+   "discovery": "بحث Google Maps بعبارات عربية وإنجليزية عن الصيدليات داخل نطاق طبرق، ثم تدقيق النتائج يدويًا لاستبعاد المراكز البيطرية وشركات الاستيراد والكليات والمواقع خارج المدينة، وإضافة سجلات موثقة من صفحات ومنشورات فيسبوك العامة.",
+   "enrichment": "مقارنة مع صفحات فيسبوك الرسمية وصفحات فيسبوك المرآة في salons10.com وbusinesses10.com وshops1000.com لاستخراج أرقام الهواتف والعناوين وروابط الصفحات الرسمية، مع اعتماد الرقم المعروض على الصفحة الرسمية عند اختلافه عن Google Maps.",
+   "ratings": "تقييمات الزوار محسوبة من أربعة معايير رقمية فقط (1 إلى 5) وتُحفظ في قاعدة بيانات المشروع؛ لا نصوص أو تعليقات.",
+   "caveats": "الأرقام والعناوين كما ظهرت في المصادر بتاريخ التحقق؛ قد تتغير. لم تُدرج أرقام مشتقة من معرّفات الصفحات أو أرقام حجز غير مؤكدة. روابط واتساب تُفتح للأرقام الجوالة وتتوقف فعاليتها على تسجيل الرقم في واتساب.",
+   "archiving": "تُستبعد من القائمة النشطة الصيدليات التي مضى على آخر نشاط موثق لها على وسائل التواصل الاجتماعي أكثر من سنتين، أو التي لم تعد صفحاتها متاحة، وتُحفظ في ملف الأرشيف مع سبب الأرشفة وتاريخه."
+  },
+  "excluded_candidates": 23,
+  "merged_duplicates": 1
+ },
+ "pharmacies": [
+  {
+   "id": "ph-4e228768",
+   "name": "صيدلية أبان",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.0908,
+   "lng": 23.966705,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A3%D8%A8%D8%A7%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJJxtrHAADfhQRlmgzF3xKC7I",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJJxtrHAADfhQRlmgzF3xKC7I",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-a3f4edb3",
+   "name": "صيدلية آبان 2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "داخل مركز آبان، جنب الضمان الاجتماعي، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0925041777",
+     "intl": "+218925041777",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/370334516156692",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A2%D8%A8%D8%A7%D9%86%202%20%D8%AF%D8%A7%D8%AE%D9%84%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A2%D8%A8%D8%A7%D9%86%D8%8C%20%D8%AC%D9%86%D8%A8%20%D8%A7%D9%84%D8%B6%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/370334516156692/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A2%D8%A8%D8%A7%D9%86-2",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/370334516156692",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0925041777 منشور على الصفحة كرقم واتساب للتوصيل.",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-611f7519",
+   "name": "صيدلية ابن سينا",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.08378,
+   "lng": 23.980479,
+   "phones": [
+    {
+     "local": "0928719369",
+     "intl": "+218928719369",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D8%A8%D9%86%20%D8%B3%D9%8A%D9%86%D8%A7%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ8-6ishkDfhQRoP8O50oIDsQ",
+   "google_rating": 4.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ8-6ishkDfhQRoP8O50oIDsQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-6f02c5f6",
+   "name": "صيدلية أتلانتس",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.077781,
+   "lng": 23.940112,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A3%D8%AA%D9%84%D8%A7%D9%86%D8%AA%D8%B3%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJJQm8UyEdfhQR-kOrvWuJJx8",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJJQm8UyEdfhQR-kOrvWuJJx8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-b1d228b3",
+   "name": "صيدلية الأجيال",
+   "aliases": [],
+   "area": "حي الحرية",
+   "address": "حي الحرية، خلف مركز طبرق الطبي، طبرق",
+   "lat": 32.072967,
+   "lng": 23.931809,
+   "phones": [
+    {
+     "local": "0920615029",
+     "intl": "+218920615029",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/profile.php?id=100076449647037",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0729672,23.9318094",
+   "google_place_id": "ChIJof5k3pcdfhQR__FosTOJn8I",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJof5k3pcdfhQR__FosTOJn8I",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/profile.php?id=100076449647037",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0920615029 والعنوان من صفحة «صيدلية الأجيال طبرق»؛ سجل Google Maps كان يحمل 0922633089 وعنوان شارع عمر المختار.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-84d4cf5a",
+   "name": "صيدلية الأحمدي",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.080681,
+   "lng": 23.93295,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%AF%D9%8A%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ0fpg4ZUdfhQRWKA6O5GyV3A",
+   "google_rating": 3.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ0fpg4ZUdfhQRWKA6O5GyV3A",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-10c7048a",
+   "name": "صيدلية الإخاء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.094405,
+   "lng": 23.963465,
+   "phones": [
+    {
+     "local": "0922119236",
+     "intl": "+218922119236",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D8%A7%D8%A1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJjfe2M_IDfhQRaNH5iJlaz-I",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJjfe2M_IDfhQRaNH5iJlaz-I",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3a5bcf9e",
+   "name": "صيدلية الإسراء",
+   "aliases": [],
+   "area": "القاعدة البحرية",
+   "address": "القاعدة البحرية، طبرق",
+   "lat": 32.078961,
+   "lng": 23.984203,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0789605,23.9842029",
+   "google_place_id": "ChIJ-fYiOY8DfhQRK0GZVmAMcQU",
+   "google_rating": 4.3,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ-fYiOY8DfhQRK0GZVmAMcQU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-abe702f6",
+   "name": "صيدلية آسيا",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع مديرية الأمن، طبرق",
+   "lat": 32.087773,
+   "lng": 23.981621,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.087773399999996,23.9816213",
+   "google_place_id": "ChIJ8Q1fxh4DfhQRhx9AzSsaBVk",
+   "google_rating": 3.5,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ8Q1fxh4DfhQRhx9AzSsaBVk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-9af4c908",
+   "name": "صيدلية إشبيليا",
+   "aliases": [],
+   "area": "حي الزهور",
+   "address": "مقابل جزيرة المظاليم (جزيرة الزهور)، بجوار مجمع الخيرات الغذائي، طبرق",
+   "lat": 32.074241,
+   "lng": 23.918223,
+   "phones": [
+    {
+     "local": "0927821427",
+     "intl": "+218927821427",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/106789952072485",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0742411,23.9182226",
+   "google_place_id": "ChIJKS-L-X4dfhQRzP8LgnvKvbE",
+   "google_rating": 4.3,
+   "google_reviews": 13,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJKS-L-X4dfhQRzP8LgnvKvbE",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/106789952072485/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%80%D9%80%D8%A9-%D8%A5%D8%B4%D8%A8%D9%8A%D9%84%D9%8A%D9%80%D8%A7-%D8%B7%D8%A8%D9%80%D8%B1%D9%82",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/106789952072485",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "المنشور يذكر فرعين: الرقم 0927821427 للفرع الرئيسي و0923914356 لفرع رابعة؛ رُبط الرقم الثاني بسجل Google «إشبيليا 2».",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-91ef1ebb",
+   "name": "صيدلية إشبيليا 2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.075032,
+   "lng": 23.937391,
+   "phones": [
+    {
+     "local": "0923914356",
+     "intl": "+218923914356",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A5%D8%B4%D8%A8%D9%8A%D9%84%D9%8A%D8%A7%202%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJJW-ZcwAdfhQR5v8A1JudcUU",
+   "google_rating": 3.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJJW-ZcwAdfhQR5v8A1JudcUU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c5db9894",
+   "name": "صيدلية الأصيل",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.084796,
+   "lng": 23.976394,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%8A%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJA67TR6UDfhQR2m7iG2sfH0s",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJA67TR6UDfhQR2m7iG2sfH0s",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-729cb478",
+   "name": "صيدلية الأطباء",
+   "aliases": [],
+   "area": "حي الحرية",
+   "address": "حي الحرية، طبرق",
+   "lat": 32.073602,
+   "lng": 23.946378,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0736018,23.9463775",
+   "google_place_id": "ChIJXw72BwAdfhQRqgUvjy9BgVI",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJXw72BwAdfhQRqgUvjy9BgVI",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/109696965238606/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1-%D8%B7%D8%A8%D8%B1%D9%82",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-12b9e76e",
+   "name": "صيدلية أفريقيا",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.09059,
+   "lng": 23.961637,
+   "phones": [
+    {
+     "local": "0942377266",
+     "intl": "+218942377266",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJraA_zy4DfhQRom4Q_sk6MSw",
+   "google_rating": 3.7,
+   "google_reviews": 18,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJraA_zy4DfhQRom4Q_sk6MSw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c7414521",
+   "name": "صيدلية أفريقيا 2، الفرع الثاني",
+   "aliases": [],
+   "area": "حي الشعبية",
+   "address": "شعبية الجيش، جوار مسجد السنينات، طبرق",
+   "lat": 32.0902,
+   "lng": 23.959877,
+   "phones": [
+    {
+     "local": "0915426733",
+     "intl": "+218915426733",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/AfricaPharmacy2",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0902001,23.959877",
+   "google_place_id": "ChIJg51rLqwDfhQRdnspEVBWTY0",
+   "google_rating": 4.7,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJg51rLqwDfhQRdnspEVBWTY0",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/AfricaPharmacy2",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0915426733 هو المعروض على صفحة الصيدلية؛ سجل Google Maps كان يحمل 0913560673.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bccf4fe1",
+   "name": "صيدلية الأفضل",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.060743,
+   "lng": 23.949689,
+   "phones": [
+    {
+     "local": "0917728899",
+     "intl": "+218917728899",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/share/1L3oxvG2pP/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%81%D8%B6%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJG_QxUgAdfhQRKxJx4Ij0A0o",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJG_QxUgAdfhQRKxJx4Ij0A0o",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-2f0ff959",
+   "name": "صيدلية أكسجين O2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.081698,
+   "lng": 23.958933,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A3%D9%83%D8%B3%D8%AC%D9%8A%D9%86%20O2%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJBfeJTQADfhQRNbLDsNFBGbg",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJBfeJTQADfhQRNbLDsNFBGbg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-8278953f",
+   "name": "صيدلية أكسفورد",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مقابل محطة شل عز الدين، طبرق",
+   "lat": 32.069136,
+   "lng": 23.962907,
+   "phones": [],
+   "facebook": "https://www.facebook.com/oxford006",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.069136,23.962907299999998",
+   "google_place_id": "ChIJ1-ZBGwADfhQRINg4Yo5IN4E",
+   "google_rating": 5,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1-ZBGwADfhQRINg4Yo5IN4E",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-1a763775",
+   "name": "صيدلية إكليل الجبل",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "أمام شركة الجبل، طبرق",
+   "lat": 32.082141,
+   "lng": 23.934456,
+   "phones": [
+    {
+     "local": "0920815104",
+     "intl": "+218920815104",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0821408,23.9344561",
+   "google_place_id": "ChIJawNxXAAdfhQRnYw69hs8Wds",
+   "google_rating": 4.5,
+   "google_reviews": 8,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJawNxXAAdfhQRnYw69hs8Wds",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-859045f6",
+   "name": "صيدلية الألاء",
+   "aliases": [],
+   "area": "حي الشعبية",
+   "address": "شعبية الجيش، طبرق",
+   "lat": 32.091747,
+   "lng": 23.950964,
+   "phones": [
+    {
+     "local": "0922354073",
+     "intl": "+218922354073",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    },
+    {
+     "local": "0919662631",
+     "intl": "+218919662631",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/184720084716200",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0917473,23.9509635",
+   "google_place_id": "ChIJV8eRCH4dfhQR3vxdU0NUqs8",
+   "google_rating": 5,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJV8eRCH4dfhQR3vxdU0NUqs8",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/184720084716200",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (businesses10.com)",
+     "url": "https://www.businesses10.com/LY/Tobruk/184720084716200/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0919662631 منشور على الصفحة كرقم واتساب؛ ورقم 0922354073 من Google Maps.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-460e5497",
+   "name": "صيدلية الامتياز",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.075324,
+   "lng": 23.903351,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D9%8A%D8%A7%D8%B2%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ7-obFgAdfhQRTT9He3itGfo",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ7-obFgAdfhQRTT9He3itGfo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-8eee6469",
+   "name": "صيدلية الأمل",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.083307,
+   "lng": 23.970806,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJu63U2yQDfhQREaboU5ASMgA",
+   "google_rating": 4.2,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJu63U2yQDfhQREaboU5ASMgA",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-525e8e1f",
+   "name": "صيدلية الأمة",
+   "aliases": [
+    "ALOMA Pharmacy"
+   ],
+   "area": "الطريق الدائري",
+   "address": "الطريق الدائري، طبرق",
+   "lat": 32.078263,
+   "lng": 23.928973,
+   "phones": [
+    {
+     "local": "0928709670",
+     "intl": "+218928709670",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0782628,23.928973199999998",
+   "google_place_id": "ChIJzQQRqysdfhQRZbReubvfbXo",
+   "google_rating": 5,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJzQQRqysdfhQRZbReubvfbXo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d2c4eb0f",
+   "name": "صيدلية الأندلس",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.095162,
+   "lng": 23.96855,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D8%AF%D9%84%D8%B3%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ_0sRXwADfhQRcnlN_dICCw0",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ_0sRXwADfhQRcnlN_dICCw0",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3501cf1e",
+   "name": "صيدلية الأنفال",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.08712,
+   "lng": 23.971811,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJAa_1CQADfhQRz9xhI2-9qM0",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJAa_1CQADfhQRz9xhI2-9qM0",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4c9afb77",
+   "name": "صيدلية أنوار الخليج",
+   "aliases": [],
+   "area": "حي الخليج",
+   "address": "حي الخليج، مقابل مول إشبيليا، طبرق",
+   "lat": 32.070341,
+   "lng": 23.962938,
+   "phones": [
+    {
+     "local": "0918895888",
+     "intl": "+218918895888",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0703408,23.9629385",
+   "google_place_id": "ChIJX9v2_3QDfhQRNrDXxOM0vww",
+   "google_rating": 4.3,
+   "google_reviews": 10,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJX9v2_3QDfhQRNrDXxOM0vww",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-74db0c8e",
+   "name": "صيدلية انوال",
+   "aliases": [],
+   "area": "حي الحدائق",
+   "address": "الحدائق، طبرق",
+   "lat": 32.089635,
+   "lng": 23.906901,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0896346,23.906900999999998",
+   "google_place_id": "ChIJSQDZDkwdfhQR2gZ6l1UiWwk",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJSQDZDkwdfhQR2gZ6l1UiWwk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e1ed6f9b",
+   "name": "صيدلية أوركيدا",
+   "aliases": [
+    "Orcida Pharmacy"
+   ],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.094957,
+   "lng": 23.9606,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A3%D9%88%D8%B1%D9%83%D9%8A%D8%AF%D8%A7%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJAcu8kykDfhQRTorJ_F6VlpA",
+   "google_rating": 4.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJAcu8kykDfhQRTorJ_F6VlpA",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4dec79ab",
+   "name": "صيدلية الأوركيدة",
+   "aliases": [
+    "Orchedia Pharmacy"
+   ],
+   "area": "حي الأندلس",
+   "address": "حي الأندلس، طبرق",
+   "lat": 32.068182,
+   "lng": 23.94174,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0681824,23.941740499999998",
+   "google_place_id": "ChIJ_____68cfhQR7b6KFD2hX3A",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ_____68cfhQR7b6KFD2hX3A",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e6c18a22",
+   "name": "صيدلية أوميقا",
+   "aliases": [
+    "Omega Pharmacy"
+   ],
+   "area": "حي النصر",
+   "address": "حي النصر، شارع الشهيد عبدالفتاح يونس، بجوار مسجد أم القرى، طبرق",
+   "lat": 32.065723,
+   "lng": 23.939649,
+   "phones": [
+    {
+     "local": "0927771066",
+     "intl": "+218927771066",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/156955890841057",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.065723399999996,23.939649499999998",
+   "google_place_id": "ChIJCWY6RAAdfhQRluAmdaq2qsk",
+   "google_rating": 2.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJCWY6RAAdfhQRluAmdaq2qsk",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/156955890841057/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%88%D9%85%D9%8A%D9%82%D8%A7-%D8%B7%D8%A8%D8%B1%D9%82-Omega-pharmacy",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/156955890841057",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-66341918",
+   "name": "صيدلية آيات الشفاء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.076301,
+   "lng": 23.91726,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A2%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJe8egXwAdfhQRf2qnvpi517c",
+   "google_rating": 4,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJe8egXwAdfhQRf2qnvpi517c",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-7a417d36",
+   "name": "صيدلية إيمان",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.082836,
+   "lng": 23.945455,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1ePGBAAdfhQR1qeTa2ePHmE",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1ePGBAAdfhQR1qeTa2ePHmE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-54151fe8",
+   "name": "صيدلية آية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.083785,
+   "lng": 23.907518,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A2%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJuQOkBwAdfhQR67kT5tNtbFQ",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJuQOkBwAdfhQR67kT5tNtbFQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-7d24915f",
+   "name": "صيدلية باب السلام",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.090494,
+   "lng": 23.970803,
+   "phones": [
+    {
+     "local": "0918880447",
+     "intl": "+218918880447",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/babalsalampharmcy/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJEfegbb4DfhQRreNue1NbEQE",
+   "google_rating": 3.9,
+   "google_reviews": 12,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJEfegbb4DfhQRreNue1NbEQE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-df234f77",
+   "name": "صيدلية باب السلام 2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.070961,
+   "lng": 23.929603,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%202%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ9RAUWAAdfhQRiqxoObmEhZM",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ9RAUWAAdfhQRiqxoObmEhZM",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-1480c8fd",
+   "name": "صيدلية باب المدينة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.079949,
+   "lng": 23.97592,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJidHFYCMDfhQR_InSKteskbs",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJidHFYCMDfhQR_InSKteskbs",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-75d9b77b",
+   "name": "صيدلية باب درنة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.090245,
+   "lng": 23.965731,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D8%A8%20%D8%AF%D8%B1%D9%86%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1Q3LxY8DfhQRLFRxIl9Y1qs",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1Q3LxY8DfhQRLFRxIl9Y1qs",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bc6cc9ea",
+   "name": "صيدلية البراء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.08524,
+   "lng": 23.963558,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%A1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJW6uKUAADfhQRprXZIkdcjAw",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJW6uKUAADfhQRprXZIkdcjAw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3c20cf3c",
+   "name": "صيدلية البلسم",
+   "aliases": [
+    "Albalsam Pharmacy"
+   ],
+   "area": "حي النصر",
+   "address": "حي النصر، طبرق",
+   "lat": 32.066327,
+   "lng": 23.94602,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0663273,23.946020299999997",
+   "google_place_id": "ChIJ4ZwLKxEdfhQRjoeyw3rPwps",
+   "google_rating": 4.3,
+   "google_reviews": 7,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ4ZwLKxEdfhQRjoeyw3rPwps",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-deb11c4c",
+   "name": "صيدلية بوهديمه",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.082951,
+   "lng": 23.957217,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D9%88%D9%87%D8%AF%D9%8A%D9%85%D9%87%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJz2P7pDMDfhQRJ2sPdFOdHFY",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJz2P7pDMDfhQRJ2sPdFOdHFY",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-f2daaaf4",
+   "name": "صيدلية بيان",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.086552,
+   "lng": 23.970949,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ2W7lYwADfhQRD7o2sMvyUX4",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ2W7lYwADfhQRD7o2sMvyUX4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-8fbcb601",
+   "name": "صيدلية بيروت",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.088984,
+   "lng": 23.949268,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%B1%D9%88%D8%AA%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJhymETRYdfhQRVznHMKO19f4",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJhymETRYdfhQRVznHMKO19f4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e16d2e1b",
+   "name": "صيدلية البيلسان",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "الشارع الرئيسي، طبرق",
+   "lat": 32.076458,
+   "lng": 23.929257,
+   "phones": [
+    {
+     "local": "0923981908",
+     "intl": "+218923981908",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0764576,23.9292572",
+   "google_place_id": "ChIJ5UXQ_9YdfhQRHaSS2tQNrOY",
+   "google_rating": 5,
+   "google_reviews": 6,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ5UXQ_9YdfhQRHaSS2tQNrOY",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e4b32d51",
+   "name": "صيدلية تبارك",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.080712,
+   "lng": 23.972873,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AA%D8%A8%D8%A7%D8%B1%D9%83%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ4_ijGwADfhQRulFLS-CbddQ",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ4_ijGwADfhQRulFLS-CbddQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4aaf8b84",
+   "name": "صيدلية التحكم",
+   "aliases": [],
+   "area": "شارع النصر",
+   "address": "شارع النصر، طبرق",
+   "lat": 32.05735,
+   "lng": 23.959034,
+   "phones": [
+    {
+     "local": "0920111055",
+     "intl": "+218920111055",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/share/1XLqngGHDh/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0573501,23.959034199999998",
+   "google_place_id": "ChIJ8_9ZZwADfhQRkM7yf9JxCd8",
+   "google_rating": 3.7,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ8_9ZZwADfhQRkM7yf9JxCd8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-63648619",
+   "name": "صيدلية التوفيق",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.042133,
+   "lng": 23.96202,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJU1Pf_6MFfhQRnrSc_4nRclg",
+   "google_rating": 4.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJU1Pf_6MFfhQRnrSc_4nRclg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-1ddd9064",
+   "name": "صيدلية الثقة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.072881,
+   "lng": 23.934308,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AB%D9%82%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ3bNI22IdfhQRVKMVyfQM-Jg",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ3bNI22IdfhQRVKMVyfQM-Jg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bb201fd7",
+   "name": "صيدلية جدة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.087195,
+   "lng": 23.972338,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AC%D8%AF%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJR2fBZwADfhQR4oQg0NrZzd8",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJR2fBZwADfhQR4oQg0NrZzd8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-9f64829c",
+   "name": "صيدلية جلفار",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.050576,
+   "lng": 23.961609,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AC%D9%84%D9%81%D8%A7%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJM_eNbwAFfhQR-z8eEoIfjvQ",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJM_eNbwAFfhQR-z8eEoIfjvQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c0eae86b",
+   "name": "صيدلية الجمهورية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.081646,
+   "lng": 23.973626,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJga84O0wDfhQRUMMLsHpngXg",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJga84O0wDfhQRUMMLsHpngXg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-b1c002fd",
+   "name": "صيدلية الجميع",
+   "aliases": [],
+   "area": "حي المختار",
+   "address": "حي المختار، مقابل مدخل سوق العرب، طبرق",
+   "lat": 32.090527,
+   "lng": 23.944248,
+   "phones": [
+    {
+     "local": "0943339568",
+     "intl": "+218943339568",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/2424126464328401",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0905274,23.9442481",
+   "google_place_id": "ChIJQcYkjYodfhQRt1rzp-g08A4",
+   "google_rating": 4.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJQcYkjYodfhQRt1rzp-g08A4",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/2424126464328401",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الهاتف منشور على صفحة الصيدلية وفي دليل فيسبوك، ومطابق لبيانات Google Maps.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-1e0d7d90",
+   "name": "صيدلية الحرمين",
+   "aliases": [
+    "صيدليتي"
+   ],
+   "area": "حي الشعبية",
+   "address": "حي الشعبية، مقابل مدرسة أم المؤمنين، طبرق",
+   "lat": 32.091488,
+   "lng": 23.953758,
+   "phones": [
+    {
+     "local": "0925803938",
+     "intl": "+218925803938",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/ALHARMIN.PHARMACY",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0914882,23.953758399999998",
+   "google_place_id": "ChIJAQAAALAcfhQRULRlFalBssA",
+   "google_rating": 4.6,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJAQAAALAcfhQRULRlFalBssA",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com) باسم «صيدليتي»",
+     "url": "https://www.salons10.com/LY/Tobruk/223234014876541/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%AA%D9%8A",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "دليل فيسبوك باسم «صيدليتي» في العنوان نفسه، ورقمه 0925803938 مطابق لرقم Google، وصفحته تشير إلى ALHARMIN.PHARMACY.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d770663f",
+   "name": "صيدلية الحسن",
+   "aliases": [],
+   "area": "باب درنة",
+   "address": "باب درنة، مقابل سلتي ماركت، طبرق",
+   "lat": 32.09038,
+   "lng": 23.968137,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0903799,23.968136899999998",
+   "google_place_id": "ChIJUSBcoRMDfhQRjijJt2qgVAs",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJUSBcoRMDfhQRjijJt2qgVAs",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-5d10996b",
+   "name": "صيدلية الحكمة خليفة أغريبيل",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.086383,
+   "lng": 23.936418,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%AE%D9%84%D9%8A%D9%81%D8%A9%20%D8%A3%D8%BA%D8%B1%D9%8A%D8%A8%D9%8A%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJlQhml44dfhQRMw4DmHJIIQQ",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJlQhml44dfhQRMw4DmHJIIQQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-069ecdb8",
+   "name": "صيدلية الحياة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مركز طبرق الطبي، المدخل الغربي، طبرق",
+   "lat": 32.07754,
+   "lng": 23.939094,
+   "phones": [
+    {
+     "local": "0923008254",
+     "intl": "+218923008254",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0775396,23.9390936",
+   "google_place_id": "ChIJFb1wWbgcfhQRL5pDQ40Rsek",
+   "google_rating": 4,
+   "google_reviews": 8,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJFb1wWbgcfhQRL5pDQ40Rsek",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-14a00b55",
+   "name": "صيدلية الخليج",
+   "aliases": [],
+   "area": "حي الخليج",
+   "address": "حي الخليج، طبرق",
+   "lat": 32.073431,
+   "lng": 23.967214,
+   "phones": [
+    {
+     "local": "0627501368",
+     "intl": "+218627501368",
+     "kind": "landline",
+     "whatsapp": false,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0734315,23.9672143",
+   "google_place_id": "ChIJxf2Wl-sDfhQRoCsfXotR4zk",
+   "google_rating": 4.5,
+   "google_reviews": 11,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJxf2Wl-sDfhQRoCsfXotR4zk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ed2d7dbf",
+   "name": "صيدلية الخوارزمي",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.083953,
+   "lng": 23.947686,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJR9pdp84cfhQRJy3uqqe8oeg",
+   "google_rating": 3.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJR9pdp84cfhQRJy3uqqe8oeg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-b6d72199",
+   "name": "صيدلية الخير، الفرع الأول",
+   "aliases": [
+    "صيدلية الخير/الفرع1"
+   ],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.087359,
+   "lng": 23.983484,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C%20%D8%A7%D9%84%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJj9Y0bgADfhQRgYx4SmTp_1M",
+   "google_rating": 3,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJj9Y0bgADfhQRgYx4SmTp_1M",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-0d91d155",
+   "name": "صيدلية دار الدواء",
+   "aliases": [],
+   "area": "حي القدس",
+   "address": "حي القدس، طبرق",
+   "lat": 32.077907,
+   "lng": 23.940714,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0779073,23.940713799999997",
+   "google_place_id": "ChIJD9thSgAdfhQRW84_JDDnL7c",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJD9thSgAdfhQRW84_JDDnL7c",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c1838621",
+   "name": "صيدلية دار الدواء",
+   "aliases": [],
+   "area": "حي القدس",
+   "address": "حي القدس، طبرق",
+   "lat": 32.086746,
+   "lng": 23.904559,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0867463,23.904559499999998",
+   "google_place_id": "ChIJsU44EAAdfhQRiHVNSexdg70",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJsU44EAAdfhQRiHVNSexdg70",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-7490479b",
+   "name": "صيدلية دار الشفاء",
+   "aliases": [],
+   "area": "شارع عمر المختار",
+   "address": "شارع عمر المختار، طبرق",
+   "lat": 32.076858,
+   "lng": 23.963577,
+   "phones": [
+    {
+     "local": "0921479917",
+     "intl": "+218921479917",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/100105715130852",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0768583,23.963576999999997",
+   "google_place_id": "ChIJXQWklhYDfhQRuDdO_3B7QTU",
+   "google_rating": 4,
+   "google_reviews": 6,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJXQWklhYDfhQRuDdO_3B7QTU",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/100105715130852",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0921479917 منشور على الصفحة الرسمية باسم «صيدلية دار الشفاء الحديثة».",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e48e4faf",
+   "name": "صيدلية دار الشفاء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.082708,
+   "lng": 23.90806,
+   "phones": [
+    {
+     "local": "0916685914",
+     "intl": "+218916685914",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJC-dWuAYdfhQRJtsW8ABEOJs",
+   "google_rating": 4.6,
+   "google_reviews": 10,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJC-dWuAYdfhQRJtsW8ABEOJs",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-f46206a9",
+   "name": "صيدلية دار الشفاء 2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع الشهيد عبد الفتاح يونس، طبرق",
+   "lat": 32.070767,
+   "lng": 23.926087,
+   "phones": [
+    {
+     "local": "0945119716",
+     "intl": "+218945119716",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.070766899999995,23.9260868",
+   "google_place_id": "ChIJXSKrEgAdfhQRA3ECDzvG5lU",
+   "google_rating": 4.3,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJXSKrEgAdfhQRA3ECDzvG5lU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-f0674f2b",
+   "name": "صيدلية دبي",
+   "aliases": [],
+   "area": "طريق 2000",
+   "address": "مقابل معهد النفط، بداية طريق 2000، طبرق",
+   "lat": 32.080802,
+   "lng": 23.945103,
+   "phones": [
+    {
+     "local": "0910159786",
+     "intl": "+218910159786",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0808025,23.9451033",
+   "google_place_id": "ChIJLbTeyiEdfhQRY7c14CeDiZY",
+   "google_rating": 4.5,
+   "google_reviews": 11,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJLbTeyiEdfhQRY7c14CeDiZY",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-12ac88ac",
+   "name": "صيدلية دوائكم",
+   "aliases": [
+    "Dwaekom Pharmacy"
+   ],
+   "area": "حي الزهور",
+   "address": "حي الزهور، طبرق",
+   "lat": 32.076868,
+   "lng": 23.920879,
+   "phones": [
+    {
+     "local": "0911771991",
+     "intl": "+218911771991",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/Dawaikom/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0768677,23.920879199999998",
+   "google_place_id": "ChIJuX-6LY4dfhQRKSlDyBTqBLI",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJuX-6LY4dfhQRKSlDyBTqBLI",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/Dawaikom/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم 0911771991 والعنوان من صفحة «صيدلية دوائكم»؛ سجل Google Maps كان يحمل 0919560482.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-eda854e7",
+   "name": "صيدلية ذات الصوارى",
+   "aliases": [],
+   "area": "المطار القديم",
+   "address": "المطار القديم، مقابل محطة شل، طبرق",
+   "lat": 32.081096,
+   "lng": 23.985138,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0810958,23.985137599999998",
+   "google_place_id": "ChIJnQWtdRoDfhQRb1qYstl8an4",
+   "google_rating": 5,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJnQWtdRoDfhQRb1qYstl8an4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-7945744a",
+   "name": "صيدلية الرحمة",
+   "aliases": [],
+   "area": "حي الحرية",
+   "address": "عمارات الحرية، خلف مصرف التنمية، طبرق",
+   "lat": 32.079307,
+   "lng": 23.940503,
+   "phones": [
+    {
+     "local": "0922295010",
+     "intl": "+218922295010",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.079307199999995,23.9405026",
+   "google_place_id": "ChIJpW2y43sdfhQRfJs8Gkahk60",
+   "google_rating": 4.2,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJpW2y43sdfhQRfJs8Gkahk60",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-959ac0a6",
+   "name": "صيدلية ركاز",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.072126,
+   "lng": 23.964707,
+   "phones": [
+    {
+     "local": "0925581988",
+     "intl": "+218925581988",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B1%D9%83%D8%A7%D8%B2%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJG0cWuXMDfhQRsTrPftykqdg",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJG0cWuXMDfhQRsTrPftykqdg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-52b85aa5",
+   "name": "ريان",
+   "aliases": [],
+   "area": "حي الزهور",
+   "address": "حي الزهور، طبرق",
+   "lat": 32.083226,
+   "lng": 23.91889,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0832262,23.9188905",
+   "google_place_id": "ChIJOwpjz5kdfhQRZYnUx_L7-3U",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJOwpjz5kdfhQRZYnUx_L7-3U",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-269ebf8d",
+   "name": "صيدلية ريمان",
+   "aliases": [],
+   "area": "حي الزهور",
+   "address": "مدخل حي الزهور، طبرق",
+   "lat": 32.077907,
+   "lng": 23.940714,
+   "phones": [
+    {
+     "local": "0913847293",
+     "intl": "+218913847293",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0779073,23.940713799999997",
+   "google_place_id": "ChIJS0bHW_gdfhQRQrlcNMMcg1w",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJS0bHW_gdfhQRQrlcNMMcg1w",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "دُمج مع سجل Google Maps المكرر «صيدلية ريمان» (تصنيف طبيب) لتطابق الاسم والهاتف. سجل Google Maps مكرر بالاسم نفسه والهاتف نفسه (0913847293) وبإحداثيات مختلفة قليلًا",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d430736c",
+   "name": "صيدلية زمزم",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.087855,
+   "lng": 23.981415,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B2%D9%85%D8%B2%D9%85%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJdfjMaAADfhQRZv4ltrLbIhA",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJdfjMaAADfhQRZv4ltrLbIhA",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-5ec1ca87",
+   "name": "صيدلية زهرة الحدائق",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع ميشو، طبرق",
+   "lat": 32.080031,
+   "lng": 23.907634,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0800313,23.9076344",
+   "google_place_id": "ChIJUTBqU9sdfhQR45hN8da-hYU",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJUTBqU9sdfhQR45hN8da-hYU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ad38fbc1",
+   "name": "صيدلية سارة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.090208,
+   "lng": 23.969672,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ-YpAWwADfhQRXTMiZEDMtg4",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ-YpAWwADfhQRXTMiZEDMtg4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bbcebbaf",
+   "name": "صيدلية السراج",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.076294,
+   "lng": 23.952317,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D8%AC%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJSa3jEwAdfhQRccBXlaSk5JU",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJSa3jEwAdfhQRccBXlaSk5JU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e0d3bc55",
+   "name": "صيدلية سليم",
+   "aliases": [
+    "Salim Pharmacy"
+   ],
+   "area": "طريق المطار",
+   "address": "طريق المطار، طبرق",
+   "lat": 31.882093,
+   "lng": 23.919389,
+   "phones": [
+    {
+     "local": "0929010025",
+     "intl": "+218929010025",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=31.8820929,23.9193891",
+   "google_place_id": "ChIJsVdDmWETfhQRoEhKVks0Hn4",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJsVdDmWETfhQRoEhKVks0Hn4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-75405494",
+   "name": "صيدلية سيلار",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طريق الزقم، بعد مفترق مدرسة المنارة، طبرق",
+   "lat": 32.085372,
+   "lng": 23.988268,
+   "phones": [
+    {
+     "local": "0914805635",
+     "intl": "+218914805635",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0853722,23.9882681",
+   "google_place_id": "ChIJm9hKHTgDfhQRUkLPuQyX2Yo",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJm9hKHTgDfhQRUkLPuQyX2Yo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d6d73ae6",
+   "name": "صيدلية الشروق",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مقابل معهد النفط وكلية الاقتصاد، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0919005517",
+     "intl": "+218919005517",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/785530111573752",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82%20%D9%85%D9%82%D8%A7%D8%A8%D9%84%20%D9%85%D8%B9%D9%87%D8%AF%20%D8%A7%D9%84%D9%86%D9%81%D8%B7%20%D9%88%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/785530111573752/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/785530111573752",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0919005517 منشور على الصفحة للتواصل عبر واتساب؛ لم يُعتمد إحداثيات الدليل لعدم وضوح دقتها.",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-4be924c9",
+   "name": "شريان الحياة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.07056,
+   "lng": 23.938691,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%B1%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJhb2yCAAdfhQRGTNvImxnKAk",
+   "google_rating": 4,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJhb2yCAAdfhQRGTNvImxnKAk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e7c87c9a",
+   "name": "صيدلية الشريف",
+   "aliases": [],
+   "area": "حي المختار",
+   "address": "حي المختار، مقر شركة الجبل سابقًا، طبرق",
+   "lat": 32.084922,
+   "lng": 23.934956,
+   "phones": [
+    {
+     "local": "0920146819",
+     "intl": "+218920146819",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/112702255238469",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0849222,23.9349556",
+   "google_place_id": "ChIJCU5sOAAdfhQROfpTahF-cLM",
+   "google_rating": 4.7,
+   "google_reviews": 7,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJCU5sOAAdfhQROfpTahF-cLM",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/112702255238469/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/112702255238469",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bc7e7e7b",
+   "name": "صيدلية الشعبية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.091268,
+   "lng": 23.948072,
+   "phones": [
+    {
+     "local": "0945469165",
+     "intl": "+218945469165",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbpost"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJuxMNIAAdfhQR8bbuDZR3pRI",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJuxMNIAAdfhQR8bbuDZR3pRI",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbpost",
+     "type": "facebook_post",
+     "label": "منشور فيسبوك",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0232JuY7RrXU5gZwQnxuA55beNYmnkZUD8EJyrMHjS8m7DUvhvLj3qszESmrbNFAyDl&id=61581946897673",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم 0945469165 من منشور فيسبوك العام لصفحة صيدليات طبرق.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4a5c4b50",
+   "name": "صيدلية الشعلة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مقابل مبنى المرافق، طبرق",
+   "lat": 32.081604,
+   "lng": 23.952125,
+   "phones": [
+    {
+     "local": "0936252713",
+     "intl": "+218936252713",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/profile.php?id=61596217082123",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.081604299999995,23.952124899999998",
+   "google_place_id": "ChIJubzABgAdfhQRySLohVfSgvs",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJubzABgAdfhQRySLohVfSgvs",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/profile.php?id=61596217082123",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم 0936252713 والعنوان من صفحة «صيدلية الشعلة - طبرق» الرسمية.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d730bf77",
+   "name": "صيدلية الشفاء",
+   "aliases": [
+    "Alshefa Pharmacy"
+   ],
+   "area": "الحامية",
+   "address": "الحامية، بجوار مركز الشفاء الطبي، طبرق",
+   "lat": 32.085573,
+   "lng": 23.967882,
+   "phones": [
+    {
+     "local": "0915851823",
+     "intl": "+218915851823",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/alshifa.pharmacy.ly/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0855731,23.967882499999998",
+   "google_place_id": "ChIJRRbmIiUDfhQR90jWc4G1hG4",
+   "google_rating": 4.5,
+   "google_reviews": 6,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJRRbmIiUDfhQR90jWc4G1hG4",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/alshifa.pharmacy.ly/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم 0915851823 والعنوان من صفحة «صيدلية الشفاء» الرسمية.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-9765712e",
+   "name": "صيدلية الصحابة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.086694,
+   "lng": 23.974783,
+   "phones": [
+    {
+     "local": "0926379297",
+     "intl": "+218926379297",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJiyYvdgIDfhQRLvYWiAw60Lo",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJiyYvdgIDfhQRLvYWiAw60Lo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-86bb0f44",
+   "name": "صيدلية الصحارى",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.012925,
+   "lng": 23.965817,
+   "phones": [
+    {
+     "local": "0923301266",
+     "intl": "+218923301266",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A7%D8%B1%D9%89%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJuee-1tkEfhQRkzFG6BQn5Gk",
+   "google_rating": 4,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJuee-1tkEfhQRkzFG6BQn5Gk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-7d3277d6",
+   "name": "صيدلية صحتي",
+   "aliases": [
+    "Sehaty Pharmacy"
+   ],
+   "area": "السنينات",
+   "address": "شارع السنينات، طبرق",
+   "lat": 32.087294,
+   "lng": 23.960877,
+   "phones": [
+    {
+     "local": "0925776041",
+     "intl": "+218925776041",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    },
+    {
+     "local": "0925518609",
+     "intl": "+218925518609",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/sehaty2012",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0872937,23.9608775",
+   "google_place_id": "ChIJNSOray4DfhQRYPz32hbwB0Q",
+   "google_rating": 4.5,
+   "google_reviews": 11,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJNSOray4DfhQRYPz32hbwB0Q",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك وصفحة صحتي (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/1015501815159375/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%B5%D8%AD%D8%AA%D9%8A---sehaty-pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0925518609 منشور على صفحة الصيدلية؛ ورقم 0925776041 من Google Maps.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-fd5f259a",
+   "name": "صيدلية الصحة والجمال",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.068154,
+   "lng": 23.944256,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJs3OXVwAdfhQRT-Si6GUjqs0",
+   "google_rating": 3,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJs3OXVwAdfhQRT-Si6GUjqs0",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-95180edf",
+   "name": "صيدلية الصفاء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مقابل الجوازات، طبرق",
+   "lat": 32.081117,
+   "lng": 23.973769,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0811175,23.973769299999997",
+   "google_place_id": "ChIJ28pDa4ADfhQRVPLR9YaojXM",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ28pDa4ADfhQRVPLR9YaojXM",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-51a49bfb",
+   "name": "الصيدلية الدولية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.09068,
+   "lng": 23.942167,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1R1dcwAdfhQRebuk9xZiFTE",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1R1dcwAdfhQRebuk9xZiFTE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-72d786a8",
+   "name": "صيدلية الطارق",
+   "aliases": [],
+   "area": "طريق أمساعد",
+   "address": "طريق أمساعد، مقابل صالة الملكة، طبرق",
+   "lat": 32.043538,
+   "lng": 23.962642,
+   "phones": [
+    {
+     "local": "0923832865",
+     "intl": "+218923832865",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/115936648137246",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0435382,23.9626424",
+   "google_place_id": "ChIJ060TWgAFfhQR1WPDlayDUIg",
+   "google_rating": 4.4,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ060TWgAFfhQR1WPDlayDUIg",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/115936648137246/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D9%82-%D8%B7%D8%A8%D8%B1%D9%82",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/115936648137246",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-93d96c79",
+   "name": "صيدلية الطبيب",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.094676,
+   "lng": 23.946442,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A8%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJGRAKdPsdfhQR1HxA4SDwXSM",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJGRAKdPsdfhQR1HxA4SDwXSM",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3d6cc2c7",
+   "name": "صيدلية طبيبك",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.08771,
+   "lng": 23.976071,
+   "phones": [
+    {
+     "local": "0926108540",
+     "intl": "+218926108540",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B7%D8%A8%D9%8A%D8%A8%D9%83%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJBTwHbRQDfhQRQ6KBNmwFDUI",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJBTwHbRQDfhQRQ6KBNmwFDUI",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-900df712",
+   "name": "صيدلية طيبة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.07811,
+   "lng": 23.94615,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B7%D9%8A%D8%A8%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJDxDzNqodfhQRlndYF49GyK0",
+   "google_rating": 4.4,
+   "google_reviews": 9,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJDxDzNqodfhQRlndYF49GyK0",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-6e3d1192",
+   "name": "صيدلية العاصمة",
+   "aliases": [],
+   "area": "شارع النصر",
+   "address": "شارع النصر، طبرق",
+   "lat": 32.064096,
+   "lng": 23.948505,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.064095699999996,23.9485052",
+   "google_place_id": "ChIJc-mmKNMdfhQRmHAc_ZU0nwo",
+   "google_rating": 5,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJc-mmKNMdfhQRmHAc_ZU0nwo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-19ada27e",
+   "name": "صيدلية العافية للمستلزمات الطبية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.089124,
+   "lng": 23.976071,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1Zpl6yEDfhQR3O9-pCKVmTA",
+   "google_rating": 3,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1Zpl6yEDfhQR3O9-pCKVmTA",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-218bed00",
+   "name": "صيدلية العائلة الطبية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.084412,
+   "lng": 23.977523,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJJfrOAQADfhQRWcUX6iA2ldE",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJJfrOAQADfhQRWcUX6iA2ldE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-f066e879",
+   "name": "صيدلية علاجي",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.077008,
+   "lng": 23.955222,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B9%D9%84%D8%A7%D8%AC%D9%8A%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJAQ7mUgADfhQRN3LzODiC1e8",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJAQ7mUgADfhQRN3LzODiC1e8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ef1613d3",
+   "name": "صيدلية العماد",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.074901,
+   "lng": 23.881689,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%AF%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJRwBvcAAdfhQRpXXPd6rKwxo",
+   "google_rating": 3.7,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJRwBvcAAdfhQRpXXPd6rKwxo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bb48055d",
+   "name": "صيدلية عمر المختار البردي",
+   "aliases": [],
+   "area": "البردي",
+   "address": "البردي، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0911159591",
+     "intl": "+218911159591",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/218148191375082",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B9%D9%85%D8%B1%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%AF%D9%8A%20%D8%A7%D9%84%D8%A8%D8%B1%D8%AF%D9%8A%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/218148191375082/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87-%D8%B9%D9%85%D8%B1-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D8%B1%D8%AF%D9%8A",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/218148191375082",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0911159591 منشور على صفحة «صيدلية عمر المختار البردي».",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-9c0c3ae0",
+   "name": "صيدلية عمر بن الخطاب",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.069027,
+   "lng": 23.933741,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B9%D9%85%D8%B1%20%D8%A8%D9%86%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A7%D8%A8%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1WvqmgcdfhQRDRLhfLrc_3s",
+   "google_rating": 4.1,
+   "google_reviews": 13,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1WvqmgcdfhQRDRLhfLrc_3s",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-39798320",
+   "name": "صيدلية عيادة د. أحمد حسين",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مركز الشفاء الطبي، طبرق",
+   "lat": 32.085,
+   "lng": 23.9681,
+   "phones": [],
+   "facebook": "https://www.facebook.com/104360475787822",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.085,23.9681",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/104360475787822/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AF.%D8%A3%D8%AD%D9%85%D8%AF-%D8%AD%D8%B3%D9%8A%D9%86",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/104360475787822",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "لا يتوفر رقم هاتف عام؛ الصفحة تذكر خدمة 24 ساعة والتواصل عبر فيسبوك.",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-c2347346",
+   "name": "فارمسي ون",
+   "aliases": [
+    "فارمسي وان"
+   ],
+   "area": "سوق العجاج",
+   "address": "سوق العجاج، قبل مدرسة الضاحية، طبرق",
+   "lat": 32.080996,
+   "lng": 23.949374,
+   "phones": [
+    {
+     "local": "0928482829",
+     "intl": "+218928482829",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    },
+    {
+     "local": "0922212216",
+     "intl": "+218922212216",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/106809532309816",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.080995699999995,23.949374199999998",
+   "google_place_id": "ChIJvWlIWgAdfhQRz_6JJvnDb40",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJvWlIWgAdfhQRz_6JJvnDb40",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com) وصفحة الصيدلية",
+     "url": "https://www.salons10.com/LY/Tobruk/106809532309816/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%B3%D9%8A-%D9%88%D9%86",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/106809532309816",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0928482829 في الدليل ومنشور الصفحة، ورقم 0922212216 للحجز والاستفسار في منشور آخر.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3f3d9cc4",
+   "name": "صيدلية فاطمة الزهراء",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.087813,
+   "lng": 23.977495,
+   "phones": [
+    {
+     "local": "0924877892",
+     "intl": "+218924877892",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJyQ-hvRoDfhQRpcCUm8EyE6c",
+   "google_rating": 4,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJyQ-hvRoDfhQRpcCUm8EyE6c",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-62c5243c",
+   "name": "صيدلية الفتح",
+   "aliases": [],
+   "area": "الطريق الدائري",
+   "address": "الطريق الدائري، طبرق",
+   "lat": 32.079504,
+   "lng": 23.988685,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0795037,23.9886849",
+   "google_place_id": "ChIJXwNxCYsDfhQRDV4gYSVc3Uc",
+   "google_rating": 3.7,
+   "google_reviews": 9,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJXwNxCYsDfhQRDV4gYSVc3Uc",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-484c772d",
+   "name": "صيدلية فرح",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.074756,
+   "lng": 23.895175,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%81%D8%B1%D8%AD%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJv4UImlcdfhQRa-j8vtSJ_Q8",
+   "google_rating": 1,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJv4UImlcdfhQRa-j8vtSJ_Q8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ad8dac47",
+   "name": "صيدلية فينيسيا",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "مفترق خليل مصطفى، طبرق",
+   "lat": 32.074237,
+   "lng": 23.946384,
+   "phones": [
+    {
+     "local": "0935926069",
+     "intl": "+218935926069",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/profile.php?id=61581495846856",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.074237499999995,23.946383599999997",
+   "google_place_id": "ChIJs9r-NwAdfhQRd-OBthqNMwQ",
+   "google_rating": 5,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJs9r-NwAdfhQRd-OBthqNMwQ",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/profile.php?id=61581495846856",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم 0935926069 والعنوان من الصفحة الرسمية «صيدلية فينيسيا / طبرق»؛ سجل Google Maps كان يحمل 0927771735.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-8de24f13",
+   "name": "صيدلية قباء",
+   "aliases": [],
+   "area": "حي إشبيليا",
+   "address": "حي إشبيليا، شارع عبدالفتاح يونس، مقابل مسجد قباء، طبرق",
+   "lat": 32.071947,
+   "lng": 23.921577,
+   "phones": [
+    {
+     "local": "0920671497",
+     "intl": "+218920671497",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbpost"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0719473,23.9215765",
+   "google_place_id": "ChIJF8lINAAdfhQRCU3wHMRsj78",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJF8lINAAdfhQRCU3wHMRsj78",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbpost",
+     "type": "facebook_post",
+     "label": "منشور فيسبوك",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0232JuY7RrXU5gZwQnxuA55beNYmnkZUD8EJyrMHjS8m7DUvhvLj3qszESmrbNFAyDl&id=61581946897673",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقم والعنوان من منشور فيسبوك العام لصفحة صيدليات طبرق.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-6a113192",
+   "name": "صيدلية القدس",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.079853,
+   "lng": 23.979745,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B3%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ1ZLLrxcDfhQRhSg4YXPeNns",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ1ZLLrxcDfhQRhSg4YXPeNns",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-0e7f82b8",
+   "name": "صيدلية قورينا",
+   "aliases": [
+    "Quorina Pharmacy"
+   ],
+   "area": "حي التسليح",
+   "address": "حي التسليح، طبرق",
+   "lat": 32.053245,
+   "lng": 23.915208,
+   "phones": [
+    {
+     "local": "0914949699",
+     "intl": "+218914949699",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0532448,23.915207799999997",
+   "google_place_id": "ChIJA-ufUpMbfhQRGKcEXteie7Q",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJA-ufUpMbfhQRGKcEXteie7Q",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/661567417047374/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D9%82%D9%88%D8%B1%D9%8A%D9%86%D8%A7-%D8%B7%D8%A8%D8%B1%D9%82-Quorina-pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e3a441ca",
+   "name": "صيدلية القوس",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.081884,
+   "lng": 23.970761,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%82%D9%88%D8%B3%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJw8kD4RIDfhQRgg4i4yJ2uZw",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJw8kD4RIDfhQRgg4i4yJ2uZw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-86c7f393",
+   "name": "صيدلية الكوثر",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.084831,
+   "lng": 23.975117,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJhcYxEAADfhQRuqUh6sbf4Jo",
+   "google_rating": 1,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJhcYxEAADfhQRuqUh6sbf4Jo",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ce5c99d3",
+   "name": "صيدلية كيان",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.091339,
+   "lng": 23.961612,
+   "phones": [
+    {
+     "local": "0925459407",
+     "intl": "+218925459407",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%83%D9%8A%D8%A7%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJr_5gU68DfhQRDNniXSGvp94",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJr_5gU68DfhQRDNniXSGvp94",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c79a5540",
+   "name": "صيدلية الليبو",
+   "aliases": [
+    "Allebo Pharmacy"
+   ],
+   "area": "غير مذكور",
+   "address": "شارع محلات النيبو، بجوار قصاب محمود جواد، طبرق",
+   "lat": 32.078215,
+   "lng": 23.963872,
+   "phones": [],
+   "facebook": "https://www.facebook.com/429319603588156",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0782151,23.9638721",
+   "google_place_id": "ChIJZ0kIUQADfhQRKjKY45FFYEE",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJZ0kIUQADfhQRKjKY45FFYEE",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/429319603588156/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D9%88--Allebo-pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الإحداثيات من Google Maps؛ دليل فيسبوك يذكر إحداثيات مختلفة قليلًا.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-6b9c1d21",
+   "name": "صيدلية ليبيا الحرة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.078505,
+   "lng": 23.929897,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%84%D9%8A%D8%A8%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJZfQ0ylIdfhQRlzHCs1JAjWQ",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJZfQ0ylIdfhQRlzHCs1JAjWQ",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-356ea94b",
+   "name": "صيدلية المتوسط",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.082515,
+   "lng": 23.990592,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJa54nZgADfhQR1aES4WZse3c",
+   "google_rating": 4,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJa54nZgADfhQR1aES4WZse3c",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-40e02dee",
+   "name": "صيدلية المختار",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.088124,
+   "lng": 23.937304,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJfdrlQAAdfhQR53FxRntcwpU",
+   "google_rating": 3.8,
+   "google_reviews": 5,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJfdrlQAAdfhQR53FxRntcwpU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-5e09b7f2",
+   "name": "صيدلية المركز الطبي",
+   "aliases": [],
+   "area": "شارع عمر المختار",
+   "address": "شارع عمر المختار، طبرق",
+   "lat": 32.073543,
+   "lng": 23.930529,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0735433,23.9305286",
+   "google_place_id": "ChIJS5y7j1IdfhQRtevEfwOr8D4",
+   "google_rating": 1,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJS5y7j1IdfhQRtevEfwOr8D4",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-019b3603",
+   "name": "صيدلية المروة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.090091,
+   "lng": 23.941727,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJc7xGHwAdfhQRB38e-0ymzqI",
+   "google_rating": 5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJc7xGHwAdfhQRB38e-0ymzqI",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-01cd0089",
+   "name": "صيدلية مسعود",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.075299,
+   "lng": 23.868455,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%B3%D8%B9%D9%88%D8%AF%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJZz4xYwAdfhQRNyFJSipUOcI",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJZz4xYwAdfhQRNyFJSipUOcI",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-05635467",
+   "name": "صيدلية مصحة الصفوة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.068831,
+   "lng": 23.941726,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%88%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJm61uEQAdfhQRqeWIkItlSCs",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJm61uEQAdfhQRqeWIkItlSCs",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-10416b50",
+   "name": "صيدلية مصحة عافية",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع الموئدي، لمسجد فاطمة الزهراء، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0921368436",
+     "intl": "+218921368436",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/103430878929037",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%B5%D8%AD%D8%A9%20%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%85%D9%88%D8%A6%D8%AF%D9%8A%D8%8C%20%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/103430878929037/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D9%85%D8%B5%D8%AD%D8%A9-%D8%B9%D8%A7%D9%81%D9%8A%D8%A9",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/103430878929037",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0921368436 منشور على الصفحة الرسمية «صيدلية مصحة عافية». سجل منفصل عن «صيدلية مصحة الصفوة».",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-65897c37",
+   "name": "صيدلية الملاك",
+   "aliases": [],
+   "area": "طريق 2000",
+   "address": "طريق 2000، بجوار مخبز العبد، طبرق",
+   "lat": 32.085817,
+   "lng": 23.949724,
+   "phones": [
+    {
+     "local": "0926258413",
+     "intl": "+218926258413",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.085817,23.9497242",
+   "google_place_id": "ChIJLfdMZz8dfhQRKnblzyXPVcg",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJLfdMZz8dfhQRKnblzyXPVcg",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-d77c559a",
+   "name": "صيدلية المنار",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.079581,
+   "lng": 23.989515,
+   "phones": [
+    {
+     "local": "0916016101",
+     "intl": "+218916016101",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJa9LicUQDfhQRnOuyFXWuHZE",
+   "google_rating": 4.2,
+   "google_reviews": 9,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJa9LicUQDfhQRnOuyFXWuHZE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-ef1cccab",
+   "name": "صيدلية المنارة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.077907,
+   "lng": 23.940714,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJC30SXgAdfhQRA4bdy99aWkY",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJC30SXgAdfhQRA4bdy99aWkY",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-e019d62b",
+   "name": "صيدلية المهدي",
+   "aliases": [
+    "Almahdy Pharmacy",
+    "الفرع الأول، طريق 2000"
+   ],
+   "area": "طريق 2000",
+   "address": "طريق 2000، طبرق",
+   "lat": 32.09011,
+   "lng": 23.947457,
+   "phones": [
+    {
+     "local": "0924444925",
+     "intl": "+218924444925",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    },
+    {
+     "local": "0918387619",
+     "intl": "+218918387619",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/share/1CQKybfAki/",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0901096,23.947457",
+   "google_place_id": "ChIJ60Z-HAAdfhQRTRJiYE3mtIc",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ60Z-HAAdfhQRTRJiYE3mtIc",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com) وصفحة صيدليات المهدي",
+     "url": "https://www.salons10.com/LY/Tobruk/105961321001165/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%87%D8%AF%D9%89--almahdy-pharmacy",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/105961321001165",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الفرع الأول وفق منشور الصفحة: 0924444925 و0918387619 (الهاتف الثاني من صفحة الصيدلية).",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-fc1deb4b",
+   "name": "صيدلية المهدي المركزية",
+   "aliases": [
+    "الفرع الثالث، مجمع دربن"
+   ],
+   "area": "مجمع دربن",
+   "address": "مجمع دربن، مقابل المركز الطبي، طبرق",
+   "lat": 32.074733,
+   "lng": 23.928659,
+   "phones": [
+    {
+     "local": "0924444927",
+     "intl": "+218924444927",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    },
+    {
+     "local": "0917267510",
+     "intl": "+218917267510",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/417115934808114",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0747329,23.9286595",
+   "google_place_id": "ChIJ98wXOgAdfhQRiSmgQSBV478",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ98wXOgAdfhQRiSmgQSBV478",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com) وصفحة الصيدلية",
+     "url": "https://www.salons10.com/LY/Tobruk/417115934808114/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%87%D8%AF%D9%89-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9-3",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/417115934808114",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الرقمان منشوران على صفحة «صيدلية المهدى المركزية 3» للاستفسار وطلب التوصيل.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-048d60a3",
+   "name": "صيدلية المهدي، فرع السنينات",
+   "aliases": [],
+   "area": "السنينات",
+   "address": "السنينات، طبرق",
+   "lat": 32.084141,
+   "lng": 23.962044,
+   "phones": [
+    {
+     "local": "0924444926",
+     "intl": "+218924444926",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0841407,23.962043599999998",
+   "google_place_id": "ChIJl2V9PAADfhQRyO3MSyZCzZA",
+   "google_rating": 1.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJl2V9PAADfhQRyO3MSyZCzZA",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com) ومنشور صفحة صيدليات المهدي",
+     "url": "https://www.salons10.com/LY/Tobruk/105961321001165/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%87%D8%AF%D9%89--almahdy-pharmacy",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة صيدليات المهدي",
+     "url": "https://www.facebook.com/105961321001165",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم الفرع الثاني (السنينات) حسب منشور الصيدليات على فيسبوك؛ السجل بلا هاتف في Google Maps.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-78a42d0f",
+   "name": "صيدلية المهدي، فرع شارع فلسطين",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع فلسطين، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0928836888",
+     "intl": "+218928836888",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbd"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/107412384850008",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D8%AF%D9%8A%D8%8C%20%D9%81%D8%B1%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/107412384850008/Almahdy-pharmacy-3---%D8%B5%D9%80%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%80%D9%87%D8%AF%D9%8A-%D9%81%D9%80%D8%B1%D8%B9-%D8%B4%D8%A7%D8%B1%D8%B9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/107412384850008",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "فرع إضافي لصيدليات المهدي لم يظهر في Google Maps؛ الهاتف من صفحة الدليل.",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-673ba2c5",
+   "name": "صيدلية مودة",
+   "aliases": [],
+   "area": "شارع عمر المختار",
+   "address": "شارع عمر المختار، طبرق",
+   "lat": 32.074415,
+   "lng": 23.947261,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.074415,23.947260999999997",
+   "google_place_id": "ChIJMcz7bAAdfhQReILtnk56SMA",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJMcz7bAAdfhQReILtnk56SMA",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-c584eed1",
+   "name": "صيدلية المودة 2",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "شارع فينيسيا، بجانب صيدلية المودة، طبرق",
+   "lat": 32.077019,
+   "lng": 23.960296,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0770188,23.9602965",
+   "google_place_id": "ChIJJwBQVgADfhQRydfultym7oU",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJJwBQVgADfhQRydfultym7oU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-5861db69",
+   "name": "صيدلية الميدان",
+   "aliases": [],
+   "area": "الطريق الدائري",
+   "address": "الطريق الدائري، طبرق",
+   "lat": 32.080131,
+   "lng": 23.979037,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0801307,23.979036699999998",
+   "google_place_id": "ChIJ2_MefR0DfhQR7EfQE0_IwHw",
+   "google_rating": 3.3,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ2_MefR0DfhQR7EfQE0_IwHw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-3a8a79c1",
+   "name": "صيدلية الميرال",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.092494,
+   "lng": 23.951058,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%8A%D8%B1%D8%A7%D9%84%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ_fg2HwAdfhQRf_unIw0O1_s",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ_fg2HwAdfhQRf_unIw0O1_s",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4b634f6e",
+   "name": "صيدلية الناجي المبارك",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.073635,
+   "lng": 23.942285,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%AC%D9%8A%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJt5-yQAAdfhQRuQ1BigMZ3aE",
+   "google_rating": 3,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJt5-yQAAdfhQRuQ1BigMZ3aE",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-00490701",
+   "name": "صيدلية النبراس",
+   "aliases": [],
+   "area": "المصطبة",
+   "address": "شارع المصطبة، طبرق",
+   "lat": 32.082234,
+   "lng": 23.970718,
+   "phones": [
+    {
+     "local": "0927740970",
+     "intl": "+218927740970",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0822341,23.970717999999998",
+   "google_place_id": "ChIJjUBgl1sDfhQRsfUEXGT2Ehw",
+   "google_rating": 4.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJjUBgl1sDfhQRsfUEXGT2Ehw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-a0d44885",
+   "name": "صيدلية النخبة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.073055,
+   "lng": 23.934875,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D8%A8%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJpyOpXwAdfhQRKNACz1Dyc-g",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJpyOpXwAdfhQRKNACz1Dyc-g",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-2243d713",
+   "name": "صيدلية النصر",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.070283,
+   "lng": 23.940287,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJfazsNwAdfhQReHvguYnP2o8",
+   "google_rating": 4.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJfazsNwAdfhQReHvguYnP2o8",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-4dd689db",
+   "name": "صيدلية النهضة",
+   "aliases": [],
+   "area": "حي التسليح",
+   "address": "حي التسليح، مقابل محطة شل، طبرق",
+   "lat": 32.06101,
+   "lng": 23.921519,
+   "phones": [
+    {
+     "local": "0926648000",
+     "intl": "+218926648000",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/NahdaPharmacy.Ly",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0610102,23.921519099999998",
+   "google_place_id": "ChIJ9WtHtpYbfhQRzG47BYg4TKA",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ9WtHtpYbfhQRzG47BYg4TKA",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/983725294825774/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9---Nahda-Pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "صفحة فيسبوك تذكر الهاتف 0926648000 وخدمة التوصيل.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-2131c5e2",
+   "name": "صيدلية النور",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.073726,
+   "lng": 23.937478,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJvx7tcgAdfhQRvsgN742XTFU",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJvx7tcgAdfhQRvsgN742XTFU",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-2e524b99",
+   "name": "صيدلية الهرم",
+   "aliases": [],
+   "area": "حي الحدائق",
+   "address": "حي الحدائق، طبرق",
+   "lat": 32.085314,
+   "lng": 23.908565,
+   "phones": [
+    {
+     "local": "0922433044",
+     "intl": "+218922433044",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0853137,23.9085647",
+   "google_place_id": "ChIJHxxxE68dfhQRskwF_Ga1CGI",
+   "google_rating": 4.3,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJHxxxE68dfhQRskwF_Ga1CGI",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-bd7636ae",
+   "name": "صيدلية الهلال",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "الشارع المقابل لمحطة الشيل، قبل نادي الصقور، طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0924943208",
+     "intl": "+218924943208",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "dir"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%20%D9%84%D9%85%D8%AD%D8%B7%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D9%84%D8%8C%20%D9%82%D8%A8%D9%84%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B5%D9%82%D9%88%D8%B1%D8%8C%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "dir",
+     "type": "business_directory",
+     "label": "دليل shops1000.com (محتوى صفحة فيسبوك)",
+     "url": "https://www.shops1000.com/LY/Tobruk/932104843493106/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "لم يظهر السجل في نتائج Google Maps؛ البيانات من دليل فيسبوك التجاري.",
+   "origin": "directory"
+  },
+  {
+   "id": "ph-96b997a7",
+   "name": "صيدلية الهلال الأحمر الليبي",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.080869,
+   "lng": 23.986207,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1%20%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D9%8A%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJA7XVYAADfhQR9AuPodBngsk",
+   "google_rating": 1,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJA7XVYAADfhQR9AuPodBngsk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-03959206",
+   "name": "صيدلية الهلال الذهبي",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.026812,
+   "lng": 23.962177,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJc3FzVAAFfhQRWX8W2qLNHZw",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJc3FzVAAFfhQRWX8W2qLNHZw",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-f8a22e34",
+   "name": "صيدلية وادي الدينار",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.08593,
+   "lng": 23.971075,
+   "phones": [
+    {
+     "local": "0924510095",
+     "intl": "+218924510095",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJxedghCQDfhQRFZOvJAYd3Ek",
+   "google_rating": 3.8,
+   "google_reviews": 4,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJxedghCQDfhQRFZOvJAYd3Ek",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-559c7f05",
+   "name": "صيدلية الوتين",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": null,
+   "lng": null,
+   "phones": [
+    {
+     "local": "0940500089",
+     "intl": "+218940500089",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbpost"
+     ]
+    },
+    {
+     "local": "0914498130",
+     "intl": "+218914498130",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fbpost"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%88%D8%AA%D9%8A%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": null,
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "fbpost",
+     "type": "facebook_post",
+     "label": "منشور فيسبوك",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0232JuY7RrXU5gZwQnxuA55beNYmnkZUD8EJyrMHjS8m7DUvhvLj3qszESmrbNFAyDl&id=61581946897673",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "سجل مستقل لصيدلية تجزئة من منشور فيسبوك العام. يختلف عن سجل Google Maps المستبعد باسم «صيدلية الوتين» المصنّف تاجر جملة (بلا عنوان أو هاتف).",
+   "origin": "facebook_post"
+  },
+  {
+   "id": "ph-ca053e16",
+   "name": "صيدلية الوطن",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.081997,
+   "lng": 23.979391,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%88%D8%B7%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJt-I7jxcDfhQRjSJbydLHL_c",
+   "google_rating": 3.9,
+   "google_reviews": 11,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJt-I7jxcDfhQRjSJbydLHL_c",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-aea14441",
+   "name": "صيدلية وعيادة النجاة",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.085245,
+   "lng": 23.974272,
+   "phones": [
+    {
+     "local": "0946012202",
+     "intl": "+218946012202",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    },
+    {
+     "local": "0916012202",
+     "intl": "+218916012202",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "fb"
+     ]
+    }
+   ],
+   "facebook": "https://www.facebook.com/102507809233453",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%88%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%A9%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJB0qUbAIDfhQRVUtF1UIB4_k",
+   "google_rating": 3.7,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJB0qUbAIDfhQRVUtF1UIB4_k",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fb",
+     "type": "facebook_page",
+     "label": "صفحة فيسبوك",
+     "url": "https://www.facebook.com/102507809233453",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "رقم 0916012202 منشور على الصفحة إلى جانب الرقم 0946012202.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-dda1cb64",
+   "name": "صيدلية الياسمين",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "طبرق",
+   "lat": 32.090912,
+   "lng": 23.939995,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%8A%D8%A7%D8%B3%D9%85%D9%8A%D9%86%20%D8%B7%D8%A8%D8%B1%D9%82",
+   "google_place_id": "ChIJ5X-kHQAdfhQRYQuHSiddmuk",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ5X-kHQAdfhQRYQuHSiddmuk",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-298eb0cc",
+   "name": "صيدلية يافا",
+   "aliases": [],
+   "area": "حي الحدائق",
+   "address": "الحدائق، طبرق",
+   "lat": 32.08391,
+   "lng": 23.902379,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0839102,23.902378799999997",
+   "google_place_id": "ChIJo0GUPwkdfhQRQs2rkpCijJM",
+   "google_rating": 4.5,
+   "google_reviews": 2,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJo0GUPwkdfhQRQs2rkpCijJM",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-8922e39a",
+   "name": "صيدلية اليُسر",
+   "aliases": [
+    "صيدلية اليسر",
+    "Alyoser Pharmacy"
+   ],
+   "area": "حي الحدائق",
+   "address": "حي الحدائق، طبرق",
+   "lat": 32.077332,
+   "lng": 23.908145,
+   "phones": [
+    {
+     "local": "0923508634",
+     "intl": "+218923508634",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "dir"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0773325,23.9081455",
+   "google_place_id": "ChIJG0O0hrcdfhQRq1BJU5cex0Y",
+   "google_rating": 4.3,
+   "google_reviews": 6,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJG0O0hrcdfhQRq1BJU5cex0Y",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "dir",
+     "type": "business_directory",
+     "label": "دليل shops1000.com (محتوى صفحة فيسبوك)",
+     "url": "https://www.shops1000.com/LY/Tobruk/309857716279506/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "الهاتف من الدليل المنشور؛ وللصيدلية فرعان في حي الحدائق وفق الدليل، والإحداثيات من Google Maps.",
+   "origin": "google_maps"
+  },
+  {
+   "id": "ph-28d03dee",
+   "name": "صيدلية اليقين",
+   "aliases": [],
+   "area": "غير مذكور",
+   "address": "بالقرب من مسجد فاطمة الزهراء، طبرق",
+   "lat": 32.085007,
+   "lng": 23.976815,
+   "phones": [],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0850071,23.976814599999997",
+   "google_place_id": "ChIJKYEl79IDfhQR-_5DUvmtm5E",
+   "google_rating": 5,
+   "google_reviews": 1,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJKYEl79IDfhQR-_5DUvmtm5E",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps"
+  }
+ ]
+}

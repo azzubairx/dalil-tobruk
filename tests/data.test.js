@@ -1,0 +1,302 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = join(ROOT, 'data');
+const PUBLIC = join(ROOT, 'public');
+
+const dataset = JSON.parse(readFileSync(join(DATA, 'pharmacies.json'), 'utf8'));
+const archive = JSON.parse(readFileSync(join(DATA, 'archived-pharmacies.json'), 'utf8'));
+const { meta, pharmacies } = dataset;
+const archived = archive.archived;
+const byId = new Map(pharmacies.map((p) => [p.id, p]));
+
+const phonesOf = (p) => p.phones.map((phone) => phone.local);
+const hasPhone = (p, number) => phonesOf(p).includes(number);
+
+test('active dataset is coherent, unique, and complete', () => {
+  assert.equal(meta.title, 'دليل صيدليات طبرق');
+  assert.equal(meta.verified_on, '2026-12-23');
+  assert.equal(meta.count, 149);
+  assert.equal(meta.archived_count, 3);
+  assert.equal(pharmacies.length, 149);
+  assert.equal(new Set(pharmacies.map((p) => p.id)).size, 149);
+  assert.equal(meta.with_phone, pharmacies.filter((p) => p.phones.length > 0).length);
+  assert.equal(meta.with_mobile, pharmacies.filter((p) => p.phones.some((phone) => phone.kind === 'mobile')).length);
+  assert.equal(meta.with_whatsapp, pharmacies.filter((p) => p.phones.some((phone) => phone.whatsapp)).length);
+  assert.equal(meta.with_facebook, pharmacies.filter((p) => p.facebook).length);
+  assert.equal(meta.directory_only, pharmacies.filter((p) => p.origin === 'directory').length);
+  assert.equal(meta.with_google_rating, pharmacies.filter((p) => p.google_rating != null).length);
+
+  for (const p of pharmacies) {
+    assert.match(p.id, /^ph-[0-9a-f]{8}$/);
+    assert.ok(p.name.length > 2);
+    assert.equal(typeof p.area, 'string');
+    assert.equal(typeof p.address, 'string');
+    assert.ok(Array.isArray(p.phones));
+    assert.ok(Array.isArray(p.sources) && p.sources.length > 0);
+    for (const phone of p.phones) {
+      assert.match(phone.local, /^0\d{8,9}$/, `${p.name}: invalid local phone ${phone.local}`);
+      assert.match(phone.intl, /^\+218\d{8,9}$/, `${p.name}: invalid intl phone ${phone.intl}`);
+      assert.equal(phone.intl, `+218${phone.local.slice(1)}`);
+      assert.equal(typeof phone.whatsapp, 'boolean');
+    }
+    if (p.lat != null || p.lng != null) {
+      assert.equal(typeof p.lat, 'number');
+      assert.equal(typeof p.lng, 'number');
+    }
+    if (p.google_rating != null) {
+      assert.ok(p.google_rating >= 1 && p.google_rating <= 5);
+      assert.equal(typeof p.google_reviews, 'number');
+    } else {
+      assert.equal(p.google_reviews, null);
+    }
+    for (const source of p.sources) {
+      assert.equal(typeof source.id, 'string');
+      assert.equal(typeof source.type, 'string');
+      assert.equal(typeof source.label, 'string');
+      assert.match(source.url, /^https?:\/\//);
+      assert.match(source.retrieved, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  }
+});
+
+test('area counts add up and match the dataset metadata', () => {
+  const areaTotal = Object.values(meta.areas).reduce((sum, n) => sum + n, 0);
+  assert.equal(areaTotal, 149);
+  const counted = {};
+  for (const p of pharmacies) counted[p.area] = (counted[p.area] || 0) + 1;
+  assert.deepEqual(counted, meta.areas);
+  assert.equal(meta.excluded_candidates, 23);
+  assert.equal(meta.merged_duplicates, 1);
+  const sourcesMd = readFileSync(join(ROOT, 'SOURCES.md'), 'utf8');
+  assert.match(sourcesMd, /149/);
+  assert.match(sourcesMd, /2026-12-23/);
+  assert.match(sourcesMd, /الاستبعادات/);
+  assert.match(sourcesMd, /الأرشيف/);
+});
+
+test('social-media enrichment is applied and outdated numbers are removed', () => {
+  const fenicia = byId.get('ph-ad8dac47');
+  assert.equal(fenicia.name, 'صيدلية فينيسيا');
+  assert.ok(hasPhone(fenicia, '0935926069'));
+  assert.ok(!hasPhone(fenicia, '0927771735'));
+  assert.equal(fenicia.address, 'مفترق خليل مصطفى، طبرق');
+  assert.match(fenicia.facebook, /61581495846856/);
+
+  const africa2 = byId.get('ph-c7414521');
+  assert.ok(hasPhone(africa2, '0915426733'));
+  assert.ok(!hasPhone(africa2, '0913560673'));
+
+  const ajyal = byId.get('ph-b1d228b3');
+  assert.ok(hasPhone(ajyal, '0920615029'));
+  assert.ok(!hasPhone(ajyal, '0922633089'));
+  assert.equal(ajyal.area, 'حي الحرية');
+
+  const dawaikum = byId.get('ph-12ac88ac');
+  assert.ok(hasPhone(dawaikum, '0911771991'));
+  assert.ok(!hasPhone(dawaikum, '0919560482'));
+  assert.equal(dawaikum.area, 'حي الزهور');
+
+  assert.ok(hasPhone(byId.get('ph-7490479b'), '0921479917'));
+  const shifa = byId.get('ph-d730bf77');
+  assert.ok(hasPhone(shifa, '0915851823'));
+  assert.equal(shifa.area, 'الحامية');
+  assert.ok(hasPhone(byId.get('ph-bb48055d'), '0911159591'));
+  assert.ok(hasPhone(byId.get('ph-4a5c4b50'), '0936252713'));
+  assert.ok(hasPhone(byId.get('ph-bc7e7e7b'), '0945469165'));
+  const qubaa = byId.get('ph-8de24f13');
+  assert.ok(hasPhone(qubaa, '0920671497'));
+  assert.equal(qubaa.area, 'حي إشبيليا');
+  const najat = byId.get('ph-aea14441');
+  assert.ok(hasPhone(najat, '0916012202'));
+  assert.ok(hasPhone(najat, '0946012202'));
+  assert.ok(hasPhone(byId.get('ph-10416b50'), '0921368436'));
+
+  const wateen = byId.get('ph-559c7f05');
+  assert.ok(wateen);
+  assert.equal(wateen.name, 'صيدلية الوتين');
+  assert.equal(wateen.origin, 'facebook_post');
+  assert.ok(hasPhone(wateen, '0940500089'));
+  assert.ok(hasPhone(wateen, '0914498130'));
+});
+
+test('inactive pharmacies are archived, not active', () => {
+  assert.equal(archived.length, 3);
+  assert.equal(archive.meta.count, 3);
+  assert.match(archive.meta.rule, /سنتين/);
+  for (const id of ['ph-8e018428', 'ph-edc2e0c5', 'ph-6d3f29b1']) {
+    assert.ok(!byId.has(id), `${id} should not be in active list`);
+    const record = archived.find((item) => item.id === id);
+    assert.ok(record, `${id} should be in archive`);
+    assert.equal(record.archived, true);
+    assert.equal(record.archive.archived_on, '2026-12-23');
+    assert.ok(record.archive.reason.length > 10);
+    assert.ok('last_activity' in record.archive);
+    if (record.archive.last_activity != null) {
+      assert.match(record.archive.last_activity, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  }
+  assert.ok(!byId.has('ph-8e018428'));
+  const durban = archived.find((item) => item.id === 'ph-8e018428');
+  assert.equal(durban.name, 'Durban Pharmacy');
+});
+
+test('CSV, XLSX, and public copies are present and consistent', () => {
+  const csvPath = join(DATA, 'pharmacies.csv');
+  const xlsxPath = join(DATA, 'pharmacies.xlsx');
+  for (const file of [csvPath, xlsxPath]) {
+    assert.ok(existsSync(file), `missing ${file}`);
+    assert.ok(statSync(file).size > 5000);
+  }
+  const csv = readFileSync(csvPath, 'utf8');
+  assert.ok(csv.startsWith('\uFEFF') || csv.startsWith('المعرف') || csv.startsWith('"المعرف"'));
+  assert.ok(!csv.includes('Durban Pharmacy'));
+  assert.ok(!csv.includes('ph-8e018428'));
+  assert.ok(csv.includes('ph-559c7f05'));
+  const lines = csv.trim().split(/\r?\n/);
+  assert.equal(lines.length, 150, 'header plus 149 active rows');
+  const header = lines[0].replace(/^\uFEFF/, '');
+  assert.match(header, /الهواتف المحلية/);
+  assert.match(header, /فيسبوك/);
+
+  const xlsx = readFileSync(xlsxPath);
+  assert.equal(xlsx.subarray(0, 2).toString('latin1'), 'PK', 'xlsx is a zip archive');
+
+  const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+  for (const name of ['pharmacies.csv', 'pharmacies.xlsx']) {
+    const mirror = join(PUBLIC, 'downloads', name);
+    assert.ok(existsSync(mirror), `missing public download ${name}`);
+    assert.equal(sha(join(DATA, name)), sha(mirror), `${name} copy is stale; rerun build:data`);
+  }
+  const publicData = readFileSync(join(PUBLIC, 'data', 'pharmacies.json'));
+  assert.equal(sha(join(DATA, 'pharmacies.json')), createHash('sha256').update(publicData).digest('hex'));
+});
+
+test('hub page presents دليل طبرق with pharmacy section active and future sections pending', () => {
+  const html = readFileSync(join(PUBLIC, 'index.html'), 'utf8');
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<span class="brand-name">دليل طبرق<\/span>/);
+  assert.match(html, /href="pharmacies\/"/);
+  assert.match(html, /دليل صيدليات طبرق/);
+  assert.ok((html.match(/ستتوفر قريبًا\.\.\./g) || []).length >= 4, 'future sections should say ستتوفر قريبًا...');
+  for (const title of ['دليل العيادات', 'دليل المحلات', 'دليل المقاهي والمطاعم', 'دليل الخدمات']) {
+    assert.ok(html.includes(title), `missing future section ${title}`);
+  }
+  assert.equal((html.match(/<table/g) || []).length, 0);
+  assert.equal((html.match(/\sstyle=/g) || []).length, 0);
+  assert.equal((html.match(/\son[a-z]+=/g) || []).length, 0);
+  assert.ok(!/Amiri/i.test(html), 'Amiri font reference found');
+  assert.ok(!/(?:href|src)="\//.test(html), 'hub uses root-absolute asset paths');
+});
+
+test('pharmacy page has rating and suggestion dialogs and no public method text', () => {
+  for (const rel of [
+    'index.html', 'hub.js', 'styles.css', 'app.js', '404.html', 'favicon.svg',
+    'site.webmanifest', 'og.png', 'icons/icon-180.png', 'icons/icon-192.png',
+    'icons/icon-512.png', 'fonts/thmanyahsans-Regular.woff2',
+    'fonts/thmanyahserifdisplay-Bold.woff2', 'vendor/supabase.js',
+    'pharmacies/index.html', 'data/pharmacies.json',
+  ]) {
+    const file = join(PUBLIC, rel);
+    assert.ok(existsSync(file), `missing public/${rel}`);
+    assert.ok(statSync(file).size > 0, `empty public/${rel}`);
+  }
+
+  const html = readFileSync(join(PUBLIC, 'pharmacies', 'index.html'), 'utf8');
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /id="rate-form"/);
+  assert.match(html, /id="suggest-dialog"/);
+  for (const name of ['price', 'treatment', 'availability', 'location']) {
+    const inputs = html.match(new RegExp(`name="${name}"`, 'g')) || [];
+    assert.equal(inputs.length, 5, `expected five radio inputs for ${name}`);
+  }
+  const rateForm = html.slice(html.indexOf('id="rate-form"'), html.indexOf('</form>', html.indexOf('id="rate-form"')));
+  assert.equal((rateForm.match(/<textarea/g) || []).length, 0, 'rating form must not have free-text fields');
+  assert.match(html, /id="suggest-form"/);
+  assert.match(html, /id="suggest-name"/);
+  assert.match(html, /id="suggest-phone"/);
+  assert.match(html, /href="\.\.\/downloads\/pharmacies\.xlsx"/);
+  assert.match(html, /src="\.\.\/vendor\/supabase\.js"/);
+  assert.match(html, /src="\.\.\/app\.js"/);
+  assert.ok(!/(?:href|src)="\//.test(html), 'pharmacy page uses root-absolute asset paths');
+  assert.equal((html.match(/<table/g) || []).length, 0);
+  assert.equal((html.match(/\sstyle=/g) || []).length, 0);
+  assert.equal((html.match(/\son[a-z]+=/g) || []).length, 0);
+  assert.ok(!/Amiri/i.test(html), 'Amiri font reference found');
+
+  for (const rel of ['index.html', 'pharmacies/index.html', 'app.js', 'hub.js', 'styles.css', '404.html', 'site.webmanifest']) {
+    const text = readFileSync(join(PUBLIC, rel), 'utf8');
+    for (const banned of [
+      /method-dialog/i, /data-open-method/i, /لماذا لا نستخدم عنوان MAC/i,
+      /HttpOnly/i, /HMAC/i, /SQLite/i, /20 عملية كتابة/, /المنهجية والخصوصية/,
+      /كوكي/i, /عنوان MAC/, /تقييم واحد لكل متصفح/i, /هذا المتصفح قيّم/,
+    ]) {
+      assert.ok(!banned.test(text), `${rel} leaks method/privacy text: ${banned}`);
+    }
+  }
+});
+
+test('frontend uses Supabase RPCs, relative data, and matching criteria keys', () => {
+  const app = readFileSync(join(PUBLIC, 'app.js'), 'utf8');
+  assert.match(app, /fetch\('\.\.\/data\/pharmacies\.json'/);
+  assert.match(app, /https:\/\/ynqdaprdkrrmkcmjodck\.supabase\.co/);
+  assert.match(app, /sb_publishable_fkERlPwVpWxY86aNuQPzkA_MmbkrMEd/);
+  for (const rpc of [
+    'get_pharmacy_rating_stats', 'get_my_pharmacy_ratings',
+    'submit_pharmacy_rating', 'submit_pharmacy_suggestion',
+  ]) {
+    assert.ok(app.includes(`'${rpc}'`), `missing RPC call ${rpc}`);
+  }
+  assert.match(app, /signInAnonymously/);
+  assert.ok(!app.includes('/api/'), 'old local API is still referenced');
+  const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
+  assert.ok(!/url\("\//.test(css), 'CSS uses root-absolute asset URLs');
+  assert.match(css, /url\("fonts\/thmanyahsans-Regular\.woff2"\)/);
+  assert.ok(!/Amiri/i.test(css), 'Amiri font reference found in CSS');
+  assert.match(css, /\.hub-grid/);
+  assert.match(css, /\.form-grid/);
+
+  const manifest = JSON.parse(readFileSync(join(PUBLIC, 'site.webmanifest'), 'utf8'));
+  assert.equal(manifest.name, 'دليل طبرق');
+  assert.equal(manifest.dir, 'rtl');
+  assert.ok(!manifest.start_url.startsWith('/'));
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(join(PUBLIC, icon.src)), `manifest icon missing: ${icon.src}`);
+  }
+});
+
+test('logo assets are non-cross and social preview exists', () => {
+  const favicon = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8');
+  assert.ok(!/<rect x="26" y="11"/.test(favicon), 'old plus logo remains');
+  assert.match(favicon, /rotate\(-45/);
+  assert.match(favicon, /<path/);
+  const png = readFileSync(join(PUBLIC, 'og.png'));
+  assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  for (const name of ['icon-180.png', 'icon-192.png', 'icon-512.png']) {
+    const buf = readFileSync(join(PUBLIC, 'icons', name));
+    assert.equal(buf.subarray(1, 4).toString('latin1'), 'PNG');
+    assert.ok(buf.length > 2000);
+  }
+});
+
+test('deployment workflow and legacy separation are in place', () => {
+  const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /path: \.\/public/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.ok(existsSync(join(ROOT, 'public', '.nojekyll')));
+  assert.ok(existsSync(join(ROOT, 'legacy', 'server.js')));
+  assert.ok(existsSync(join(ROOT, 'legacy', 'api.test.js')));
+  assert.ok(!existsSync(join(ROOT, 'server.js')));
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.name, 'dalil-tobruk');
+  assert.ok(pkg.scripts.serve.includes('http.server'));
+  assert.ok(pkg.scripts.test.includes('tests/*.test.js'));
+});

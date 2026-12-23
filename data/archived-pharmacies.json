@@ -1,0 +1,149 @@
+{
+ "meta": {
+  "title": "الأرشيف: دليل صيدليات طبرق",
+  "city": "طبرق، ليبيا",
+  "verified_on": "2026-12-23",
+  "generated_by": "azzubair.ly",
+  "count": 3,
+  "rule": "أرشفة الصيدليات التي مضى على آخر نشاط موثق لها على وسائل التواصل الاجتماعي أكثر من سنتين أو لم تعد صفحاتها متاحة."
+ },
+ "archived": [
+  {
+   "id": "ph-8e018428",
+   "name": "Durban Pharmacy",
+   "aliases": [],
+   "area": "شارع عمر المختار",
+   "address": "شارع عمر المختار، طبرق",
+   "lat": 32.072744,
+   "lng": 23.929851,
+   "phones": [
+    {
+     "local": "0922595119",
+     "intl": "+218922595119",
+     "kind": "mobile",
+     "whatsapp": true,
+     "source_ids": [
+      "google"
+     ]
+    }
+   ],
+   "facebook": null,
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0727444,23.9298513",
+   "google_place_id": "ChIJ2Zjmfb0cfhQR9xmwW1FGDDY",
+   "google_rating": 5,
+   "google_reviews": 3,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ2Zjmfb0cfhQR9xmwW1FGDDY",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps",
+   "archived": true,
+   "archive": {
+    "reason": "مضى أكثر من سنتين دون نشاط موثّق على وسائل التواصل الاجتماعي؛ لم يُعثر على صفحة فيسبوك حديثة باسمها في طبرق.",
+    "last_activity": null,
+    "evidence": [
+     "https://www.google.com/maps/place/?q=place_id:ChIJ2Zjmfb0cfhQR9xmwW1FGDDY"
+    ],
+    "archived_on": "2026-12-23"
+   }
+  },
+  {
+   "id": "ph-edc2e0c5",
+   "name": "صيدلية جواهر",
+   "aliases": [
+    "Jawahir Pharmacy",
+    "Jawaher Pharmacy"
+   ],
+   "area": "رابعة",
+   "address": "مفوز رابعة، مقابل المحكمة، طبرق",
+   "lat": 32.073208,
+   "lng": 23.935959,
+   "phones": [],
+   "facebook": "https://www.facebook.com/100492662934842",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.073208099999995,23.9359587",
+   "google_place_id": "ChIJ7eIAgB4dfhQRQpe0CJXfhgw",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJ7eIAgB4dfhQRQpe0CJXfhgw",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/100492662934842/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%AC%D9%88%D8%A7%D9%87%D8%B1--Jawahir-Pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps",
+   "archived": true,
+   "archive": {
+    "reason": "آخر نشاط ظاهر على صفحة فيسبوك بتاريخ 13 يوليو 2023، أي أكثر من سنتين دون نشاط.",
+    "last_activity": "2023-07-13",
+    "evidence": [
+     "https://www.facebook.com/100492662934842"
+    ],
+    "archived_on": "2026-12-23"
+   }
+  },
+  {
+   "id": "ph-6d3f29b1",
+   "name": "صيدلية دنيا الصحة",
+   "aliases": [
+    "Donia Alseha Pharmacy"
+   ],
+   "area": "حي الحرية",
+   "address": "حي الحرية، طريق الوادي يسارًا، بالقرب من مفترق مدرسة خليل مصطفى، طبرق",
+   "lat": 32.071706,
+   "lng": 23.94543,
+   "phones": [],
+   "facebook": "https://www.facebook.com/481890574998339",
+   "website": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=32.0717061,23.9454297",
+   "google_place_id": "ChIJq_DzEQAdfhQRj7sgnqnxQrg",
+   "google_rating": null,
+   "google_reviews": null,
+   "sources": [
+    {
+     "id": "google",
+     "type": "google_maps",
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/?q=place_id:ChIJq_DzEQAdfhQRj7sgnqnxQrg",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "id": "fbd",
+     "type": "facebook_directory",
+     "label": "دليل فيسبوك (salons10.com)",
+     "url": "https://www.salons10.com/LY/Tobruk/481890574998339/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87-%D8%AF%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D8%B5%D8%AD%D9%87--Donia-alseha-pharmacy",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "notes": "",
+   "origin": "google_maps",
+   "archived": true,
+   "archive": {
+    "reason": "صفحة فيسبوك لم تعد متاحة ولم يظهر نشاط حديث خلال أكثر من سنتين، ولا يوجد رقم هاتف أو صفحة نشطة تعوّض ذلك.",
+    "last_activity": null,
+    "evidence": [
+     "https://www.facebook.com/481890574998339"
+    ],
+    "archived_on": "2026-12-23"
+   }
+  }
+ ]
+}
