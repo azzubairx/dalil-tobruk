@@ -192,6 +192,8 @@ test('hub page presents دليل طبرق with pharmacy section active and futur
   assert.equal((html.match(/\son[a-z]+=/g) || []).length, 0);
   assert.ok(!/Amiri/i.test(html), 'Amiri font reference found');
   assert.ok(!/(?:href|src)="\//.test(html), 'hub uses root-absolute asset paths');
+  assert.match(html, /<link rel="canonical" href="https:\/\/azzubair\.ly\/dalil-tobruk\/">/);
+  assert.match(html, /og:url" content="https:\/\/azzubair\.ly\/dalil-tobruk\/"/);
 });
 
 test('pharmacy page has rating and suggestion dialogs and no public method text', () => {
@@ -224,6 +226,8 @@ test('pharmacy page has rating and suggestion dialogs and no public method text'
   assert.match(html, /src="\.\.\/vendor\/supabase\.js"/);
   assert.match(html, /src="\.\.\/app\.js"/);
   assert.ok(!/(?:href|src)="\//.test(html), 'pharmacy page uses root-absolute asset paths');
+  assert.match(html, /<link rel="canonical" href="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/">/);
+  assert.match(html, /og:url" content="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/"/);
   assert.equal((html.match(/<table/g) || []).length, 0);
   assert.equal((html.match(/\sstyle=/g) || []).length, 0);
   assert.equal((html.match(/\son[a-z]+=/g) || []).length, 0);
@@ -288,9 +292,9 @@ test('logo assets are non-cross and social preview exists', () => {
 
 test('deployment workflow and legacy separation are in place', () => {
   const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');
-  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /actions\/upload-pages-artifact@v5/);
   assert.match(workflow, /path: \.\/public/);
-  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /actions\/deploy-pages@v5/);
   assert.ok(existsSync(join(ROOT, 'public', '.nojekyll')));
   assert.ok(existsSync(join(ROOT, 'legacy', 'server.js')));
   assert.ok(existsSync(join(ROOT, 'legacy', 'api.test.js')));

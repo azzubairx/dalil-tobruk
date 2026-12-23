@@ -4,8 +4,8 @@
 
 الموقع ثابت بالكامل (HTML وCSS وJavaScript خام) وينشر على GitHub Pages، بينما تُحفظ تقييمات الزوار والاقتراحات في Supabase.
 
-- الصفحة الرئيسية: https://azzubairx.github.io/dalil-tobruk/
-- دليل الصيدليات: https://azzubairx.github.io/dalil-tobruk/pharmacies/
+- الصفحة الرئيسية: https://azzubair.ly/dalil-tobruk/
+- دليل الصيدليات: https://azzubair.ly/dalil-tobruk/pharmacies/
 
 ## التشغيل المحلي
 
@@ -109,6 +109,7 @@ npm test
 ## النشر
 
 - المستودع: `azzubairx/dalil-tobruk`.
+- العنوان المنشور: `https://azzubair.ly/dalil-tobruk/` (نطاق `azzubair.ly` المربوط بحساب GitHub Pages؛ وروابط `azzubairx.github.io/dalil-tobruk/` تحوّل إليه تلقائيًا).
 - النشر تلقائي عبر `.github/workflows/pages.yml` من مجلد `public/` عند كل دفع إلى `main`.
 - جميع مسارات الأصول داخل الصفحات نسبية لتعمل تحت مسار GitHub Pages الفرعي `/dalil-tobruk/`.
 - صفحة `404.html` تستخدم `<base href="/dalil-tobruk/">`؛ إذا رُبط نطاق مستقل بجذر الموقع لاحقًا فيجب تحديث هذا السطر.
