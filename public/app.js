@@ -420,7 +420,7 @@
     if (phones.length) {
       contact = `<div class="phone-rows">${phoneRows}</div>`;
     } else {
-      contact = `<p class="no-phone">لا يوجد رقم عام موثّق لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : ''}. يمكنك تقييمها أو البحث عنها على الخريطة.</p>`;
+      contact = `<p class="no-phone">لا يوجد رقم عام موثّق لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : pharmacy.origin === 'facebook_page' ? ' ضمن صفحات فيسبوك' : ''}. يمكنك تقييمها أو البحث عنها على الخريطة.</p>`;
       if (pharmacy.facebook) {
         contact += `<a class="btn btn-fb" href="${esc(pharmacy.facebook)}" target="_blank" rel="noopener noreferrer">${ICON.ext}<span>صفحة الصيدلية على فيسبوك</span></a>`;
       }
@@ -438,7 +438,7 @@
     const tags = `
       <div class="card-tags">
         <span class="tag tag-area"${pharmacy.area === 'غير مذكور' ? ' title="المنطقة التفصيلية غير مذكورة في المصدر"' : ''}>${esc(areaLabel(pharmacy))}</span>
-        ${pharmacy.origin === 'directory' ? '<span class="tag tag-soft">من دليل فيسبوك</span>' : ''}
+        ${pharmacy.origin === 'directory' ? '<span class="tag tag-soft">من دليل فيسبوك</span>' : pharmacy.origin === 'facebook_page' ? '<span class="tag tag-soft">من فيسبوك</span>' : ''}
       </div>`;
 
     const aliasHTML = (pharmacy.aliases || []).length

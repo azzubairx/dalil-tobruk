@@ -20,16 +20,18 @@ const hasPhone = (p, number) => phonesOf(p).includes(number);
 
 test('active dataset is coherent, unique, and complete', () => {
   assert.equal(meta.title, 'دليل صيدليات طبرق');
-  assert.equal(meta.verified_on, '2026-12-23');
-  assert.equal(meta.count, 149);
-  assert.equal(meta.archived_count, 3);
-  assert.equal(pharmacies.length, 149);
-  assert.equal(new Set(pharmacies.map((p) => p.id)).size, 149);
+  assert.equal(meta.verified_on, '2026-12-25');
+  assert.equal(meta.count, 157);
+  assert.equal(meta.archived_count, 2);
+  assert.equal(pharmacies.length, 157);
+  assert.equal(new Set(pharmacies.map((p) => p.id)).size, 157);
   assert.equal(meta.with_phone, pharmacies.filter((p) => p.phones.length > 0).length);
   assert.equal(meta.with_mobile, pharmacies.filter((p) => p.phones.some((phone) => phone.kind === 'mobile')).length);
   assert.equal(meta.with_whatsapp, pharmacies.filter((p) => p.phones.some((phone) => phone.whatsapp)).length);
   assert.equal(meta.with_facebook, pharmacies.filter((p) => p.facebook).length);
   assert.equal(meta.directory_only, pharmacies.filter((p) => p.origin === 'directory').length);
+  assert.equal(meta.facebook_page_only, pharmacies.filter((p) => p.origin === 'facebook_page').length);
+  assert.equal(meta.facebook_page_only, 7);
   assert.equal(meta.with_google_rating, pharmacies.filter((p) => p.google_rating != null).length);
 
   for (const p of pharmacies) {
@@ -67,15 +69,16 @@ test('active dataset is coherent, unique, and complete', () => {
 
 test('area counts add up and match the dataset metadata', () => {
   const areaTotal = Object.values(meta.areas).reduce((sum, n) => sum + n, 0);
-  assert.equal(areaTotal, 149);
+  assert.equal(areaTotal, 157);
   const counted = {};
   for (const p of pharmacies) counted[p.area] = (counted[p.area] || 0) + 1;
   assert.deepEqual(counted, meta.areas);
   assert.equal(meta.excluded_candidates, 23);
   assert.equal(meta.merged_duplicates, 1);
   const sourcesMd = readFileSync(join(ROOT, 'SOURCES.md'), 'utf8');
-  assert.match(sourcesMd, /149/);
-  assert.match(sourcesMd, /2026-12-23/);
+  assert.match(sourcesMd, /157/);
+  assert.match(sourcesMd, /2026-12-25/);
+  assert.match(sourcesMd, /مراجعة صفحات فيسبوك/);
   assert.match(sourcesMd, /الاستبعادات/);
   assert.match(sourcesMd, /الأرشيف/);
 });
@@ -126,10 +129,10 @@ test('social-media enrichment is applied and outdated numbers are removed', () =
 });
 
 test('inactive pharmacies are archived, not active', () => {
-  assert.equal(archived.length, 3);
-  assert.equal(archive.meta.count, 3);
+  assert.equal(archived.length, 2);
+  assert.equal(archive.meta.count, 2);
   assert.match(archive.meta.rule, /سنتين/);
-  for (const id of ['ph-8e018428', 'ph-edc2e0c5', 'ph-6d3f29b1']) {
+  for (const id of ['ph-8e018428', 'ph-edc2e0c5']) {
     assert.ok(!byId.has(id), `${id} should not be in active list`);
     const record = archived.find((item) => item.id === id);
     assert.ok(record, `${id} should be in archive`);
@@ -141,9 +144,74 @@ test('inactive pharmacies are archived, not active', () => {
       assert.match(record.archive.last_activity, /^\d{4}-\d{2}-\d{2}$/);
     }
   }
+  assert.ok(!archived.some((item) => item.id === 'ph-6d3f29b1'), 'restored record must not stay archived');
   assert.ok(!byId.has('ph-8e018428'));
   const durban = archived.find((item) => item.id === 'ph-8e018428');
   assert.equal(durban.name, 'Durban Pharmacy');
+});
+
+test('Facebook page review enriches records, restores دنيا الصحة, and adds verified pages', () => {
+  const dunia = byId.get('ph-6d3f29b1');
+  assert.ok(dunia, 'دنيا الصحة should be active again');
+  assert.equal(dunia.name, 'صيدلية دنيا الصحة');
+  assert.equal(dunia.facebook, 'https://www.facebook.com/profile.php?id=61572468052980');
+  assert.ok(hasPhone(dunia, '0922999648'));
+  assert.ok(hasPhone(dunia, '0925599553'));
+  assert.match(dunia.notes, /2025-08-01/);
+
+  const zohor = pharmacies.find((p) => p.name === 'صيدلية الزهور');
+  assert.ok(zohor);
+  assert.equal(zohor.origin, 'facebook_page');
+  assert.equal(zohor.facebook, 'https://www.facebook.com/Alzohor.pharmacy');
+  assert.ok(hasPhone(zohor, '0924449644'));
+  assert.equal(zohor.area, 'حي الزهور');
+
+  const libya = pharmacies.find((p) => p.name === 'صيدلية ليبيا');
+  assert.ok(libya);
+  assert.equal(libya.origin, 'facebook_page');
+  assert.ok(hasPhone(libya, '0920433756'));
+  assert.equal(libya.area, 'غير مذكور');
+
+  for (const name of ['صيدلية المعلم', 'صيدلية باب الزيتون', 'صيدلية نسيبة', 'صيدلية التفاح الأخضر', 'صيدلية طبيب الطبيه']) {
+    const page = pharmacies.find((p) => p.name === name);
+    assert.ok(page, `missing Facebook-only record ${name}`);
+    assert.equal(page.origin, 'facebook_page');
+    assert.equal(page.phones.length, 0);
+  }
+
+  const ahmed = byId.get('ph-39798320');
+  assert.equal(ahmed.facebook, 'https://www.facebook.com/profile.php?id=100086449062912');
+  assert.match(ahmed.notes, /alshifacenterpharmacy@gmail\.com/);
+  const aban2 = byId.get('ph-a3f4edb3');
+  assert.equal(aban2.facebook, 'https://www.facebook.com/profile.php?id=61560971414789');
+  assert.ok(hasPhone(aban2, '0925041777'));
+
+  const libbo = byId.get('ph-c79a5540');
+  assert.equal(libbo.facebook, 'https://www.facebook.com/profile.php?id=61564479535670');
+  assert.match(libbo.notes, /429319603588156/);
+
+  const khaleej = byId.get('ph-14a00b55');
+  assert.ok(hasPhone(khaleej, '0627501368'));
+  assert.ok(hasPhone(khaleej, '0916243352'));
+  assert.match(khaleej.notes, /0916243352/);
+
+  const manar = byId.get('ph-d77c559a');
+  assert.ok(hasPhone(manar, '0916016101'));
+  assert.ok(hasPhone(manar, '0919293098'));
+  assert.match(manar.notes, /pharmacyalmanar@gmail\.com/);
+
+  const omarbin = byId.get('ph-9c0c3ae0');
+  assert.equal(omarbin.facebook, 'https://www.facebook.com/OmarBanAlkhattab');
+  assert.ok(hasPhone(omarbin, '0925556620'));
+  assert.ok(omarbin.sources.some((s) => s.type === 'facebook_page' && s.url.endsWith('/OmarBanAlkhattab')));
+
+  for (const source of pharmacies.flatMap((p) => p.sources)) {
+    assert.equal(source.retrieved, '2026-12-25');
+  }
+
+  const app = readFileSync(join(PUBLIC, 'app.js'), 'utf8');
+  assert.match(app, /من فيسبوك/);
+  assert.match(app, /ضمن صفحات فيسبوك/);
 });
 
 test('CSV, XLSX, and public copies are present and consistent', () => {
@@ -159,7 +227,7 @@ test('CSV, XLSX, and public copies are present and consistent', () => {
   assert.ok(!csv.includes('ph-8e018428'));
   assert.ok(csv.includes('ph-559c7f05'));
   const lines = csv.trim().split(/\r?\n/);
-  assert.equal(lines.length, 150, 'header plus 149 active rows');
+  assert.equal(lines.length, 158, 'header plus 157 active rows');
   const header = lines[0].replace(/^\uFEFF/, '');
   assert.match(header, /الهواتف المحلية/);
   assert.match(header, /فيسبوك/);

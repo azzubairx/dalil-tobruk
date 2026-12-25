@@ -37,11 +37,16 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIR = ROOT / "scripts" / "sources"
 DATA_DIR = ROOT / "data"
-VERIFIED_ON = "2026-12-23"
+VERIFIED_ON = "2026-12-25"
 CITY_QUERY = "طبرق، ليبيا"
 
 RAW = json.loads((SOURCES_DIR / "google_tobruk_candidates.json").read_text(encoding="utf-8"))
 DIR_PAGES = json.loads((SOURCES_DIR / "facebook_directory_pages.json").read_text(encoding="utf-8"))
+FB_PAGES = json.loads((SOURCES_DIR / "facebook_pharmacy_pages.json").read_text(encoding="utf-8"))
+FB_ENRICH: dict[str, dict] = FB_PAGES.get("enrich", {})
+FB_NEW_RECORDS: list[dict] = FB_PAGES.get("new_records", [])
+FB_NEW_UPDATES: dict[str, dict] = FB_PAGES.get("new_record_updates", {})
+FB_UNARCHIVE: set[str] = set(FB_PAGES.get("unarchive", []))
 
 # ---------------------------------------------------------------------------
 # Exclusions, merges, and curated enrichment
@@ -611,19 +616,19 @@ ARCHIVED = {
         "reason": "مضى أكثر من سنتين دون نشاط موثّق على وسائل التواصل الاجتماعي؛ لم يُعثر على صفحة فيسبوك حديثة باسمها في طبرق.",
         "last_activity": None,
         "evidence": ["https://www.google.com/maps/place/?q=place_id:ChIJ2Zjmfb0cfhQR9xmwW1FGDDY"],
-        "archived_on": VERIFIED_ON,
+        "archived_on": "2026-12-23",
     },
     128: {
         "reason": "آخر نشاط ظاهر على صفحة فيسبوك بتاريخ 13 يوليو 2023، أي أكثر من سنتين دون نشاط.",
         "last_activity": "2023-07-13",
         "evidence": ["https://www.facebook.com/100492662934842"],
-        "archived_on": VERIFIED_ON,
+        "archived_on": "2026-12-23",
     },
     148: {
         "reason": "صفحة فيسبوك لم تعد متاحة ولم يظهر نشاط حديث خلال أكثر من سنتين، ولا يوجد رقم هاتف أو صفحة نشطة تعوّض ذلك.",
         "last_activity": None,
         "evidence": ["https://www.facebook.com/481890574998339"],
-        "archived_on": VERIFIED_ON,
+        "archived_on": "2026-12-23",
     },
 }
 
@@ -757,6 +762,81 @@ def add_phone(phones: list[dict], raw: str, source_id: str) -> None:
     phones.append({**info, "source_ids": [source_id]})
 
 
+def merge_enrich(base: dict, add: dict) -> dict:
+    """Merge a Facebook-review entry over the curated ENRICH entry without drops."""
+    if not add:
+        return base
+    merged = dict(base)
+    for field in ("name", "address", "area", "facebook", "website"):
+        if add.get(field):
+            merged[field] = add[field]
+    aliases = list(base.get("aliases", []))
+    for alias in add.get("aliases", []):
+        if alias not in aliases:
+            aliases.append(alias)
+    if aliases:
+        merged["aliases"] = aliases
+    sources = list(base.get("sources", []))
+    for src in add.get("sources", []):
+        tup = (src["key"], src["type"], src["label"], src["url"])
+        if any(s[0] == src["key"] for s in sources):
+            sources = [tup if s[0] == src["key"] else s for s in sources]
+        else:
+            sources.append(tup)
+    if sources:
+        merged["sources"] = sources
+    phones = list(base.get("phones", [])) + [tuple(p) for p in add.get("phones", [])]
+    if phones:
+        merged["phones"] = phones
+    notes = base.get("notes", "")
+    if add.get("notes"):
+        notes = add["notes"]
+    if add.get("notes_append"):
+        notes = f"{notes} {add['notes_append']}".strip() if notes else add["notes_append"]
+    if notes:
+        merged["notes"] = notes
+    if add.get("drop_raw_phone"):
+        merged["drop_raw_phone"] = True
+    if add.get("drop_google_site"):
+        merged["drop_google_site"] = True
+    return merged
+
+
+def apply_new_record_update(item: dict) -> dict:
+    update = FB_NEW_UPDATES.get(item["key"])
+    if not update:
+        return item
+    merged = dict(item)
+    for field in ("name", "address", "area", "facebook", "website", "origin"):
+        if update.get(field):
+            merged[field] = update[field]
+    aliases = list(item.get("aliases", []))
+    for alias in update.get("aliases", []):
+        if alias not in aliases:
+            aliases.append(alias)
+    if aliases:
+        merged["aliases"] = aliases
+    sources = list(item.get("sources", []))
+    for src in update.get("sources", []):
+        tup = (src["key"], src["type"], src["label"], src["url"])
+        if any(s[0] == src["key"] for s in sources):
+            sources = [tup if s[0] == src["key"] else s for s in sources]
+        else:
+            sources.append(tup)
+    merged["sources"] = sources
+    phones = list(item.get("phones", [])) + [tuple(p) for p in update.get("phones", [])]
+    if phones:
+        merged["phones"] = phones
+    notes = item.get("notes", "")
+    if update.get("notes"):
+        notes = update["notes"]
+    if update.get("notes_append"):
+        notes = f"{notes} {update['notes_append']}".strip() if notes else update["notes_append"]
+    if notes:
+        merged["notes"] = notes
+    return merged
+
+
 def maps_url(lat: float | None, lng: float | None, name: str, address: str) -> str:
     if lat is not None and lng is not None and address and address != "طبرق":
         return f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
@@ -770,7 +850,8 @@ def maps_url(lat: float | None, lng: float | None, name: str, address: str) -> s
 
 def build_raw_record(index: int) -> dict:
     raw = RAW[index]
-    extra = ENRICH.get(index, {})
+    record_key = record_id(raw["id"])
+    extra = merge_enrich(ENRICH.get(index, {}), FB_ENRICH.get(record_key, {}))
     name = extra.get("name") or re.sub(r"\s+", " ", raw["name"].replace("\u200f", "").replace("\u200e", "")).strip()
     name = name.replace("صيدليه", "صيدلية")
     name = re.sub(r"^صيدليةال", "صيدلية ال", name)
@@ -865,11 +946,15 @@ def build() -> dict:
         raise ValueError("Index listed as both excluded and merged")
     if set(ARCHIVED) & (set(EXCLUDED) | set(MERGED)):
         raise ValueError("Index listed as both archived and excluded/merged")
+    archived_ids = {record_id(RAW[i]["id"]) for i in ARCHIVED}
+    unknown_unarchive = FB_UNARCHIVE - archived_ids
+    if unknown_unarchive:
+        raise ValueError(f"Unarchive IDs not found in ARCHIVED: {sorted(unknown_unarchive)}")
 
     for index in range(len(RAW)):
         if index in EXCLUDED or index in MERGED:
             continue
-        if index in ARCHIVED:
+        if index in ARCHIVED and record_id(RAW[index]["id"]) not in FB_UNARCHIVE:
             record = build_raw_record(index)
             record["archived"] = True
             record["archive"] = ARCHIVED[index]
@@ -881,7 +966,11 @@ def build() -> dict:
         records.append(record)
 
     for item in NEW_RECORDS:
-        records.append(build_new_record(item))
+        records.append(build_new_record(apply_new_record_update(item)))
+    for item in FB_NEW_RECORDS:
+        prepared = dict(item)
+        prepared["sources"] = [(s["key"], s["type"], s["label"], s["url"]) for s in item["sources"]]
+        records.append(build_new_record(prepared))
 
     ids = [r["id"] for r in records]
     if len(ids) != len(set(ids)):
@@ -910,15 +999,16 @@ def build() -> dict:
         "with_facebook": sum(1 for r in records if r["facebook"]),
         "with_google_rating": sum(1 for r in records if r["google_rating"] is not None),
         "directory_only": sum(1 for r in records if r["origin"] == "directory"),
+        "facebook_page_only": sum(1 for r in records if r["origin"] == "facebook_page"),
         "from_facebook_posts": sum(1 for r in records if r["origin"] == "facebook_post"),
         "areas": dict(sorted(by_area.items(), key=lambda kv: (-kv[1], kv[0]))),
         "source_mentions": dict(sources_counter),
         "methodology": {
-            "discovery": "بحث Google Maps بعبارات عربية وإنجليزية عن الصيدليات داخل نطاق طبرق، ثم تدقيق النتائج يدويًا لاستبعاد المراكز البيطرية وشركات الاستيراد والكليات والمواقع خارج المدينة، وإضافة سجلات موثقة من صفحات ومنشورات فيسبوك العامة.",
-            "enrichment": "مقارنة مع صفحات فيسبوك الرسمية وصفحات فيسبوك المرآة في salons10.com وbusinesses10.com وshops1000.com لاستخراج أرقام الهواتف والعناوين وروابط الصفحات الرسمية، مع اعتماد الرقم المعروض على الصفحة الرسمية عند اختلافه عن Google Maps.",
+            "discovery": "بحث Google Maps بعبارات عربية وإنجليزية عن الصيدليات داخل نطاق طبرق، ثم تدقيق النتائج يدويًا لاستبعاد المراكز البيطرية وشركات الاستيراد والكليات والمواقع خارج المدينة، وبحث في صفحات فيسبوك العامة عن صيدليات طبرق في 25 ديسمبر 2026 لاستكمال البيانات وإضافة الصفحات الموثقة.",
+            "enrichment": "مقارنة مع صفحات فيسبوك الرسمية وصفحات فيسبوك المرآة في salons10.com وbusinesses10.com وshops1000.com لاستخراج أرقام الهواتف والعناوين وروابط الصفحات الرسمية. وفي 25 ديسمبر 2026 روجعت صفحات فيسبوك العامة التي ظهرت في بحث فيسبوك لصيدليات طبرق، وأُضيفت بياناتها إلى السجلات المطابقة فقط مع إبقاء أرقام Google Maps عند اختلافها وبيان المصدر في الملاحظات.",
             "ratings": "تقييمات الزوار محسوبة من أربعة معايير رقمية فقط (1 إلى 5) وتُحفظ في قاعدة بيانات المشروع؛ لا نصوص أو تعليقات.",
-            "caveats": "الأرقام والعناوين كما ظهرت في المصادر بتاريخ التحقق؛ قد تتغير. لم تُدرج أرقام مشتقة من معرّفات الصفحات أو أرقام حجز غير مؤكدة. روابط واتساب تُفتح للأرقام الجوالة وتتوقف فعاليتها على تسجيل الرقم في واتساب.",
-            "archiving": "تُستبعد من القائمة النشطة الصيدليات التي مضى على آخر نشاط موثق لها على وسائل التواصل الاجتماعي أكثر من سنتين، أو التي لم تعد صفحاتها متاحة، وتُحفظ في ملف الأرشيف مع سبب الأرشفة وتاريخه.",
+            "caveats": "الأرقام والعناوين كما ظهرت في المصادر بتاريخ التحقق؛ قد تتغير. لم تُدرج أرقام مشتقة من معرّفات الصفحات أو أرقام حجز غير مؤكدة. روابط واتساب تُفتح للأرقام الجوالة وتتوقف فعاليتها على تسجيل الرقم في واتساب. بعض الصفحات تحمل الاسم نفسه أو عناوين متقاربة دون ما يحسم اتحادها أو تفريقها، فأُبقيت السجلات منفصلة مع بيان الالتباس، وبعض السجلات المضافة من فيسبوك فقط لا تعرض رقم هاتف أو عنوانًا أدق من «طبرق».",
+            "archiving": "تُستبعد من القائمة النشطة الصيدليات التي مضى على آخر نشاط موثق لها على وسائل التواصل الاجتماعي أكثر من سنتين، أو التي لم تعد صفحاتها متاحة، وتُحفظ في ملف الأرشيف مع سبب الأرشفة وتاريخه. يُعاد السجل إلى القائمة النشطة إذا عُثر على صفحة حديثة موثقة تطابقه.",
         },
     }
     meta["excluded_candidates"] = len(EXCLUDED)
@@ -1191,6 +1281,7 @@ def write_sources_md(dataset: dict) -> None:
     add(f"- صيدليات لديها رقم جوال (واتساب محتمل): {meta['with_mobile']}.")
     add(f"- صيدليات لديها صفحة فيسبوك: {meta['with_facebook']}.")
     add(f"- سجلات من أدلة فيسبوك فقط (لم تظهر في Google Maps): {meta['directory_only']}.")
+    add(f"- سجلات من صفحات فيسبوك فقط (لم تظهر في Google Maps): {meta['facebook_page_only']}.")
     add(f"- سجلات مستبعدة من قائمة Google Maps: {meta['excluded_candidates']}، وسجلات مكررة مدموجة: {meta['merged_duplicates']}.")
     add("")
     add("## المصادر المستخدمة")
@@ -1199,6 +1290,7 @@ def write_sources_md(dataset: dict) -> None:
     add("2. صفحات فيسبوك الرسمية للصيدليات، إما عبر رابط الموقع في Google Maps أو عبر البحث في الأدلة المرآة.")
     add("3. أدلة تعرض محتوى صفحات فيسبوك: salons10.com وbusinesses10.com وshops1000.com. اعتُمدت فقط الأرقام المنشورة صراحة في حقل هاتف الدليل أو نص المنشور، ولم تُستنتج أرقام من معرّفات الصفحات.")
     add(f"4. منشور فيسبوك العام لصفحة صيدليات طبرق: {FB_POST} (أُضيفت منه أرقام وعناوين صيدليات الشعبية وقباء والوتين، مع مراجعة الصفحات الرسمية عند توفرها).")
+    add("5. بحث فيسبوك في صفحات الصيدليات العامة بتاريخ 25 ديسمبر 2026 عبر عبارات مثل «صيدليات طبرق» و«صيدلية في طبرق» و«صيدليه طبرق»، ثم فتح الصفحات التي تحمل اسمًا مطابقًا أو قريبًا وأدلة طبرق في العنوان أو النبذة، وقراءة الهاتف والبريد والعنوان والروابط المنشورة في الصفحة.")
     add("")
     add("## الصفحات الرسمية المُراجعة والمحدّثة")
     add("")
@@ -1212,6 +1304,34 @@ def write_sources_md(dataset: dict) -> None:
     add("- صيدلية النجاة: الصفحة الرسمية — الرقم الإضافي 0916012202.")
     add("- صيدلية مصحة عافية: الصفحة الرسمية — الرقم 0921368436.")
     add("- صيدلية عمر المختار البردي: الصفحة الرسمية — الرقم 0911159591.")
+    add("")
+    add("## مراجعة صفحات فيسبوك (25 ديسمبر 2026)")
+    add("")
+    add(f"شملت المراجعة {len(FB_ENRICH)} سجلًا أُضيفت إليها بيانات من صفحة فيسبوك عامة، مع إبقاء البيانات السابقة ودمج المصادر. ولم تُستنتج أرقام من معرّفات الصفحات؛ كل رقم مذكور ظهر نصًا على الصفحة أو في المصدر السابق.")
+    add("")
+    add("### سجلات أُضيف إليها بيانات من صفحات فيسبوك")
+    add("")
+    active_by_id = {r["id"]: r for r in dataset["pharmacies"]}
+    for rid, entry in FB_ENRICH.items():
+        record = active_by_id.get(rid)
+        label = record["name"] if record else rid
+        urls = "، ".join(s["url"] for s in entry.get("sources", []))
+        add(f"- {label} ({rid}): {urls}.")
+    add("")
+    add("### سجلات جديدة من صفحات فيسبوك")
+    add("")
+    for item in FB_NEW_RECORDS:
+        add(f"- {item['name']} — {item['address']} — {item['facebook']}.")
+    add("")
+    add("### روابط صفحات حُدّثت لسجلات قائمة")
+    add("")
+    for key in FB_NEW_UPDATES:
+        name = next((r["name"] for r in dataset["pharmacies"] if r["id"] == record_id(key)), key)
+        add(f"- {name}: {FB_NEW_UPDATES[key].get('facebook', '')}.")
+    for rid in sorted(FB_UNARCHIVE):
+        record = active_by_id.get(rid)
+        if record:
+            add(f"- أُعيد إلى القائمة النشطة: {record['name']} ({rid}) بعد ظهور صفحة فيسبوك حالية مطابقة.")
     add("")
     add("## الاستبعادات")
     add("")
@@ -1235,7 +1355,7 @@ def write_sources_md(dataset: dict) -> None:
     add("")
     add("## سجلات أدلة أُضيفت ولم تظهر في Google Maps")
     add("")
-    for item in NEW_RECORDS:
+    for item in [apply_new_record_update(i) for i in NEW_RECORDS] + FB_NEW_RECORDS:
         phone = "، ".join(p[0] for p in item.get("phones", [])) or "لا يوجد هاتف عام"
         add(f"- {item['name']} — {item['address']} — {phone}.")
     add("")
@@ -1281,7 +1401,7 @@ def main() -> None:
     (public_data / "pharmacies.json").write_bytes((DATA_DIR / "pharmacies.json").read_bytes())
     meta = dataset["meta"]
     print(f"Built {meta['count']} pharmacies ({meta['archived_count']} archived)")
-    for k in ("with_phone", "with_mobile", "with_whatsapp", "with_facebook", "with_google_rating", "directory_only", "excluded_candidates", "merged_duplicates"):
+    for k in ("with_phone", "with_mobile", "with_whatsapp", "with_facebook", "with_google_rating", "directory_only", "facebook_page_only", "excluded_candidates", "merged_duplicates"):
         print(f"  {k}: {meta[k]}")
     print("  areas:", json.dumps(meta["areas"], ensure_ascii=False))
 

@@ -1,0 +1,363 @@
+{
+  "retrieved": "2026-12-25",
+  "description": "Review of public Facebook pharmacy pages found through Facebook search on 2026-12-25. Enrichment is keyed by the stable record ID generated from the Google Maps candidate; new records and new-record updates are keyed explicitly.",
+  "enrich": {
+    "ph-4e228768": {
+      "facebook": "https://www.facebook.com/profile.php?id=100085184793241",
+      "address": "باب درنة، بجوار عيادة باب درنة للأمومة والطفولة، طبرق",
+      "phones": [["0924692718", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100085184793241"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية أبان» على فيسبوك."
+    },
+    "ph-84d4cf5a": {
+      "facebook": "https://www.facebook.com/pharmacy.ahmady",
+      "aliases": ["صيدلية الأحمدي الإلكترونية"],
+      "phones": [["0917458506", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/pharmacy.ahmady"}],
+      "notes_append": "الهاتف من صفحة «صيدلية الأحمدي الإلكترونية - طبرق» على فيسبوك؛ وتعرض الصفحة حساب تيك توك @alahmadypharmcy."
+    },
+    "ph-91ef1ebb": {
+      "facebook": "https://www.facebook.com/profile.php?id=61573555243933",
+      "address": "أمفوز رابعة، شارع معمل ابن الرشد، بجوار حلواني نور للمخبوزات ومجمع 24 الغذائي، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61573555243933"}],
+      "notes_append": "العنوان وخدمة التوصيل داخل المدينة وخارجها من صفحة «صيدلية إشبيليا 2» على فيسبوك. تعرض الصفحة الرقم 0923914356 لهذا الفرع، والرقم 0927821427 المعروض على الفرع الرئيسي في سجل Google Maps؛ أُبقي لكل سجل رقمه."
+    },
+    "ph-729cb478": {
+      "facebook": "https://www.facebook.com/profile.php?id=100086260184631",
+      "address": "حي الحرية، مقابل مجمع باب الحرية للمواد الغذائية، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100086260184631"}],
+      "notes_append": "العنوان من صفحة «صيدلية الأطباء طبرق» على فيسبوك. وتوجد صفحة أخرى باسم «صيدلية الأطباء» (معرف 100082965874471) تذكر موقعًا بالقرب من مفوز خليل مصطفى بجانب محل الياسمين للمستلزمات، ولم يتضح ما إذا كانت للصيدلية نفسها."
+    },
+    "ph-7a417d36": {
+      "facebook": "https://www.facebook.com/profile.php?id=61560228901856",
+      "address": "طريق 2000، بجوار عصائر أشنابو، طبرق",
+      "phones": [["0911754604", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61560228901856"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدليه إيمان» على فيسبوك؛ وتعرض الصفحة حساب تيك توك @User1917219748691."
+    },
+    "ph-df234f77": {
+      "facebook": "https://www.facebook.com/profile.php?id=61570201847009",
+      "address": "مفترق التسليح دربن، بجوار سوق ودان، طبرق",
+      "phones": [["0920060369", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61570201847009"}],
+      "notes_append": "الهاتف والعنوان والبريد babalsalampharmcy2024@gmail.com من صفحة «صيدلية باب السلام 2 - طبرق»؛ وتعرض الصفحة أنها مفتوحة على مدار الساعة."
+    },
+    "ph-bc6cc9ea": {
+      "facebook": "https://www.facebook.com/profile.php?id=100095411551262",
+      "address": "شارع سوق النسر، بالقرب من عيادة أحمد حسين، طبرق",
+      "phones": [["0922772023", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100095411551262"}],
+      "notes_append": "الهاتف والعنوان والبريد albaraapharmacy72023@gmail.com من صفحة «صيدلية البراء»؛ وتعرض الصفحة خدمة التوصيل."
+    },
+    "ph-8278953f": {
+      "address": "حي الخليج، بالقرب من محطة شل عز الدين، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/oxford006"}],
+      "notes_append": "صفحة Oxford Pharmacy على فيسبوك تعرض العنوان أعلاه والبريد Oxford.pharmacy18@gmail.com، ولا تعرض رقم هاتف."
+    },
+    "ph-8eee6469": {
+      "facebook": "https://www.facebook.com/profile.php?id=100078416695701",
+      "address": "شارع فلسطين، بالقرب من شركة المدار، طبرق",
+      "phones": [["0944567093", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100078416695701"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية الأمل _ طبرق» على فيسبوك. وتوجد صفحة أخرى باسم «صيدلية الامل» (معرف 61551172674805) بلا هاتف أو عنوان."
+    },
+    "ph-4c9afb77": {
+      "facebook": "https://www.facebook.com/profile.php?id=61566842957926",
+      "phones": [["0918895888", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61566842957926"}],
+      "notes_append": "صفحة «صيدلية انوار الخليج» تؤكد الرقم 0918895888 وتذكر العنوان «حي الخليج بجوار شل عز الدين»؛ أُبقي عنوان Google Maps «حي الخليج، مقابل مول إشبيليا» لاختلاف الوصف."
+    },
+    "ph-9f64829c": {
+      "facebook": "https://www.facebook.com/profile.php?id=100087389620369",
+      "address": "حي الخليج، مفترق المصفاة، طبرق",
+      "phones": [["0918885411", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100087389620369"}],
+      "notes_append": "الهاتف والعنوان والبريد ahmed.almsalaty92@gmail.com من صفحة «صيدلية جلفار - طبرق»."
+    },
+    "ph-14a00b55": {
+      "facebook": "https://www.facebook.com/profile.php?id=100063740701482",
+      "address": "حي الخليج، بجوار محطة بنزين عز الدين، طبرق",
+      "phones": [["0916243352", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100063740701482"}],
+      "notes_append": "صفحة «صيدلية الخليج» تعرض الرقم 0916243352 والعنوان أعلاه وحساب تيك توك @alkhaleej24، بينما يحمل سجل Google Maps الرقم 0627501368؛ أُبقي الرقمان مع بيان المصدر."
+    },
+    "ph-ed2d7dbf": {
+      "facebook": "https://www.facebook.com/profile.php?id=100071973901847",
+      "address": "طريق 2000، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100071973901847"}],
+      "notes_append": "صفحة «صيدلية الخوارزمي طبرق» تذكر العنوان «طريق 2000» ولا تعرض رقم هاتف."
+    },
+    "ph-0d91d155": {
+      "facebook": "https://www.facebook.com/profile.php?id=100057520086175",
+      "address": "حي القدس، طريق اطبيرق، بجانب المفترق بعد جامع الضباط، طبرق",
+      "phones": [["0922726076", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100057520086175"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية دار الدواء / طبرق». يوجد سجلان في Google Maps بالاسم نفسه وحي القدس نفسه تفصل بينهما نحو 3.5 كم، ولم يتضح ما إذا كانا فرعين أم تكرارًا؛ أُبقي السجلان مع الإشارة إلى الصفحة المشتركة."
+    },
+    "ph-c1838621": {
+      "facebook": "https://www.facebook.com/profile.php?id=100057520086175",
+      "address": "حي القدس، طريق اطبيرق، بجانب المفترق بعد جامع الضباط، طبرق",
+      "phones": [["0922726076", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100057520086175"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية دار الدواء / طبرق». يوجد سجلان في Google Maps بالاسم نفسه وحي القدس نفسه تفصل بينهما نحو 3.5 كم، ولم يتضح ما إذا كانا فرعين أم تكرارًا؛ أُبقي السجلان مع الإشارة إلى الصفحة المشتركة."
+    },
+    "ph-7945744a": {
+      "facebook": "https://www.facebook.com/profile.php?id=100078952980893",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100078952980893"}],
+      "notes_append": "صفحة «صيدلية الرحمة طبرق» متاحة ولا تعرض رقم هاتف أو عنوانًا آخر."
+    },
+    "ph-bbcebbaf": {
+      "facebook": "https://www.facebook.com/profile.php?id=100063597645530",
+      "address": "شارع عمر المختار (فينيسيا)، مقابل مدرسة شهيد الطيار، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100063597645530"}],
+      "notes_append": "العنوان من صفحة «صيدلية السراج طبرق»؛ ولا تعرض الصفحة رقم هاتف."
+    },
+    "ph-4be924c9": {
+      "name": "صيدلية شريان الحياة",
+      "facebook": "https://www.facebook.com/profile.php?id=100090020220457",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100090020220457"}],
+      "notes_append": "صفحة «صيدلية شريان الحياة طبرق» متاحة ولا تعرض رقم هاتف أو عنوانًا يتجاوز «طبرق»."
+    },
+    "ph-bc7e7e7b": {
+      "facebook": "https://www.facebook.com/profile.php?id=61577645523182",
+      "address": "شعبية الجيش، طبرق",
+      "phones": [["0945469165", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61577645523182"}],
+      "notes_append": "صفحة «صيدلية الشعبية Alshabyia pharmacy» تؤكد الرقم 0945469165 وتذكر العنوان «شعبية الجيش»."
+    },
+    "ph-9765712e": {
+      "facebook": "https://www.facebook.com/AHMEDALSALINI",
+      "address": "شارع شاهر روحة، طبرق",
+      "phones": [["0926379297", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/AHMEDALSALINI"}],
+      "notes_append": "صفحة «صيدلية الصحابة طبرق» تؤكد الهاتف 0926379297 وتذكر العنوان «شارع شاهر روحة»."
+    },
+    "ph-93d96c79": {
+      "facebook": "https://www.facebook.com/profile.php?id=61550626422416",
+      "address": "حي الأندلس، طبرق",
+      "phones": [["0926106598", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61550626422416"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية الطبيب»؛ وتوجد صفحة أخرى باسم «صيدلية الطبيب طبرق» (معرف 100054278647701) بلا هاتف أو عنوان."
+    },
+    "ph-f066e879": {
+      "facebook": "https://www.facebook.com/profile.php?id=100083175018659",
+      "address": "شارع عمر المختار (فينيسيا)، بجوار استديو بن خيال، مقابل محل المذاق الطيب للدواجن، بالقرب من مدرسة الشهيد طيار، طبرق",
+      "phones": [["0927773747", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100083175018659"}],
+      "notes_append": "الهاتف والعنوان والبريد 3elagy.pharmacy@gmail.com من صفحة «صيدلية عِلاجي - طبرق»؛ وتعرض الصفحة خدمة التوصيل داخل مدينة طبرق."
+    },
+    "ph-9c0c3ae0": {
+      "facebook": "https://www.facebook.com/OmarBanAlkhattab",
+      "address": "حي النصر (أ)، شارع الشهيد عبدالفتاح يونس، طبرق",
+      "phones": [["0925556620", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/OmarBanAlkhattab"}],
+      "notes_append": "الهاتف والعنوان والبريد omarbinalkhattabpharmacy@gmail.com من صفحة الصيدلية؛ وتعرض الصفحة حساب إنستغرام omar_bin_alkhattab_pharmacy وحساب تيك توك @omarbinalkhattabpharmacy. السجل منفصل عن سجل «صيدلية عمر بن الخطاب» المستبعد لأنه خارج طبرق."
+    },
+    "ph-0e7f82b8": {
+      "facebook": "https://www.facebook.com/profile.php?id=61578035849822",
+      "phones": [["0914949699", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61578035849822"}],
+      "notes_append": "صفحة «صيدلية قورينا-طبرق Quorina pharmacy» تؤكد الهاتف 0914949699 والعنوان «حي التسليح»."
+    },
+    "ph-ce5c99d3": {
+      "facebook": "https://www.facebook.com/profile.php?id=61560438989273",
+      "address": "مفترق السنينات، طريق حي الأندلس، بجوار تشاركيت الأفراح، طبرق",
+      "phones": [["0923347899", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61560438989273"}],
+      "notes_append": "صفحة «صيدلية كيان طبرق» تعرض الرقم 0923347899 والعنوان أعلاه، بينما يحمل سجل Google Maps الرقم 0925459407؛ أُبقي الرقمان. وتوجد صفحة ثانية (معرف 61566074976106) بالرقم نفسه وتذكر «حي الأندلس»."
+    },
+    "ph-6b9c1d21": {
+      "facebook": "https://www.facebook.com/profile.php?id=100064154888449",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100064154888449"}],
+      "notes_append": "صفحة «صيدلية ليبيا الحرة طبرق» متاحة ولا تعرض رقم هاتف أو عنوانًا يتجاوز «طبرق»."
+    },
+    "ph-019b3603": {
+      "facebook": "https://www.facebook.com/profile.php?id=61552392746833",
+      "address": "حي المختار، مقابل معرض الهديل، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61552392746833"}],
+      "notes_append": "العنوان من صفحة «صيدلية المروة - طبرق»؛ ولا تعرض الصفحة رقم هاتف."
+    },
+    "ph-65897c37": {
+      "facebook": "https://www.facebook.com/profile.php?id=100063462755695",
+      "phones": [["0915258413", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100063462755695"}],
+      "notes_append": "صفحة «صيدلية الملاك طبرق» تعرض الرقم 0915258413 والعنوان «طريق 2000 بجوار مخبز العبد» وحساب تيك توك @cdabc2، بينما يحمل سجل Google Maps الرقم 0926258413؛ أُبقي الرقمان مع بيان المصدر."
+    },
+    "ph-d77c559a": {
+      "facebook": "https://www.facebook.com/Almanar.Drug.store",
+      "address": "حي المطار القديم، بجوار مدرسة المنار، طبرق",
+      "phones": [["0919293098", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/Almanar.Drug.store"}],
+      "notes_append": "صفحة «صيدلية المنار - طبرق» تعرض الرقم 0919293098 والبريد pharmacyalmanar@gmail.com والعنوان أعلاه، بينما يحمل سجل Google Maps الرقم 0916016101؛ أُبقي الرقمان. وتوجد صفحة أخرى باسم «صيدليه منار» (معرف 100057425851919) تعرض الرقم 0916016101 وعنوان «حي المنارة مقابل عيادة الشيماء»، ولم يتضح ما إذا كانت الصفحتان للصيدلية نفسها."
+    },
+    "ph-c584eed1": {
+      "facebook": "https://www.facebook.com/profile.php?id=100025904924634",
+      "phones": [["0927770140", "fb"], ["0945627533", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100025904924634"}],
+      "notes_append": "الهاتفان 0927770140 و0945627533 والبريد Atia.pharmacist@gmail.com من صفحة «صيدلية المودة 2_طبرق»، وتعرض الصفحة عنوان «امتداد شارع عمر المختار، خلف مدرسة المودة، فينيسيا»؛ أُبقي عنوان Google Maps «شارع فينيسيا، بجانب صيدلية المودة»."
+    },
+    "ph-3a8a79c1": {
+      "facebook": "https://www.facebook.com/profile.php?id=61566495793341",
+      "address": "مقابل شعبية الجيش، بجوار فريق العمل الثوري سابقًا، بجوار السلع المونية، طبرق",
+      "phones": [["0943431059", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61566495793341"}],
+      "notes_append": "الهاتف والعنوان من صفحة «صيدلية الميرال»."
+    },
+    "ph-96b997a7": {
+      "facebook": "https://www.facebook.com/profile.php?id=100068616286034",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100068616286034"}],
+      "notes_append": "صفحة «صيدلية الهلال الأحمر طبرق» متاحة ولا تعرض رقم هاتف أو عنوانًا."
+    },
+    "ph-ca053e16": {
+      "facebook": "https://www.facebook.com/profile.php?id=61581044452458",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61581044452458"}],
+      "notes_append": "صفحة «صيدلية الوطن طبرق» متاحة ولا تعرض رقم هاتف أو عنوانًا."
+    },
+    "ph-8922e39a": {
+      "facebook": "https://www.facebook.com/profile.php?id=100057122093138",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100057122093138"}],
+      "notes_append": "تعرض صفحة فيسبوك عنوانين لفرعين في حي الحدائق: الأول شارع ميشو بجوار سنتر الهند للملابس، والثاني الطريق الرئيسي بالقرب من شركة المياه."
+    },
+    "ph-2131c5e2": {
+      "facebook": "https://www.facebook.com/profile.php?id=61561657242320",
+      "phones": [["0922653502", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61561657242320"}],
+      "notes_append": "الهاتف من صفحة «صيدلية النور - طبرق»؛ ولا تعرض الصفحة عنوانًا يتجاوز «طبرق». وتوجد صفحة أخرى باسم «صيدلية النور» (معرف 100083304400763) بلا هاتف."
+    },
+    "ph-8de24f13": {
+      "facebook": "https://www.facebook.com/profile.php?id=61550997088640",
+      "phones": [["0920671497", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61550997088640"}],
+      "notes_append": "صفحة «صيدلية قباء - طبرق» تؤكد الهاتف 0920671497 والعنوان نفسه بصيغة «شارع الشهيد عبد الفتاح يونس»، وتضيف البريد ahmedssaad195@gmail.com وخدمة التوصيل."
+    },
+    "ph-e3a441ca": {
+      "facebook": "https://www.facebook.com/profile.php?id=100085799629940",
+      "phones": [["0946689841", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100085799629940"}],
+      "notes_append": "الهاتف من صفحة «صيدلية القــوس طبرق» على فيسبوك؛ ولا تعرض الصفحة عنوانًا يتجاوز «طبرق»."
+    },
+    "ph-86c7f393": {
+      "facebook": "https://www.facebook.com/profile.php?id=100064895792355",
+      "address": "جانب معرض الدوحة للملابس، طبرق",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100064895792355"}],
+      "notes_append": "العنوان من صفحة «صيدليه الكوثر طبرق» على فيسبوك؛ ولا تعرض الصفحة رقم هاتف."
+    },
+    "ph-12b9e76e": {
+      "facebook": "https://www.facebook.com/shoukri76",
+      "aliases": ["Africa pharmacy tobruk"],
+      "phones": [["0942377266", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/shoukri76"}],
+      "notes_append": "صفحة «صيدلية افريقيا طبرق Africa pharmacy tobruk» تؤكد الهاتف 0942377266 وتضيف البريد Tobrukafricapharmcy@gmail.com. صفحة AfricaPharmacy2 تخص الفرع الثاني المسجل باسم «صيدلية أفريقيا 2، الفرع الثاني»."
+    },
+    "ph-069ecdb8": {
+      "facebook": "https://www.facebook.com/profile.php?id=100072081611747",
+      "aliases": ["Alhayat Pharmacy"],
+      "address": "المدخل الغربي، بجوار مركز طبرق الطبي، طبرق",
+      "phones": [["0945577800", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100072081611747"}],
+      "notes_append": "صفحة «صيدلية الحياة طبرق» تعرض الرقم 0945577800 والبريد alhayatpharmacytob@gmail.com والعنوان أعلاه، بينما يحمل سجل Google Maps الرقم 0923008254؛ أُبقي الرقمان مع بيان المصدر."
+    },
+    "ph-673ba2c5": {
+      "facebook": "https://www.facebook.com/profile.php?id=100063312634640",
+      "aliases": ["صيدلية المودة 1", "صيدلية المودة فرع الحرية"],
+      "address": "حي الحرية، مقابل مدرسة خليل مصطفى، طبرق",
+      "phones": [["0925558124", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100063312634640"}],
+      "notes_append": "صفحة «صيدلية المودة 1» تعرض الرقم 0925558124 والعنوان أعلاه، بينما يحمل سجل Google Maps عنوان «شارع عمر المختار»؛ أُبقي عنوان Google مع بيان عنوان الصفحة. وتعرض الصفحة حساب إنستغرام pharmacy_mawada وسناب شات pharmacymawada1 وتيك توك @.1.amawda.phrmacy وخدمة التوصيل."
+    },
+    "ph-c79a5540": {
+      "facebook": "https://www.facebook.com/profile.php?id=61564479535670",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61564479535670"}],
+      "notes_append": "رابط الصفحة القديم https://www.facebook.com/429319603588156 يحوّل إلى الصفحة الحالية، التي تؤكد العنوان ولا تعرض رقم هاتف."
+    },
+    "ph-6d3f29b1": {
+      "facebook": "https://www.facebook.com/profile.php?id=61572468052980",
+      "phones": [["0922999648", "fb"], ["0925599553", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61572468052980"}],
+      "notes_append": "أُعيد السجل إلى القائمة النشطة بعد العثور على الصفحة الحالية «صيدلية دنيا الصحة طبرق» على فيسبوك، وهي تعرض الرقمين 0922999648 و0925599553 وعنوان «حي النصر، بعد مدرسة خليل مصطفى، قبل الوادي على اليسار»؛ أُبقي عنوان Google Maps مع بيان عنوان الصفحة. الصفحة القديمة لم تعد متاحة، وآخر منشور ظاهر على الصفحة الحالية بتاريخ 2025-08-01."
+    }
+  },
+  "new_records": [
+    {
+      "key": "facebook-Alzohor.pharmacy",
+      "name": "صيدلية الزهور",
+      "address": "مدخل حي الزهور (المظاليم)، مقابل مدرسة الزهور، طبرق",
+      "area": "حي الزهور",
+      "phones": [["0924449644", "fb"]],
+      "facebook": "https://www.facebook.com/Alzohor.pharmacy",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/Alzohor.pharmacy"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية الزهور - طبرق» على فيسبوك ولم يظهر في Google Maps؛ الصفحة تعرض الهاتف والعنوان أعلاه."
+    },
+    {
+      "key": "facebook-100080089189780",
+      "name": "صيدلية ليبيا",
+      "address": "شارع شركة المدار، طبرق",
+      "phones": [["0920433756", "fb"]],
+      "facebook": "https://www.facebook.com/profile.php?id=100080089189780",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100080089189780"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية ليبيا» على فيسبوك ولم يظهر في Google Maps؛ الصفحة تعرض الهاتف 0920433756 والبريد libyapharmacy01032018@gmail.com والعنوان أعلاه. السجل منفصل عن «صيدلية ليبيا الحرة»."
+    },
+    {
+      "key": "facebook-100080100760705",
+      "name": "صيدلية المعلم",
+      "address": "طبرق",
+      "facebook": "https://www.facebook.com/profile.php?id=100080100760705",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100080100760705"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية المعلم طبرق» على فيسبوك ولم يظهر في Google Maps؛ لا تعرض الصفحة رقم هاتف أو عنوانًا."
+    },
+    {
+      "key": "facebook-61575618872719",
+      "name": "صيدلية باب الزيتون",
+      "address": "طبرق",
+      "facebook": "https://www.facebook.com/profile.php?id=61575618872719",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61575618872719"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية باب الزيتون - طبرق» على فيسبوك ولم يظهر في Google Maps؛ لا تعرض الصفحة رقم هاتف أو عنوانًا، وتعرض البريد babzyton@gmail.com وخدمة التوصيل."
+    },
+    {
+      "key": "facebook-100064287214041",
+      "name": "صيدلية نسيبة",
+      "address": "طبرق",
+      "facebook": "https://www.facebook.com/profile.php?id=100064287214041",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100064287214041"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية نسيبة طبرق» على فيسبوك ولم يظهر في Google Maps؛ لا تعرض الصفحة رقم هاتف أو عنوانًا."
+    },
+    {
+      "key": "facebook-100072222930646",
+      "name": "صيدلية التفاح الأخضر",
+      "address": "طبرق",
+      "facebook": "https://www.facebook.com/profile.php?id=100072222930646",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100072222930646"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية التفاح الاخضر طبرق» على فيسبوك ولم يظهر في Google Maps؛ لا تعرض الصفحة رقم هاتف أو عنوانًا."
+    },
+    {
+      "key": "facebook-100063837974239",
+      "name": "صيدلية طبيب الطبيه",
+      "address": "حي المنارة، طبرق",
+      "area": "حي المنارة",
+      "facebook": "https://www.facebook.com/profile.php?id=100063837974239",
+      "origin": "facebook_page",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100063837974239"}],
+      "notes": "سجل أُضيف من صفحة «صيدلية طبيب الطبيه للأدوية بأسعار منافسة» على فيسبوك ولم يظهر في Google Maps؛ يشير اسم الصفحة إلى حي المنارة، ولا تعرض الصفحة رقم هاتف أو عنوانًا أدق."
+    }
+  ],
+  "new_record_updates": {
+    "salons10-104360475787822": {
+      "facebook": "https://www.facebook.com/profile.php?id=100086449062912",
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=100086449062912"}],
+      "notes_append": "الصفحة الحالية تحمل اسم «صيدلية عيادة الدكتور أحمد حسين - مركز الشفاء الطبي» وتعرض البريد alshifacenterpharmacy@gmail.com وخدمة 24 ساعة على مدار الأسبوع؛ والرابط القديم https://www.facebook.com/104360475787822 يحوّل إليها."
+    },
+    "salons10-370334516156692": {
+      "facebook": "https://www.facebook.com/profile.php?id=61560971414789",
+      "phones": [["0925041777", "fb"]],
+      "sources": [{"key": "fb", "type": "facebook_page", "label": "صفحة فيسبوك", "url": "https://www.facebook.com/profile.php?id=61560971414789"}],
+      "notes_append": "الصفحة الحالية تؤكد العنوان والرقم 0925041777؛ والرابط القديم https://www.facebook.com/370334516156692 يحوّل إليها."
+    }
+  },
+  "unarchive": ["ph-6d3f29b1"]
+}
