@@ -28,6 +28,25 @@
     }
   }
 
+  function visibleViewport() {
+    const root = document.documentElement;
+    const vv = window.visualViewport;
+    if (vv) {
+      return {
+        left: vv.offsetLeft,
+        top: vv.offsetTop,
+        width: Math.min(vv.width, root.clientWidth || vv.width),
+        height: Math.min(vv.height, window.innerHeight || vv.height),
+      };
+    }
+    return {
+      left: 0,
+      top: 0,
+      width: root.clientWidth,
+      height: window.innerHeight,
+    };
+  }
+
   function copyText(value) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(value).then(
@@ -67,20 +86,29 @@
     function position() {
       if (panel.hidden) return;
       const rect = trigger.getBoundingClientRect();
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = window.innerHeight;
+      const viewport = visibleViewport();
       const margin = 12;
       const gap = 12;
-      if (rect.bottom < 0 || rect.top > viewportHeight) {
+      if (rect.bottom < viewport.top || rect.top > viewport.top + viewport.height) {
         close(false);
         return;
       }
+      const maxHeight = Math.max(220, Math.floor(viewport.height - margin * 2));
+      const maxWidth = Math.max(240, Math.floor(viewport.width - margin * 2));
+      panel.style.maxHeight = `${maxHeight}px`;
+      panel.style.maxWidth = `${maxWidth}px`;
       const panelRect = panel.getBoundingClientRect();
       let left = rect.left + (rect.width - panelRect.width) / 2;
-      left = Math.max(margin, Math.min(left, viewportWidth - panelRect.width - margin));
+      left = Math.max(
+        viewport.left + margin,
+        Math.min(left, viewport.left + viewport.width - panelRect.width - margin),
+      );
       let top = rect.top - panelRect.height - gap;
-      if (top < margin) top = rect.bottom + gap;
-      top = Math.max(margin, Math.min(top, viewportHeight - panelRect.height - margin));
+      if (top < viewport.top + margin) top = rect.bottom + gap;
+      top = Math.max(
+        viewport.top + margin,
+        Math.min(top, viewport.top + viewport.height - panelRect.height - margin),
+      );
       panel.style.left = `${Math.round(left)}px`;
       panel.style.top = `${Math.round(top)}px`;
     }
@@ -206,6 +234,10 @@
   };
 
   window.addEventListener('resize', reposition);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', reposition);
+    window.visualViewport.addEventListener('scroll', reposition);
+  }
   window.addEventListener('scroll', (event) => {
     if (openController && openController.panel.contains(event.target)) return;
     reposition();

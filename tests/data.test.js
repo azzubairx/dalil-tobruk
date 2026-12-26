@@ -427,6 +427,8 @@ test('developer support option and contact email are wired with QR assets', () =
   const LYPAY = 'LY07007033033011366389010';
   const ONEPAY = '033011366389010';
   const EMAIL = 'contact@azzubair.ly';
+  const GA_ID = 'G-N8294W9LHR';
+  const UMAMI_ID = '95c941a6-9f39-4924-b9a5-c12d8daa1c74';
 
   for (const rel of ['support.js', 'payments/lypay-qr.webp', 'payments/onepay-qr.webp']) {
     const file = join(PUBLIC, rel);
@@ -458,6 +460,8 @@ test('developer support option and contact email are wired with QR assets', () =
   assert.match(supportJs, /navigator\.clipboard/);
   assert.match(supportJs, /Escape/);
   assert.match(supportJs, /pointerenter/);
+  assert.match(supportJs, /visualViewport/);
+  assert.match(supportJs, /panel\.style\.maxHeight/);
   assert.match(supportJs, /aria-expanded/);
   assert.ok(!/service_role|SUPABASE_SERVICE|sb_secret/i.test(supportJs), 'support.js must not contain secrets');
   assert.ok(!/(?:src|href)="\//.test(supportJs), 'support.js uses root-absolute paths');
@@ -465,8 +469,11 @@ test('developer support option and contact email are wired with QR assets', () =
   const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
   assert.match(css, /\.support-panel\s*\{/);
   assert.match(css, /\.support-panel\[hidden\]/);
+  assert.match(css, /\.support-panel-head\s*\{/);
+  assert.match(css, /\.support-panel-body\s*\{/);
   assert.match(css, /\.support-methods\s*\{/);
   assert.match(css, /unicode-bidi:\s*isolate/);
+  assert.match(css, /100dvh/);
   assert.ok(!/Amiri/i.test(css), 'Amiri font reference found in CSS');
 
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
@@ -474,14 +481,23 @@ test('developer support option and contact email are wired with QR assets', () =
   assert.ok(readme.includes(EMAIL), 'README must document the contact email');
   assert.ok(readme.includes(LYPAY), 'README must document the LYPAY account');
   assert.ok(readme.includes(ONEPAY), 'README must document the ONEPAY account');
+  assert.ok(readme.includes(GA_ID), 'README must document the GA4 measurement ID');
+  assert.ok(readme.includes(UMAMI_ID), 'README must document the Umami website ID');
 
   for (const [rel, prefix] of [['index.html', ''], ['pharmacies/index.html', '../']]) {
     const html = readFileSync(join(PUBLIC, rel), 'utf8');
     const where = `public/${rel}`;
 
     assert.ok(!html.includes('azzubairx@proton.me'), `${where} still references the old email`);
-    assert.match(html, new RegExp(`<script defer src="${prefix}support\\.js"><\\/script>`), `${where}: support.js not loaded`);
+    assert.ok(html.includes(`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>`), `${where}: GA4 loader missing`);
+    assert.ok(html.includes(`gtag('config', '${GA_ID}');`), `${where}: GA4 config missing`);
+    assert.ok(html.includes(`<script defer src="https://cloud.umami.is/script.js" data-website-id="${UMAMI_ID}" data-domains="azzubair.ly"></script>`), `${where}: Umami script missing`);
+    assert.equal((html.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1, `${where}: expected one GA4 loader`);
+    assert.equal((html.match(/cloud\.umami\.is\/script\.js/g) || []).length, 1, `${where}: expected one Umami loader`);
+    assert.match(html, new RegExp(`<link rel="stylesheet" href="${prefix}styles\\.css\\?v=[^"]+">`), `${where}: styles.css must be cache-busted`);
+    assert.match(html, new RegExp(`<script defer src="${prefix}support\\.js\\?v=[^"]+"><\\/script>`), `${where}: support.js not loaded with a version`);
     assert.equal((html.match(/<template id="support-panel-template">/g) || []).length, 1, `${where}: support template`);
+    assert.match(html, /<div class="support-panel-body">[\s\S]*?support-status[\s\S]*?<\/div>\s*<\/div>\s*<\/template>/, `${where}: panel body wrapper or closing tags`);
     for (const id of ['i-heart', 'i-copy', 'i-close']) {
       assert.match(html, new RegExp(`<symbol id="${id}" viewBox=`), `${where}: missing symbol #${id}`);
     }
@@ -636,7 +652,8 @@ test('admin dashboard is relative, protected, and free of secrets or public-meth
 
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(html, /href="\.\.\/styles\.css"/);
+  assert.ok(!/googletagmanager\.com|cloud\.umami\.is|gtag\(/i.test(html), 'admin page must not load analytics');
+  assert.match(html, /href="\.\.\/styles\.css(?:\?v=[^"]+)?"/);
   assert.match(html, /href="admin\.css"/);
   assert.match(html, /src="\.\.\/vendor\/supabase\.js"/);
   assert.match(html, /src="admin\.js"/);
