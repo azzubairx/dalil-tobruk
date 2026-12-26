@@ -1266,11 +1266,16 @@ ul {
   align-items: center;
   gap: 5px;
   padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: inherit;
   font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1.6;
   color: #3b584f;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  cursor: pointer;
 }
 
 .card-link:hover {
@@ -1281,6 +1286,35 @@ ul {
 .card-link .icon {
   width: 14px;
   height: 14px;
+}
+
+.card-link--route {
+  color: var(--forest-700);
+}
+
+.card-report {
+  color: #8a4a36;
+}
+
+.card-report:hover {
+  color: #7a2f1d;
+}
+
+.card-verified {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.card-verified .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--forest-600);
 }
 
 /* ---------- Rating panel ---------- */
@@ -1420,7 +1454,7 @@ ul {
 
 .crit {
   display: grid;
-  grid-template-columns: 5.2rem minmax(0, 1fr) 2.1rem;
+  grid-template-columns: 6.8rem minmax(0, 1fr) 2rem;
   align-items: center;
   gap: 10px;
   font-size: 0.79rem;
@@ -1428,7 +1462,8 @@ ul {
 
 .crit-label {
   color: var(--ink-2);
-  white-space: nowrap;
+  line-height: 1.45;
+  white-space: normal;
 }
 
 .seg-bar {
@@ -1461,6 +1496,40 @@ ul {
   font-size: 0.82rem;
   line-height: 1.8;
   color: var(--muted);
+}
+
+.provisional-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid #e0c184;
+  border-radius: 999px;
+  background: #fbf0d9;
+  color: #6b4713;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.provisional-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #e6d2a5;
+  border-radius: 10px;
+  background: #fcf5e6;
+  color: #6a4a17;
+  font-size: 0.77rem;
+  line-height: 1.75;
+}
+
+.provisional-note .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 4px;
 }
 
 .mine-note {
@@ -2358,7 +2427,7 @@ dialog.modal::backdrop {
   }
 
   .crit {
-    grid-template-columns: 5rem minmax(0, 1fr) 2rem;
+    grid-template-columns: 6.6rem minmax(0, 1fr) 2rem;
   }
 
   .footer-top {
@@ -2729,6 +2798,9 @@ dialog.modal::backdrop {
 .modal--suggest .modal-card {
   width: min(100%, 620px);
 }
+.modal--report .modal-card {
+  width: min(100%, 580px);
+}
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2762,6 +2834,7 @@ dialog.modal::backdrop {
   color: var(--coral-deep);
 }
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   box-sizing: border-box;
@@ -2775,10 +2848,14 @@ dialog.modal::backdrop {
   line-height: 1.7;
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
-.field input {
+.field input,
+.field select {
   height: 46px;
   padding-top: 0;
   padding-bottom: 0;
+}
+.field select {
+  cursor: pointer;
 }
 .field input[dir="ltr"] {
   text-align: left;
@@ -2792,10 +2869,12 @@ dialog.modal::backdrop {
   color: #8a978f;
 }
 .field input:hover,
+.field select:hover,
 .field textarea:hover {
   border-color: #a9987c;
 }
 .field input:focus-visible,
+.field select:focus-visible,
 .field textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 1px;

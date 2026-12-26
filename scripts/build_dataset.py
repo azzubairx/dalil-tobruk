@@ -39,6 +39,10 @@ SOURCES_DIR = ROOT / "scripts" / "sources"
 DATA_DIR = ROOT / "data"
 VERIFIED_ON = "2026-12-25"
 CITY_QUERY = "طبرق، ليبيا"
+AR_MONTHS = [
+    "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+    "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
+]
 
 RAW = json.loads((SOURCES_DIR / "google_tobruk_candidates.json").read_text(encoding="utf-8"))
 DIR_PAGES = json.loads((SOURCES_DIR / "facebook_directory_pages.json").read_text(encoding="utf-8"))
@@ -843,6 +847,52 @@ def maps_url(lat: float | None, lng: float | None, name: str, address: str) -> s
     return "https://www.google.com/maps/search/?api=1&query=" + quote(f"{name} {address}")
 
 
+def directions_url(lat: float | None, lng: float | None, name: str, address: str) -> str:
+    if lat is not None and lng is not None:
+        return f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+    return "https://www.google.com/maps/dir/?api=1&destination=" + quote(f"{name} {address}".strip())
+
+
+def arabic_date(iso: str) -> str:
+    year, month, day = iso.split("-")
+    return f"{int(day)} {AR_MONTHS[int(month) - 1]} {year}"
+
+
+def sync_static_html(meta: dict) -> None:
+    """Keep counts, verification dates, and any data-* text in static HTML in sync with the build."""
+    verified = meta["verified_on"]
+    labeled = arabic_date(verified)
+    meta_pattern = re.compile(
+        r'(<[a-zA-Z][^>]*\bdata-(?:hub-)?meta="([a-zA-Z_]+)"[^>]*>)([^<]*)(</[a-zA-Z]+>)'
+    )
+    date_pattern = re.compile(r'<time\b[^>]*\bdata-verified-date\b[^>]*>[^<]*</time>')
+
+    def replace_meta(match: re.Match) -> str:
+        open_tag, key, _old, close = match.groups()
+        value = meta.get(key)
+        if value is None or isinstance(value, (dict, list)):
+            return match.group(0)
+        return f"{open_tag}{value}{close}"
+
+    def replace_date(match: re.Match) -> str:
+        tag = match.group(0)
+        tag = re.sub(r'datetime="[^"]*"', f'datetime="{verified}"', tag)
+        if not re.search(r'\bdatetime="', tag):
+            tag = re.sub(r'^<time\b', f'<time datetime="{verified}"', tag)
+        return re.sub(r'>[^<]*</time>', f'>{labeled}</time>', tag)
+
+    for rel in ("public/index.html", "public/pharmacies/index.html"):
+        path = ROOT / rel
+        html = path.read_text(encoding="utf-8")
+        updated, meta_count = meta_pattern.subn(replace_meta, html)
+        updated, date_count = date_pattern.subn(replace_date, updated)
+        if meta_count == 0 or date_count == 0:
+            raise ValueError(
+                f"Static placeholders missing in {rel}: data-meta={meta_count}, data-verified-date={date_count}"
+            )
+        path.write_text(updated, encoding="utf-8")
+
+
 # ---------------------------------------------------------------------------
 # Build records from Google Maps candidates
 # ---------------------------------------------------------------------------
@@ -979,6 +1029,12 @@ def build() -> dict:
     # Keep insertion order for stable IDs, but sort the catalogue for display.
     records.sort(key=lambda r: sort_key(r["name"]))
     archived_records.sort(key=lambda r: sort_key(r["name"]))
+
+    for record in records + archived_records:
+        record["verified_on"] = max((s["retrieved"] for s in record["sources"]), default=VERIFIED_ON)
+        record["directions_url"] = directions_url(
+            record.get("lat"), record.get("lng"), record["name"], record.get("address", "")
+        )
 
     by_area = Counter(r["area"] for r in records)
     sources_counter = Counter()
@@ -1378,8 +1434,9 @@ def write_sources_md(dataset: dict) -> None:
     add("- البيانات لحظية من حيث المصدر لكنها قابلة للتغير: قد تُغلق صيدلية أو يتغير رقمها أو صفحتها دون إشعار.")
     add("- لم تُتحقق كل الأرقام باتصال هاتفي مباشر؛ التصنيف «مُدرج» يعني ظهوره في مصدر عام بتاريخ التحقق.")
     add("- أرقام الجوال بصيغة 09x تُعد قابلة لواتساب تقنيًا، لكن تفعيل واتساب على الرقم يعتمد على تسجيله لدى المنصة.")
+    add("- يحمل كل سجل تاريخ تحقق خاصًا به (verified_on) مشتقًا من أحدث مصدر مسجل له، إضافة إلى رابط اتجاهات (directions_url) مبني على إحداثياته أو على اسمه وعنوانه.")
     add("- تقييمات جوجل المعروضة في الملف هي لقطات بتاريخ التحقق وتظهر في الموقع كبيانات تعريفية منفصلة عن تقييمات الزوار.")
-    add("- التقييمات الرقمية للزوار والاقتراحات تُحفظ في قاعدة بيانات Supabase للمشروع وليست جزءًا من ملفات البيانات الثابتة.")
+    add("- التقييمات الرقمية للزوار والاقتراحات وبلاغات البيانات وتعديلات المشرفين تُحفظ في قاعدة بيانات Supabase للمشروع وليست جزءًا من ملفات البيانات الثابتة. تُدمج تعديلات المشرفين المرئية على البيانات الأساسية وقت التشغيل عبر دالة get_pharmacy_overrides.")
     add("")
     (ROOT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -1392,6 +1449,7 @@ def main() -> None:
     write_csv(dataset)
     write_xlsx(dataset)
     write_sources_md(dataset)
+    sync_static_html(dataset["meta"])
     downloads = ROOT / "public" / "downloads"
     downloads.mkdir(parents=True, exist_ok=True)
     for name in ("pharmacies.csv", "pharmacies.xlsx"):

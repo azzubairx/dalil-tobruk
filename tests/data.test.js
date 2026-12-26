@@ -372,3 +372,200 @@ test('deployment workflow and legacy separation are in place', () => {
   assert.ok(pkg.scripts.serve.includes('http.server'));
   assert.ok(pkg.scripts.test.includes('tests/*.test.js'));
 });
+
+test('every record carries its own verification date and directions link', () => {
+  for (const record of [...pharmacies, ...archived]) {
+    assert.match(record.verified_on, /^\d{4}-\d{2}-\d{2}$/, `${record.name}: verified_on`);
+    const latestSource = record.sources.map((source) => source.retrieved).sort().at(-1);
+    assert.equal(record.verified_on, latestSource, `${record.name}: verified_on must come from latest source`);
+    assert.match(
+      record.directions_url,
+      /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/,
+      `${record.name}: directions_url`,
+    );
+    if (record.lat != null && record.lng != null) {
+      assert.equal(
+        record.directions_url,
+        `https://www.google.com/maps/dir/?api=1&destination=${record.lat},${record.lng}`,
+      );
+    } else {
+      const query = `${record.name} ${record.address}`.trim();
+      assert.equal(new URL(record.directions_url).searchParams.get('destination'), query, `${record.name}: fallback query`);
+    }
+  }
+  const latest = [...pharmacies, ...archived].map((record) => record.verified_on).sort().at(-1);
+  assert.equal(meta.verified_on, latest);
+  assert.equal(new Set(pharmacies.map((record) => record.directions_url)).size, 155);
+});
+
+test('static HTML placeholders stay synchronized with the built dataset', () => {
+  const collect = (html, attr) => {
+    const values = new Map();
+    const pattern = new RegExp(`<[a-zA-Z][^>]*\\s${attr}="([^"]+)"[^>]*>([^<]*)<`, 'g');
+    for (const match of html.matchAll(pattern)) values.set(match[1], match[2]);
+    return values;
+  };
+  for (const rel of ['index.html', 'pharmacies/index.html']) {
+    const html = readFileSync(join(PUBLIC, rel), 'utf8');
+    const attr = rel === 'index.html' ? 'data-hub-meta' : 'data-meta';
+    const values = collect(html, attr);
+    for (const key of ['count', 'with_phone', 'with_whatsapp', 'with_facebook']) {
+      assert.ok(values.has(key), `${rel}: missing ${attr}="${key}"`);
+      assert.equal(values.get(key), String(meta[key]), `${rel}: stale ${key}`);
+    }
+    for (const key of ['with_google_rating', 'with_mobile']) {
+      if (values.has(key)) assert.equal(values.get(key), String(meta[key]), `${rel}: stale ${key}`);
+    }
+    const times = [...html.matchAll(/<time\b[^>]*\bdata-verified-date\b[^>]*>([^<]*)<\/time>/g)];
+    assert.ok(times.length >= 2, `${rel}: expected verified date placeholders`);
+    for (const match of times) {
+      assert.match(match[0], /datetime="2026-12-25"/, `${rel}: stale datetime`);
+      assert.equal(match[1], '25 ديسمبر 2026', `${rel}: stale Arabic date`);
+    }
+    assert.ok(!/>149</.test(html), `${rel}: stale count 149`);
+    assert.ok(!html.includes('23 ديسمبر 2026'), `${rel}: stale December 23 date`);
+  }
+});
+
+test('public page exposes criteria rename, provisional ratings, directions, and reports', () => {
+  const html = readFileSync(join(PUBLIC, 'pharmacies', 'index.html'), 'utf8');
+  const app = readFileSync(join(PUBLIC, 'app.js'), 'utf8');
+  const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
+
+  assert.match(app, /\{ key: 'location', label: 'سهولة الوصول إلى الموقع', short: 'سهولة الوصول' \}/);
+  assert.equal((html.match(/سهولة الوصول إلى الموقع/g) || []).length, 6);
+  assert.ok(!/<legend>الموقع<\/legend>/.test(html), 'old location criterion remains');
+
+  assert.match(app, /const PROVISIONAL_THRESHOLD = 3;/);
+  assert.match(app, /متوسط مبدئي/);
+  assert.match(app, /آخر تحديث إداري/);
+  assert.match(app, /أبلغ عن خطأ/);
+  assert.match(css, /\.provisional-badge/);
+  assert.match(css, /\.provisional-note/);
+
+  for (const id of ['report-dialog', 'report-form', 'report-reason', 'report-value', 'report-details', 'report-submit']) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing #${id}`);
+  }
+  const options = [...html.matchAll(/<option value="(wrong_phone|wrong_address|wrong_name|closed|other)">/g)]
+    .map((match) => match[1]);
+  assert.deepEqual(options, ['wrong_phone', 'wrong_address', 'wrong_name', 'closed', 'other']);
+
+  for (const rpc of ['submit_pharmacy_report', 'get_pharmacy_overrides']) {
+    assert.ok(app.includes(`'${rpc}'`), `missing public RPC ${rpc}`);
+  }
+  assert.match(app, /function directionsUrlFor/);
+  assert.match(app, /function composePharmacies/);
+  assert.match(app, /override\.hidden/);
+  assert.match(app, /merged\.admin_updated_on/);
+});
+
+test('admin dashboard is relative, protected, and free of secrets or public-method text', () => {
+  for (const rel of ['admin/index.html', 'admin/admin.js', 'admin/admin.css']) {
+    assert.ok(existsSync(join(PUBLIC, rel)), `missing public/${rel}`);
+    assert.ok(statSync(join(PUBLIC, rel)).size > 0, `empty public/${rel}`);
+  }
+  const html = readFileSync(join(PUBLIC, 'admin', 'index.html'), 'utf8');
+  const js = readFileSync(join(PUBLIC, 'admin', 'admin.js'), 'utf8');
+  const css = readFileSync(join(PUBLIC, 'admin', 'admin.css'), 'utf8');
+
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(html, /href="\.\.\/styles\.css"/);
+  assert.match(html, /href="admin\.css"/);
+  assert.match(html, /src="\.\.\/vendor\/supabase\.js"/);
+  assert.match(html, /src="admin\.js"/);
+  assert.ok(!/(?:href|src)="\//.test(html), 'admin page uses root-absolute asset paths');
+  assert.equal((html.match(/<table/g) || []).length, 0);
+  assert.equal((html.match(/\sstyle=/g) || []).length, 0);
+  assert.equal((html.match(/\son[a-z]+=/g) || []).length, 0);
+  assert.ok(!/Amiri/i.test(html), 'Amiri font reference found');
+  assert.ok(!/type="password"[^>]*autocomplete="new-password"/.test(html), 'unexpected password creation UI');
+
+  for (const id of ['login-form', 'denied-section', 'dashboard-section', 'panel-reports', 'panel-suggestions', 'panel-overrides', 'editor-form']) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing admin #${id}`);
+  }
+
+  assert.match(js, /https:\/\/ynqdaprdkrrmkcmjodck\.supabase\.co/);
+  assert.match(js, /sb_publishable_fkERlPwVpWxY86aNuQPzkA_MmbkrMEd/);
+  assert.match(js, /signInWithPassword/);
+  assert.ok(!/signUp\(/.test(js), 'admin page must not offer signup');
+  assert.ok(!/service_role|SUPABASE_SERVICE/i.test(js), 'admin page must not reference service role');
+  assert.ok(!/service_role/i.test(html), 'admin page must not reference service role');
+  assert.ok(!/\/api\//.test(js), 'admin page references legacy API');
+  for (const rpc of [
+    'admin_list_reports', 'admin_update_report',
+    'admin_list_suggestions', 'admin_update_suggestion',
+    'admin_list_overrides', 'admin_upsert_pharmacy_override', 'admin_revert_pharmacy_override',
+  ]) {
+    assert.ok(js.includes(`'${rpc}'`), `missing admin RPC call ${rpc}`);
+  }
+  assert.ok(!/url\("\//.test(css), 'admin CSS uses root-absolute asset URLs');
+  assert.ok(!/Amiri/i.test(css), 'Amiri font reference found in admin CSS');
+
+  for (const rel of ['admin/index.html', 'admin/admin.js', 'admin/admin.css', 'app.js']) {
+    const text = readFileSync(join(PUBLIC, rel), 'utf8');
+    for (const banned of [
+      /method-dialog/i, /data-open-method/i, /لماذا لا نستخدم عنوان MAC/i,
+      /HttpOnly/i, /HMAC/i, /SQLite/i, /المنهجية والخصوصية/,
+      /تقييم واحد لكل متصفح/i, /هذا المتصفح قيّم/,
+    ]) {
+      assert.ok(!banned.test(text), `${rel} leaks method/privacy text: ${banned}`);
+    }
+  }
+});
+
+test('reports/admin migration and docs cover whitelist, access control, and bootstrap', () => {
+  const migration = readFileSync(
+    join(ROOT, 'supabase', 'migrations', '20261225000000_reports_admin_overrides.sql'),
+    'utf8',
+  );
+  for (const table of ['pharmacy_admins', 'pharmacy_reports', 'pharmacy_overrides']) {
+    assert.match(migration, new RegExp(`create table if not exists public\\.${table}`), `missing table ${table}`);
+    assert.match(migration, new RegExp(`revoke all on public\\.${table} from public, anon, authenticated`), `missing revoke on ${table}`);
+  }
+  for (const fn of [
+    'require_pharmacy_admin', 'validate_pharmacy_patch', 'submit_pharmacy_report',
+    'get_pharmacy_overrides', 'admin_list_reports', 'admin_update_report',
+    'admin_list_suggestions', 'admin_update_suggestion', 'admin_list_overrides',
+    'admin_upsert_pharmacy_override', 'admin_revert_pharmacy_override',
+  ]) {
+    assert.match(migration, new RegExp(`function public\\.${fn}\\(`), `missing migration function ${fn}`);
+  }
+  assert.match(migration, /security definer/);
+  assert.match(migration, /admin_required/);
+  assert.match(migration, /grant execute on function public\.submit_pharmacy_report\([^)]*\) to authenticated;/);
+  assert.match(migration, /grant execute on function public\.get_pharmacy_overrides\(\) to authenticated;/);
+  assert.match(migration, /on conflict on constraint pharmacy_overrides_pkey do update/, 'upsert must not use ambiguous ON CONFLICT (pharmacy_id)');
+  assert.ok(!/on conflict \(pharmacy_id\)/i.test(migration), 'ON CONFLICT (pharmacy_id) is ambiguous with the RETURNS TABLE output column');
+  assert.ok(!/grant execute[^;]* to anon/i.test(migration), 'anonymous role must not be granted function access');
+  assert.ok(!/grant [^;]* on public\.pharmacy_/i.test(migration), 'tables must not be granted directly');
+
+  const app = readFileSync(join(PUBLIC, 'app.js'), 'utf8');
+  const admin = readFileSync(join(PUBLIC, 'admin', 'admin.js'), 'utf8');
+  const extractKeys = (source) => {
+    const match = /const OVERRIDE_KEYS = \[([\s\S]*?)\];/.exec(source);
+    assert.ok(match, 'OVERRIDE_KEYS array missing');
+    return [...match[1].matchAll(/'([a-z_]+)'/g)].map((item) => item[1]);
+  };
+  const keys = extractKeys(app);
+  assert.deepEqual(extractKeys(admin), keys);
+  assert.deepEqual(keys, [
+    'name', 'aliases', 'area', 'address', 'lat', 'lng', 'phones',
+    'facebook', 'website', 'maps_url', 'google_rating', 'google_reviews', 'notes',
+  ]);
+  for (const key of keys) {
+    assert.ok(migration.includes(`'${key}'`), `migration whitelist missing ${key}`);
+  }
+
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  assert.match(readme, /20261225000000_reports_admin_overrides\.sql/);
+  assert.match(readme, /pharmacy_admins/);
+  assert.match(readme, /pharmacy_overrides/);
+  assert.match(readme, /admin_upsert_pharmacy_override/);
+  assert.match(readme, /get_pharmacy_overrides/);
+  assert.match(readme, /لوحة إدارة البيانات/);
+  const sources = readFileSync(join(ROOT, 'SOURCES.md'), 'utf8');
+  assert.match(sources, /verified_on/);
+  assert.match(sources, /directions_url/);
+  assert.match(sources, /get_pharmacy_overrides/);
+});

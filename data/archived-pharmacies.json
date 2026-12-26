@@ -52,7 +52,9 @@
      "https://www.google.com/maps/place/?q=place_id:ChIJ2Zjmfb0cfhQR9xmwW1FGDDY"
     ],
     "archived_on": "2026-12-23"
-   }
+   },
+   "verified_on": "2026-12-25",
+   "directions_url": "https://www.google.com/maps/dir/?api=1&destination=32.072744,23.929851"
   },
   {
    "id": "ph-edc2e0c5",
@@ -98,7 +100,9 @@
      "https://www.facebook.com/100492662934842"
     ],
     "archived_on": "2026-12-23"
-   }
+   },
+   "verified_on": "2026-12-25",
+   "directions_url": "https://www.google.com/maps/dir/?api=1&destination=32.073208,23.935959"
   }
  ]
 }

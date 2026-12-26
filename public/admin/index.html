@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الإدارة · دليل طبرق</title>
+  <meta name="description" content="لوحة إدارة بيانات دليل طبرق: مراجعة البلاغات والاقتراحات وتعديل بيانات الصيدليات.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b302a">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="../vendor/supabase.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">تجاوز إلى لوحة الإدارة</a>
+
+  <header class="admin-header">
+    <div class="admin-shell admin-header-inner">
+      <a class="admin-brand" href="../" aria-label="دليل طبرق، الصفحة الرئيسية">
+        <svg class="admin-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 4C16.1 4 9.7 10.3 9.7 18.1 9.7 28.2 24 40.8 24 40.8S38.3 28.2 38.3 18.1C38.3 10.3 31.9 4 24 4Z" fill="currentColor"/>
+          <g transform="rotate(-45 24 20)">
+            <rect x="13.5" y="16.25" width="21" height="7.5" rx="3.75" fill="#d65a3f"/>
+            <path d="M17.25 16.25H24V23.75H17.25A3.75 3.75 0 0 1 17.25 16.25Z" fill="#eab15a"/>
+          </g>
+        </svg>
+        <span class="admin-brand-text">
+          <strong>دليل طبرق</strong>
+          <span>لوحة إدارة البيانات</span>
+        </span>
+      </a>
+      <div class="admin-header-actions">
+        <a class="admin-header-link" href="../">العودة إلى الموقع</a>
+        <button type="button" class="admin-btn admin-btn--header" id="logout-button" hidden>تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell admin-main" id="admin-main">
+    <section class="admin-card admin-loading" id="loading-section" aria-live="polite">
+      <p>جارٍ التحقق من الجلسة...</p>
+    </section>
+
+    <section class="admin-card admin-auth" id="auth-section" hidden aria-labelledby="auth-title">
+      <header class="admin-auth-head">
+        <p class="admin-kicker">دخول مقيّد</p>
+        <h1 id="auth-title">لوحة إدارة البيانات</h1>
+        <p>يدخل هنا المشرفون المرخّصون فقط. لا يتوفر تسجيل حساب جديد من هذه الصفحة.</p>
+      </header>
+      <form class="admin-auth-form" id="login-form" novalidate>
+        <label class="admin-field">
+          <span>البريد الإلكتروني</span>
+          <input id="login-email" name="email" type="email" autocomplete="username" inputmode="email" dir="ltr" required>
+        </label>
+        <label class="admin-field">
+          <span>كلمة المرور</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" dir="ltr" required>
+        </label>
+        <p class="admin-alert admin-alert--error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--block" id="login-submit">تسجيل الدخول</button>
+      </form>
+    </section>
+
+    <section class="admin-card admin-denied" id="denied-section" hidden aria-labelledby="denied-title">
+      <p class="admin-kicker">صلاحية غير كافية</p>
+      <h1 id="denied-title">هذا الحساب لا يملك صلاحية الإدارة</h1>
+      <p>الحساب <strong id="denied-email" dir="ltr"></strong> مسجّل الدخول، لكنه غير مضاف إلى قائمة مشرفي دليل طبرق. استخدم حسابًا مصرّحًا له أو اطلب من مسؤول النظام إضافته.</p>
+      <button type="button" class="admin-btn admin-btn--primary" id="denied-logout">تسجيل الخروج</button>
+    </section>
+
+    <div id="dashboard-section" hidden>
+      <div class="admin-overview" aria-label="ملخص لوحة الإدارة">
+        <article class="admin-stat">
+          <span class="admin-stat-label">بلاغات قيد المراجعة</span>
+          <strong class="admin-stat-value" id="stat-reports">0</strong>
+        </article>
+        <article class="admin-stat">
+          <span class="admin-stat-label">اقتراحات قيد المراجعة</span>
+          <strong class="admin-stat-value" id="stat-suggestions">0</strong>
+        </article>
+        <article class="admin-stat">
+          <span class="admin-stat-label">تعديلات نشطة على البيانات</span>
+          <strong class="admin-stat-value" id="stat-overrides">0</strong>
+        </article>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة الإدارة">
+        <button type="button" class="admin-tab is-active" role="tab" id="tab-reports" data-tab="reports" aria-selected="true" aria-controls="panel-reports">البلاغات</button>
+        <button type="button" class="admin-tab" role="tab" id="tab-suggestions" data-tab="suggestions" aria-selected="false" aria-controls="panel-suggestions" tabindex="-1">الاقتراحات</button>
+        <button type="button" class="admin-tab" role="tab" id="tab-overrides" data-tab="overrides" aria-selected="false" aria-controls="panel-overrides" tabindex="-1">تعديل الصيدليات</button>
+      </div>
+
+      <section class="admin-card admin-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports">
+        <header class="admin-panel-head">
+          <div>
+            <h2>بلاغات البيانات الخاطئة</h2>
+            <p>بلاغات الزوار عن أرقام أو عناوين أو أسماء غير صحيحة. راجعها ثم حدّث حالة البلاغ، وعدّل السجل من قسم تعديل الصيدليات عند الحاجة.</p>
+          </div>
+          <div class="admin-toolbar">
+            <label class="admin-inline-field">
+              <span>الحالة</span>
+              <select id="reports-filter">
+                <option value="pending">قيد المراجعة</option>
+                <option value="resolved">محلولة</option>
+                <option value="rejected">مرفوضة</option>
+                <option value="all">الكل</option>
+              </select>
+            </label>
+            <button type="button" class="admin-btn admin-btn--ghost" id="reports-refresh">تحديث</button>
+          </div>
+        </header>
+        <p class="admin-alert admin-alert--error" id="reports-error" role="alert" hidden></p>
+        <div class="admin-list" id="reports-list"></div>
+      </section>
+
+      <section class="admin-card admin-panel" id="panel-suggestions" role="tabpanel" aria-labelledby="tab-suggestions" hidden>
+        <header class="admin-panel-head">
+          <div>
+            <h2>اقتراحات إضافة صيدليات</h2>
+            <p>صيدليات يقترحها الزوار ولا تظهر في الدليل. تُضاف السجلات الجديدة إلى ملف البيانات عبر التحديث الدوري، وتُدار هنا حالة المراجعة فقط.</p>
+          </div>
+          <div class="admin-toolbar">
+            <label class="admin-inline-field">
+              <span>الحالة</span>
+              <select id="suggestions-filter">
+                <option value="pending">قيد المراجعة</option>
+                <option value="reviewed">تمت المراجعة</option>
+                <option value="accepted">مقبولة</option>
+                <option value="rejected">مرفوضة</option>
+                <option value="all">الكل</option>
+              </select>
+            </label>
+            <button type="button" class="admin-btn admin-btn--ghost" id="suggestions-refresh">تحديث</button>
+          </div>
+        </header>
+        <p class="admin-alert admin-alert--error" id="suggestions-error" role="alert" hidden></p>
+        <div class="admin-list" id="suggestions-list"></div>
+      </section>
+
+      <section class="admin-card admin-panel" id="panel-overrides" role="tabpanel" aria-labelledby="tab-overrides" hidden>
+        <header class="admin-panel-head">
+          <div>
+            <h2>تعديل بيانات الصيدليات</h2>
+            <p>تُحفظ التعديلات مستقلة عن ملف البيانات الأساسي وتُدمج معه في الموقع العام. إخفاء الصيدلية يستبعدها من القائمة والخريطة والإحصاءات العامة دون حذف بياناتها.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn--ghost" id="overrides-refresh">تحديث</button>
+        </header>
+
+        <p class="admin-alert admin-alert--error" id="overrides-error" role="alert" hidden></p>
+
+        <div class="admin-editor-layout">
+          <aside class="admin-picker" aria-label="اختيار صيدلية">
+            <label class="admin-field">
+              <span>بحث عن صيدلية</span>
+              <input id="pharmacy-search" type="search" autocomplete="off" placeholder="الاسم أو المنطقة أو الهاتف أو المعرف">
+            </label>
+            <p class="admin-hint" id="pharmacy-results-summary">اكتب للبحث بين الصيدليات.</p>
+            <div class="admin-picker-list" id="pharmacy-results"></div>
+          </aside>
+
+          <div class="admin-editor">
+            <div class="admin-empty" id="editor-empty">
+              <p>اختر صيدلية من القائمة لعرض بياناتها وتعديلها.</p>
+            </div>
+
+            <form class="admin-editor-form" id="editor-form" novalidate hidden>
+              <header class="admin-editor-head">
+                <div>
+                  <p class="admin-kicker">بطاقة الصيدلية</p>
+                  <h3 id="editor-title">اسم الصيدلية</h3>
+                  <p class="admin-editor-id">المعرف: <code id="editor-id" dir="ltr"></code></p>
+                </div>
+                <span class="admin-pill admin-pill--override-status" id="editor-status"></span>
+              </header>
+
+              <div class="admin-form-grid">
+                <label class="admin-field">
+                  <span>الاسم <em>مطلوب</em></span>
+                  <input id="field-name" name="name" type="text" required maxlength="160" autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>المنطقة <em>مطلوبة</em></span>
+                  <input id="field-area" name="area" type="text" required maxlength="80" autocomplete="off">
+                </label>
+                <label class="admin-field admin-field--full">
+                  <span>العنوان <em>مطلوب</em></span>
+                  <input id="field-address" name="address" type="text" required maxlength="300" autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>الأسماء البديلة</span>
+                  <textarea id="field-aliases" name="aliases" rows="2" placeholder="اسم بديل في كل سطر"></textarea>
+                  <small>اسم في كل سطر أو مفصولًا بفاصلة، بحد أقصى 12 اسمًا.</small>
+                </label>
+                <label class="admin-field">
+                  <span>أرقام الهاتف</span>
+                  <textarea id="field-phones" name="phones" rows="2" placeholder="09xxxxxxxx"></textarea>
+                  <small>رقم في كل سطر. تُحوَّل الأرقام التي تبدأ بـ 218 أو +218 تلقائيًا، وتُفعَّل واتساب للأرقام المحمولة.</small>
+                </label>
+                <label class="admin-field">
+                  <span>خط العرض</span>
+                  <input id="field-lat" name="lat" type="text" inputmode="decimal" dir="ltr" maxlength="20" placeholder="32.0908" autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>خط الطول</span>
+                  <input id="field-lng" name="lng" type="text" inputmode="decimal" dir="ltr" maxlength="20" placeholder="23.9667" autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>رابط صفحة فيسبوك</span>
+                  <input id="field-facebook" name="facebook" type="text" inputmode="url" dir="ltr" maxlength="500" placeholder="https://www.facebook.com/..." autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>الموقع الإلكتروني</span>
+                  <input id="field-website" name="website" type="text" inputmode="url" dir="ltr" maxlength="500" placeholder="https://..." autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>رابط الخريطة</span>
+                  <input id="field-maps-url" name="maps_url" type="text" inputmode="url" dir="ltr" maxlength="600" placeholder="https://www.google.com/maps/..." autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>تقييم جوجل</span>
+                  <input id="field-google-rating" name="google_rating" type="text" inputmode="decimal" dir="ltr" maxlength="5" placeholder="من 1 إلى 5" autocomplete="off">
+                </label>
+                <label class="admin-field">
+                  <span>عدد مراجعات جوجل</span>
+                  <input id="field-google-reviews" name="google_reviews" type="text" inputmode="numeric" dir="ltr" maxlength="8" placeholder="0" autocomplete="off">
+                </label>
+                <label class="admin-field admin-field--full">
+                  <span>ملاحظات</span>
+                  <textarea id="field-notes" name="notes" rows="3" maxlength="2000" placeholder="ملاحظات داخلية تظهر للزوار إن كانت مناسبة"></textarea>
+                </label>
+                <label class="admin-toggle admin-field--full">
+                  <input id="field-hidden" name="hidden" type="checkbox">
+                  <span>
+                    <strong>إخفاء الصيدلية من الدليل العام</strong>
+                    <small>تبقى البيانات محفوظة هنا، وتُستبعد من القائمة والخريطة والإحصاءات وملفات التنزيل.</small>
+                  </span>
+                </label>
+              </div>
+
+              <p class="admin-alert admin-alert--error" id="editor-error" role="alert" hidden></p>
+              <p class="admin-alert admin-alert--success" id="editor-success" role="status" hidden></p>
+
+              <div class="admin-editor-actions">
+                <button type="submit" class="admin-btn admin-btn--primary" id="editor-save">حفظ التعديل</button>
+                <button type="button" class="admin-btn admin-btn--ghost" id="editor-reset">إلغاء التغييرات</button>
+                <button type="button" class="admin-btn admin-btn--danger" id="editor-revert" hidden>إزالة التعديل</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <section class="admin-overrides" aria-labelledby="active-overrides-title">
+          <header class="admin-overrides-head">
+            <h3 id="active-overrides-title">التعديلات النشطة</h3>
+            <p>كل صيدلية لها تعديل محفوظ في قاعدة البيانات.</p>
+          </header>
+          <p class="admin-empty" id="overrides-empty" hidden>لا توجد تعديلات نشطة على البيانات الأساسية.</p>
+          <div class="admin-overrides-list" id="overrides-list"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

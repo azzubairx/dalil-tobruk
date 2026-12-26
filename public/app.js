@@ -2,6 +2,11 @@
   'use strict';
 
   const PAGE_SIZE = 12;
+  const PROVISIONAL_THRESHOLD = 3;
+  const OVERRIDE_KEYS = [
+    'name', 'aliases', 'area', 'address', 'lat', 'lng', 'phones',
+    'facebook', 'website', 'maps_url', 'google_rating', 'google_reviews', 'notes',
+  ];
   const MAP_DEFAULT_CAPTION = 'مرّر فوق نقطة لعرض اسم الصيدلية، واضغط للانتقال إلى بطاقتها.';
   const SUPABASE_URL = 'https://ynqdaprdkrrmkcmjodck.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fkERlPwVpWxY86aNuQPzkA_MmbkrMEd';
@@ -9,7 +14,7 @@
     { key: 'price', label: 'السعر المناسب', short: 'السعر' },
     { key: 'treatment', label: 'حسن التعامل', short: 'التعامل' },
     { key: 'availability', label: 'توفر الأدوية', short: 'التوفر' },
-    { key: 'location', label: 'الموقع', short: 'الموقع' },
+    { key: 'location', label: 'سهولة الوصول إلى الموقع', short: 'سهولة الوصول' },
   ];
   const MONTHS = [
     'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -23,6 +28,8 @@
     ext: '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>',
     edit: '<svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>',
     check: '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>',
+    route: '<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>',
+    alert: '<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>',
   };
   const PLURAL = {
     pharmacy: { one: 'صيدلية واحدة', two: 'صيدليتان', few: 'صيدليات', many: 'صيدلية' },
@@ -32,7 +39,9 @@
 
   const state = {
     all: [],
+    baseAll: [],
     byId: new Map(),
+    overrides: new Map(),
     meta: null,
     live: { total_ratings: 0, rated_pharmacies: 0 },
     query: '',
@@ -44,6 +53,8 @@
     editingId: null,
     submitting: false,
     suggestionSubmitting: false,
+    reportingId: null,
+    reportSubmitting: false,
     db: null,
     sessionPromise: null,
   };
@@ -123,6 +134,19 @@
     ].join(' '));
   }
 
+  function directionsUrlFor(pharmacy) {
+    if (Number.isFinite(pharmacy.lat) && Number.isFinite(pharmacy.lng)) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${pharmacy.lat},${pharmacy.lng}`;
+    }
+    const query = `${pharmacy.name || ''} ${pharmacy.address || ''}`.trim();
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+  }
+
+  function isoDate(value) {
+    const match = /^(\d{4}-\d{2}-\d{2})/.exec(String(value || ''));
+    return match ? match[1] : '';
+  }
+
   function applyMeta() {
     const meta = state.meta || {};
     document.querySelectorAll('[data-meta]').forEach((node) => {
@@ -170,14 +194,16 @@
       }
       state.meta = data.meta;
       state.live = { total_ratings: 0, rated_pharmacies: 0 };
-      state.all = data.pharmacies.map((pharmacy, index) => ({
+      state.baseAll = data.pharmacies.map((pharmacy, index) => ({
         ...pharmacy,
         ratings: { count: 0, overall: null, criteria: {} },
         my_rating: null,
         _index: index,
         _search: buildSearchText(pharmacy),
       }));
-      state.byId = new Map(state.all.map((pharmacy) => [pharmacy.id, pharmacy]));
+      state.overrides = new Map();
+      state.byId = new Map();
+      composePharmacies([], true);
       state.loaded = true;
       state.visible = PAGE_SIZE;
       applyMeta();
@@ -185,6 +211,7 @@
       renderMap();
       syncControls();
       render();
+      loadOverrides();
       loadRatings();
     } catch (error) {
       state.loaded = false;
@@ -307,6 +334,88 @@
     }
   }
 
+  function composePharmacies(overrideRows, initial = false) {
+    const overrides = new Map();
+    for (const row of (overrideRows || [])) {
+      if (row && row.pharmacy_id) overrides.set(row.pharmacy_id, row);
+    }
+    const previous = initial ? new Map() : state.byId;
+    const list = [];
+    for (const base of state.baseAll) {
+      const override = overrides.get(base.id);
+      if (override && override.hidden) continue;
+      const merged = {
+        ...base,
+        aliases: Array.isArray(base.aliases) ? base.aliases.slice() : [],
+        phones: Array.isArray(base.phones) ? base.phones.map((phone) => ({ ...phone })) : [],
+      };
+      if (override && override.patch && typeof override.patch === 'object') {
+        for (const key of OVERRIDE_KEYS) {
+          if (Object.prototype.hasOwnProperty.call(override.patch, key)) {
+            const value = override.patch[key];
+            merged[key] = value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
+          }
+        }
+      }
+      if (!Array.isArray(merged.aliases)) merged.aliases = [];
+      if (!Array.isArray(merged.phones)) merged.phones = [];
+      if (override && override.updated_at) {
+        const updatedOn = isoDate(override.updated_at);
+        if (updatedOn) {
+          merged.verified_on = updatedOn;
+          merged.admin_updated_on = updatedOn;
+          merged.admin_updated = true;
+        }
+      }
+      merged.directions_url = directionsUrlFor(merged);
+      merged._index = base._index;
+      merged._search = buildSearchText(merged);
+      const prior = previous.get(base.id);
+      merged.ratings = (prior && prior.ratings) || base.ratings || { count: 0, overall: null, criteria: {} };
+      merged.my_rating = (prior && prior.my_rating) || base.my_rating || null;
+      list.push(merged);
+    }
+    state.overrides = overrides;
+    state.all = list;
+    state.byId = new Map(list.map((pharmacy) => [pharmacy.id, pharmacy]));
+
+    if (state.meta) {
+      const areas = {};
+      for (const pharmacy of list) areas[pharmacy.area] = (areas[pharmacy.area] || 0) + 1;
+      state.meta = {
+        ...state.meta,
+        count: list.length,
+        with_phone: list.filter((pharmacy) => (pharmacy.phones || []).length > 0).length,
+        with_mobile: list.filter((pharmacy) => (pharmacy.phones || []).some((phone) => phone.kind === 'mobile')).length,
+        with_whatsapp: list.filter((pharmacy) => (pharmacy.phones || []).some((phone) => phone.whatsapp)).length,
+        with_facebook: list.filter((pharmacy) => Boolean(pharmacy.facebook)).length,
+        with_google_rating: list.filter((pharmacy) => pharmacy.google_rating != null).length,
+        areas,
+      };
+    }
+  }
+
+  async function loadOverrides() {
+    if (!state.db) return false;
+    try {
+      const rows = await callRpc('get_pharmacy_overrides');
+      composePharmacies(Array.isArray(rows) ? rows : []);
+      if (state.loaded) {
+        if (state.area && !Object.prototype.hasOwnProperty.call(state.meta?.areas || {}, state.area)) {
+          state.area = '';
+        }
+        applyMeta();
+        populateAreas();
+        renderMap();
+        syncControls();
+        render();
+      }
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   function matchesFilter(pharmacy) {
     switch (state.filter) {
       case 'phone':
@@ -403,6 +512,7 @@
       ? pharmacy.ratings
       : { count: 0, overall: null, criteria: {} };
     const hasRatings = Number(ratings.count || 0) > 0;
+    const provisional = hasRatings && Number(ratings.count) < PROVISIONAL_THRESHOLD;
     const my = pharmacy.my_rating;
     const phones = Array.isArray(pharmacy.phones) ? pharmacy.phones : [];
 
@@ -428,12 +538,19 @@
 
     const links = [];
     if (pharmacy.maps_url) {
-      links.push(`<a class="card-link" href="${esc(pharmacy.maps_url)}" target="_blank" rel="noopener noreferrer">${ICON.pin}<span>${Number.isFinite(pharmacy.lat) ? 'الموقع على الخريطة' : 'البحث على الخريطة'}</span></a>`);
+      links.push(`<a class="card-link" href="${esc(pharmacy.maps_url)}" target="_blank" rel="noopener noreferrer">${ICON.pin}<span>${Number.isFinite(pharmacy.lat) ? 'على الخريطة' : 'البحث على الخريطة'}</span></a>`);
     }
+    links.push(`<a class="card-link card-link--route" href="${esc(directionsUrlFor(pharmacy))}" target="_blank" rel="noopener noreferrer">${ICON.route}<span>الاتجاهات</span></a>`);
     if (pharmacy.facebook && phones.length) {
       links.push(`<a class="card-link" href="${esc(pharmacy.facebook)}" target="_blank" rel="noopener noreferrer">${ICON.ext}<span>صفحة فيسبوك</span></a>`);
     }
-    const linksHTML = links.length ? `<div class="card-links">${links.join('')}</div>` : '';
+    links.push(`<button type="button" class="card-link card-report" data-report-id="${esc(pharmacy.id)}" aria-haspopup="dialog">${ICON.alert}<span>أبلغ عن خطأ</span></button>`);
+    const linksHTML = `<div class="card-links">${links.join('')}</div>`;
+
+    const verifiedOn = isoDate(pharmacy.verified_on);
+    const verifiedHTML = verifiedOn
+      ? `<p class="card-verified">${ICON.check}<span>${pharmacy.admin_updated ? 'آخر تحديث إداري: ' : 'آخر تحقق: '}<time datetime="${esc(verifiedOn)}">${esc(arabicDate(verifiedOn))}</time></span></p>`
+      : '';
 
     const tags = `
       <div class="card-tags">
@@ -446,11 +563,12 @@
       : '';
 
     const scoreHTML = hasRatings
-      ? `<div class="score">
+      ? `<div class="score${provisional ? ' is-provisional' : ''}">
           <span class="score-num">${esc(fmt1(ratings.overall))}</span>
           <span class="score-max">/ 5</span>
           ${starsHTML(ratings.overall, 'تقييم الزوار')}
           <span class="rating-count">${esc(pluralAr(ratings.count, PLURAL.rating))}</span>
+          ${provisional ? '<span class="provisional-badge">متوسط مبدئي</span>' : ''}
         </div>`
       : '<span class="score-empty">بلا تقييم زوار بعد</span>';
 
@@ -475,6 +593,10 @@
       ? ''
       : '<p class="rating-empty">لم يقيّمها زائر بعد. اضغط «قيّم الصيدلية» لتكون أول من يشارك.</p>';
 
+    const provisionalHTML = provisional
+      ? `<p class="provisional-note">${ICON.alert}<span>عدد التقييمات قليل (${esc(pluralAr(ratings.count, PLURAL.rating))})؛ المتوسط مبدئي حتى تصل إلى ${PROVISIONAL_THRESHOLD} تقييمات على الأقل.</span></p>`
+      : '';
+
     const mineHTML = my
       ? `<p class="mine-note">${ICON.check}<span>تقييمك المحفوظ: ${CRITERIA.map((criterion) => `${esc(criterion.short)} <bdi>${esc(my[criterion.key])}</bdi>`).join(' · ')}</span></p>`
       : '';
@@ -488,11 +610,13 @@
       <h3 class="card-title" tabindex="-1">${esc(pharmacy.name)}</h3>
       ${aliasHTML}
       <p class="card-address">${ICON.pin}<span>${esc(pharmacy.address || 'طبرق')}</span></p>
+      ${verifiedHTML}
       <div class="card-contact">${contact}</div>
       ${linksHTML}
       <section class="rating-panel" aria-label="تقييم الزوار لصيدلية ${esc(pharmacy.name)}">
         <div class="rating-head">${scoreHTML}${rateButton}</div>
         ${criteriaHTML}
+        ${provisionalHTML}
         ${emptyRatingHTML}
         ${mineHTML}
         ${googleHTML}
@@ -576,7 +700,8 @@
       (pharmacy.phones || []).length ? 'لها رقم تواصل' : 'بلا رقم موثّق',
     ];
     if (Number(pharmacy.ratings?.count || 0) > 0) {
-      bits.push(`تقييم الزوار ${fmt1(pharmacy.ratings.overall)} من 5`);
+      const count = Number(pharmacy.ratings.count);
+      bits.push(`${count < PROVISIONAL_THRESHOLD ? 'متوسط مبدئي' : 'تقييم الزوار'} ${fmt1(pharmacy.ratings.overall)} من 5 (${count})`);
     }
     dom.mapCaption.textContent = `${pharmacy.name} · ${bits.join(' · ')}`;
   }
@@ -830,6 +955,105 @@
     }
   }
 
+  function readReportForm() {
+    const form = new FormData(dom.reportForm);
+    const pick = (key) => String(form.get(key) ?? '').trim();
+    return {
+      reason: pick('reason'),
+      suggested_value: pick('suggested_value'),
+      details: pick('details'),
+    };
+  }
+
+  function showReportError(message) {
+    dom.reportError.textContent = message;
+    dom.reportError.hidden = false;
+  }
+
+  function hideReportError() {
+    dom.reportError.hidden = true;
+    dom.reportError.textContent = '';
+  }
+
+  function openReportDialog(pharmacyId) {
+    const pharmacy = state.byId.get(pharmacyId);
+    if (!pharmacy) return;
+    state.reportingId = pharmacyId;
+    state.reportSubmitting = false;
+    dom.reportForm.reset();
+    hideReportError();
+    dom.reportSubmit.disabled = false;
+    dom.reportSubmit.textContent = 'أرسل البلاغ';
+    dom.reportSub.textContent = `${pharmacy.name} · ${areaLabel(pharmacy)}`;
+    openModal(dom.reportDialog);
+    dom.reportDialog.scrollTop = 0;
+    window.setTimeout(() => {
+      if (dom.reportDialog.open) dom.reportReason.focus({ preventScroll: true });
+    }, 40);
+  }
+
+  async function submitReport(event) {
+    event.preventDefault();
+    if (state.reportSubmitting) return;
+    const pharmacy = state.reportingId ? state.byId.get(state.reportingId) : null;
+    if (!pharmacy) return;
+    const values = readReportForm();
+    if (!values.reason) {
+      showReportError('اختر نوع الخطأ أولًا.');
+      dom.reportReason.focus();
+      return;
+    }
+    if (values.reason === 'other' && values.details.length < 3) {
+      showReportError('اكتب وصفًا موجزًا للخطأ في حقل التفاصيل.');
+      dom.reportDetails.focus();
+      return;
+    }
+    if (values.reason === 'wrong_phone' && values.suggested_value) {
+      const digits = values.suggested_value.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        showReportError('اكتب رقم هاتف صحيحًا أو اترك الحقل فارغًا.');
+        dom.reportValue.focus();
+        return;
+      }
+    }
+
+    state.reportSubmitting = true;
+    hideReportError();
+    dom.reportSubmit.disabled = true;
+    dom.reportSubmit.textContent = 'جارٍ الإرسال...';
+
+    try {
+      await callRpc('submit_pharmacy_report', {
+        p_pharmacy_id: pharmacy.id,
+        p_reason: values.reason,
+        p_details: values.details || null,
+        p_suggested_value: values.suggested_value || null,
+      });
+      state.reportSubmitting = false;
+      dom.reportForm.reset();
+      if (dom.reportDialog.open) dom.reportDialog.close();
+      showToast('شكرًا لك، وصل البلاغ وسيراجعه مشرفو الدليل.');
+    } catch (error) {
+      state.reportSubmitting = false;
+      dom.reportSubmit.disabled = false;
+      dom.reportSubmit.textContent = 'أرسل البلاغ';
+      const message = String(error?.message || '');
+      if (/report_limit_reached/i.test(message)) {
+        showReportError('وصلت إلى حد البلاغات اليومي. حاول مرة أخرى غدًا.');
+      } else if (/details_required/i.test(message)) {
+        showReportError('اكتب وصفًا موجزًا للخطأ في حقل التفاصيل.');
+      } else if (/invalid_suggested_phone/i.test(message)) {
+        showReportError('رقم الهاتف المقترح غير صالح.');
+      } else if (/invalid_reason/i.test(message)) {
+        showReportError('اختر نوع الخطأ من القائمة.');
+      } else if (/auth_required/i.test(message)) {
+        showReportError('تعذر التحقق من الجلسة. أعد تحميل الصفحة ثم حاول مرة أخرى.');
+      } else {
+        showReportError('تعذر إرسال البلاغ الآن. تحقق من اتصالك ثم حاول مرة أخرى.');
+      }
+    }
+  }
+
   function getSelectedValues() {
     const values = {};
     for (const criterion of CRITERIA) {
@@ -1016,7 +1240,12 @@
         return;
       }
       const rateButton = event.target.closest('[data-rate-id]');
-      if (rateButton) openRateDialog(rateButton.getAttribute('data-rate-id'));
+      if (rateButton) {
+        openRateDialog(rateButton.getAttribute('data-rate-id'));
+        return;
+      }
+      const reportButton = event.target.closest('[data-report-id]');
+      if (reportButton) openReportDialog(reportButton.getAttribute('data-report-id'));
     });
 
     document.addEventListener('click', (event) => {
@@ -1032,7 +1261,7 @@
       }
     });
 
-    [dom.rateDialog, dom.suggestDialog].forEach((dialog) => {
+    [dom.rateDialog, dom.suggestDialog, dom.reportDialog].forEach((dialog) => {
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
       });
@@ -1049,6 +1278,13 @@
           state.suggestionSubmitting = false;
           hideSuggestError();
         }
+        if (dialog === dom.reportDialog) {
+          state.reportingId = null;
+          state.reportSubmitting = false;
+          hideReportError();
+          dom.reportSubmit.disabled = false;
+          dom.reportSubmit.textContent = 'أرسل البلاغ';
+        }
       });
     });
 
@@ -1060,6 +1296,8 @@
 
     dom.suggestForm.addEventListener('input', hideSuggestError);
     dom.suggestForm.addEventListener('submit', submitSuggestion);
+    dom.reportForm.addEventListener('input', hideReportError);
+    dom.reportForm.addEventListener('submit', submitReport);
 
     dom.map.addEventListener('pointerover', onMapOver);
     dom.map.addEventListener('pointerout', onMapOut);
@@ -1112,6 +1350,14 @@
     dom.suggestPhone = $('suggest-phone');
     dom.suggestSubmit = $('suggest-submit');
     dom.suggestError = $('suggest-error');
+    dom.reportDialog = $('report-dialog');
+    dom.reportForm = $('report-form');
+    dom.reportSub = $('report-sub');
+    dom.reportReason = $('report-reason');
+    dom.reportValue = $('report-value');
+    dom.reportDetails = $('report-details');
+    dom.reportSubmit = $('report-submit');
+    dom.reportError = $('report-error');
     dom.toast = $('toast');
 
     state.db = initDb();
