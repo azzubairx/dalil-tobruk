@@ -2747,6 +2747,91 @@ dialog.modal::backdrop {
   height: 16px;
 }
 
+/* عن دليل طبرق */
+.hub-about {
+  margin-top: 72px;
+  padding-top: 60px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.hub-about .hub-head {
+  margin-bottom: 28px;
+}
+.hub-about .hub-head h2 em {
+  font-style: normal;
+  color: var(--coral-deep);
+}
+.about-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 82, 71, 0.2);
+  background: var(--card);
+  box-shadow: 0 24px 60px -40px rgba(7, 35, 31, 0.55);
+}
+.about-intro {
+  padding: 36px 34px;
+  background:
+    radial-gradient(360px 240px at 100% 0%, rgba(234, 177, 90, 0.22), transparent 68%),
+    linear-gradient(160deg, #0d352e 0%, #0a2a25 100%);
+  color: #f7f1e3;
+}
+.about-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 227, 0.18);
+  background: rgba(247, 241, 227, 0.08);
+  color: #f7f1e3;
+}
+.about-mark svg {
+  width: 36px;
+  height: 36px;
+}
+.about-intro p {
+  font-size: 1.06rem;
+  line-height: 2.05;
+  color: rgba(247, 241, 227, 0.88);
+}
+.about-intro strong {
+  color: #fbf6ea;
+  font-weight: 700;
+}
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 34px;
+}
+.about-body > p {
+  font-size: 0.98rem;
+  line-height: 2.05;
+  color: var(--ink-2);
+}
+.about-idea {
+  margin-top: auto;
+  padding: 22px 24px;
+  border: 1px solid #e3d7c2;
+  border-radius: 18px;
+  background: #faf5ea;
+}
+.about-idea h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--forest-950);
+  margin-bottom: 8px;
+}
+.about-idea p {
+  font-size: 0.94rem;
+  line-height: 2;
+  color: var(--muted);
+}
+
 /* ==========================================================================
    اقتراح صيدلية ونموذج الاقتراح
    ========================================================================== */
@@ -2892,6 +2977,9 @@ dialog.modal::backdrop {
   .hub-card--featured {
     grid-column: 1 / -1;
   }
+  .about-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 719px) {
   .hub-hero {
@@ -2918,6 +3006,20 @@ dialog.modal::backdrop {
   }
   .hub-card--featured {
     min-height: 236px;
+  }
+  .hub-about {
+    margin-top: 52px;
+    padding-top: 46px;
+  }
+  .about-intro,
+  .about-body {
+    padding: 26px 22px;
+  }
+  .about-intro p {
+    font-size: 1rem;
+  }
+  .about-idea {
+    padding: 20px;
   }
   .suggest-band {
     padding-bottom: 56px;

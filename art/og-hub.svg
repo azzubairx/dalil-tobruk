@@ -23,21 +23,21 @@
   <rect width="1200" height="630" fill="url(#dots)"/>
   <circle cx="205" cy="330" r="164" fill="none" stroke="#f7f1e3" stroke-opacity="0.12" stroke-width="2"/>
   <circle cx="205" cy="330" r="198" fill="none" stroke="#f7f1e3" stroke-opacity="0.06" stroke-width="2"/>
-  <g transform="translate(205 326) scale(5.1) translate(-32 -32)">
-    <path d="M32 8C21.5 8 13 16.4 13 26.8 13 40.2 32 57 32 57S51 40.2 51 26.8C51 16.4 42.5 8 32 8Z" fill="#f7f1e3"/>
-    <g transform="rotate(-45 32 27)">
-      <rect x="18" y="21.5" width="28" height="11" rx="5.5" fill="#d65a3f"/>
-      <path d="M23.5 21.5H32V32.5H23.5A5.5 5.5 0 0 1 23.5 21.5Z" fill="#eab15a"/>
-    </g>
+  <g transform="translate(205 326) scale(5.1) translate(-24 -24)">
+    <circle cx="24" cy="24" r="19.2" fill="none" stroke="#f7f1e3" stroke-width="2.8"/>
+    <path d="M24 4.8 28.6 19.4 43.2 24 28.6 28.6 24 43.2 19.4 28.6 4.8 24 19.4 19.4Z" fill="#f7f1e3"/>
+    <path d="M24 4.8 28.6 19.4 24 24 19.4 19.4Z" fill="#eab15a"/>
+    <path d="M24 43.2 28.6 28.6 24 24 19.4 28.6Z" fill="#d65a3f"/>
+    <circle cx="24" cy="24" r="2.5" fill="#0b302a"/>
   </g>
   <g font-family="Thmanyah Sans" direction="rtl">
     <rect x="1100" y="92" width="12" height="12" rx="6" fill="#eab15a"/>
     <text x="1082" y="106" text-anchor="start" font-size="24" font-weight="500" fill="#9ec9d8">دليل محلي لمدينة طبرق</text>
-    <text x="1080" y="270" text-anchor="start" font-size="132" font-weight="900" fill="#fbf6ea">دليل طبرق</text>
-    <text x="1080" y="342" text-anchor="start" font-size="42" font-weight="700" fill="#f5ad90">أدلة مستقلة تجمع ما تحتاجه في مكان واحد</text>
-    <text x="1080" y="412" text-anchor="start" font-size="30" font-weight="400" fill="#f7f1e3" fill-opacity="0.84">دليل صيدليات طبرق: أرقام التواصل وتقييمات الزوار</text>
-    <line x1="760" y1="470" x2="1080" y2="470" stroke="#f7f1e3" stroke-opacity="0.16" stroke-width="2"/>
-    <text x="1080" y="530" text-anchor="start" font-size="25" font-weight="700" fill="#eab15a">azzubair.ly</text>
-    <text x="540" y="530" text-anchor="start" font-size="22" font-weight="400" fill="#f7f1e3" fill-opacity="0.58">أدلة المدينة · بأسلوب هادئ وبلا ضجيج</text>
+    <text x="1080" y="266" text-anchor="start" font-size="132" font-weight="900" fill="#fbf6ea">دليل طبرق</text>
+    <text x="1080" y="350" text-anchor="start" font-size="42" font-weight="700" fill="#f5ad90">مرجع خدمي لمدينة طبرق وضواحيها</text>
+    <text x="1080" y="420" text-anchor="start" font-size="30" font-weight="400" fill="#f7f1e3" fill-opacity="0.84">بيانات المنشآت والخدمات وأرقام التواصل</text>
+    <line x1="760" y1="476" x2="1080" y2="476" stroke="#f7f1e3" stroke-opacity="0.16" stroke-width="2"/>
+    <text x="1080" y="534" text-anchor="start" font-size="25" font-weight="700" fill="#eab15a">azzubair.ly</text>
+    <text x="540" y="534" text-anchor="start" font-size="22" font-weight="400" fill="#f7f1e3" fill-opacity="0.58">منصة خدمية تطوعية · طبرق، ليبيا</text>
   </g>
 </svg>

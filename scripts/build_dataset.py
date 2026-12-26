@@ -1450,10 +1450,6 @@ def main() -> None:
     write_xlsx(dataset)
     write_sources_md(dataset)
     sync_static_html(dataset["meta"])
-    downloads = ROOT / "public" / "downloads"
-    downloads.mkdir(parents=True, exist_ok=True)
-    for name in ("pharmacies.csv", "pharmacies.xlsx"):
-        (downloads / name).write_bytes((DATA_DIR / name).read_bytes())
     public_data = ROOT / "public" / "data"
     public_data.mkdir(parents=True, exist_ok=True)
     (public_data / "pharmacies.json").write_bytes((DATA_DIR / "pharmacies.json").read_bytes())

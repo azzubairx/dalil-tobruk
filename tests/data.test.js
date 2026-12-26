@@ -236,11 +236,7 @@ test('CSV, XLSX, and public copies are present and consistent', () => {
   assert.equal(xlsx.subarray(0, 2).toString('latin1'), 'PK', 'xlsx is a zip archive');
 
   const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-  for (const name of ['pharmacies.csv', 'pharmacies.xlsx']) {
-    const mirror = join(PUBLIC, 'downloads', name);
-    assert.ok(existsSync(mirror), `missing public download ${name}`);
-    assert.equal(sha(join(DATA, name)), sha(mirror), `${name} copy is stale; rerun build:data`);
-  }
+  assert.ok(!existsSync(join(PUBLIC, 'downloads')), 'public/downloads must not be published; files are request-only');
   const publicData = readFileSync(join(PUBLIC, 'data', 'pharmacies.json'));
   assert.equal(sha(join(DATA, 'pharmacies.json')), createHash('sha256').update(publicData).digest('hex'));
 });
@@ -262,6 +258,28 @@ test('hub page presents دليل طبرق with pharmacy section active and futur
   assert.ok(!/(?:href|src)="\//.test(html), 'hub uses root-absolute asset paths');
   assert.match(html, /<link rel="canonical" href="https:\/\/azzubair\.ly\/dalil-tobruk\/">/);
   assert.match(html, /og:url" content="https:\/\/azzubair\.ly\/dalil-tobruk\/"/);
+
+  const about = html.slice(html.indexOf('id="about"'), html.indexOf('</section>', html.indexOf('id="about"')));
+  const aboutText = about.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  for (const phrase of [
+    'منصة خدمية تطوعية تهدف إلى أن تكون مرجعًا شاملًا وموثوقًا لأهالي مدينة طبرق وضواحيها',
+    'يضم الدليل العيادات والمختبرات والصيدليات والمصارف والمتاجر وغيرها من الجهات والمرافق الخدمية',
+    'غايتنا أن نجعل الوصول إلى الخدمات والمعلومات في طبرق أكثر سهولة وتنظيمًا',
+    'عن الفكرة',
+    'استُلهمت فكرة هذا المشروع من صفحة «دليل طبرق» على فيسبوك',
+    'دليل إلكتروني منظّم وشامل',
+  ]) {
+    assert.ok(aboutText.includes(phrase), `hub about section missing phrase: ${phrase}`);
+  }
+
+  assert.match(html, /<p class="credit">إعداد وتطوير: <a href="https:\/\/azzubair\.ly"[^>]*>azzubair\.ly<\/a><\/p>/);
+  assert.ok(!/صنع بواسطة|صُنع بواسطة/.test(html), 'old credit wording remains on hub');
+  assert.ok(!/href="[^"]*downloads\//.test(html), 'hub still links to downloads');
+  assert.ok(!/\sdownload(?:\s|=|>)/.test(html), 'hub still has download attributes');
+  assert.match(html, /<link rel="icon" href="favicon\.svg"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/azzubair\.ly\/dalil-tobruk\/og\.png">/);
+  const hubHeader = html.slice(0, html.indexOf('</header>'));
+  assert.match(hubHeader, /<svg class="brand-mark" aria-hidden="true"><use href="#i-hub-mark"\/><\/svg>/);
 });
 
 test('pharmacy page has rating and suggestion dialogs and no public method text', () => {
@@ -270,7 +288,8 @@ test('pharmacy page has rating and suggestion dialogs and no public method text'
     'site.webmanifest', 'og.png', 'icons/icon-180.png', 'icons/icon-192.png',
     'icons/icon-512.png', 'fonts/thmanyahsans-Regular.woff2',
     'fonts/thmanyahserifdisplay-Bold.woff2', 'vendor/supabase.js',
-    'pharmacies/index.html', 'data/pharmacies.json',
+    'pharmacies/index.html', 'data/pharmacies.json', 'pharmacies/favicon.svg',
+    'pharmacies/og.png',
   ]) {
     const file = join(PUBLIC, rel);
     assert.ok(existsSync(file), `missing public/${rel}`);
@@ -290,9 +309,22 @@ test('pharmacy page has rating and suggestion dialogs and no public method text'
   assert.match(html, /id="suggest-form"/);
   assert.match(html, /id="suggest-name"/);
   assert.match(html, /id="suggest-phone"/);
-  assert.match(html, /href="\.\.\/downloads\/pharmacies\.xlsx"/);
   assert.match(html, /src="\.\.\/vendor\/supabase\.js"/);
   assert.match(html, /src="\.\.\/app\.js"/);
+  assert.ok(!existsSync(join(PUBLIC, 'downloads')), 'public/downloads must not be published');
+  assert.ok(!/href="[^"]*downloads\//.test(html), 'pharmacy page still links to downloads');
+  assert.ok(!/\sdownload(?:\s|=|>)/.test(html), 'pharmacy page still has download attributes');
+  assert.match(html, /href="mailto:azzubairx@proton\.me\?subject=[^"]+"/);
+  assert.match(html, /طلب نسخة Excel أو CSV/);
+  assert.match(html, /<p class="credit">إعداد وتطوير: <a href="https:\/\/azzubair\.ly"[^>]*>azzubair\.ly<\/a><\/p>/);
+  assert.ok(!/صنع بواسطة|صُنع بواسطة/.test(html), 'old credit wording remains on pharmacy page');
+  assert.ok(!/أقرب صيدلية|ليست الأفضل بالضرورة|هل لديك إضافة|هل تعرف صيدلية/.test(html), 'naive marketing copy remains on pharmacy page');
+  assert.match(html, /<use href="#i-mark"\/>/);
+  assert.ok(!html.includes('#i-hub-mark'), 'pharmacy page must keep the capsule mark, not the hub compass');
+  assert.match(html, /<link rel="icon" href="favicon\.svg"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/og\.png">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/og\.png">/);
+  assert.match(html, /<p class="lede">[\s\S]*?صيدلية في طبرق/);
   assert.ok(!/(?:href|src)="\//.test(html), 'pharmacy page uses root-absolute asset paths');
   assert.match(html, /<link rel="canonical" href="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/">/);
   assert.match(html, /og:url" content="https:\/\/azzubair\.ly\/dalil-tobruk\/pharmacies\/"/);
@@ -342,15 +374,48 @@ test('frontend uses Supabase RPCs, relative data, and matching criteria keys', (
   }
 });
 
-test('logo assets are non-cross and social preview exists', () => {
+test('logo assets are non-cross and per-page social previews exist', () => {
   const favicon = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8');
   assert.ok(!/<rect x="26" y="11"/.test(favicon), 'old plus logo remains');
-  assert.match(favicon, /rotate\(-45/);
+  assert.ok(!/rotate\(-45/.test(favicon), 'hub favicon must be the compass mark, not the capsule mark');
+  assert.match(favicon, /<circle/);
   assert.match(favicon, /<path/);
-  const png = readFileSync(join(PUBLIC, 'og.png'));
-  assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
+
+  const pharmacyFavicon = readFileSync(join(PUBLIC, 'pharmacies', 'favicon.svg'), 'utf8');
+  assert.ok(!/<rect x="26" y="11"/.test(pharmacyFavicon), 'old plus logo remains in pharmacy favicon');
+  assert.match(pharmacyFavicon, /rotate\(-45/);
+  assert.match(pharmacyFavicon, /<path/);
+  assert.notEqual(favicon, pharmacyFavicon, 'hub and pharmacy favicons must differ');
+
+  const pngInfo = (rel) => {
+    const buf = readFileSync(join(PUBLIC, rel));
+    assert.equal(buf.subarray(1, 4).toString('latin1'), 'PNG', `${rel} is not PNG`);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), buf };
+  };
+  const hubOg = pngInfo('og.png');
+  const pharmacyOg = pngInfo(join('pharmacies', 'og.png'));
+  for (const [rel, info] of [['og.png', hubOg], ['pharmacies/og.png', pharmacyOg]]) {
+    assert.equal(info.width, 1200, `${rel} width`);
+    assert.equal(info.height, 630, `${rel} height`);
+  }
+  assert.notEqual(createHash('sha256').update(hubOg.buf).digest('hex'), createHash('sha256').update(pharmacyOg.buf).digest('hex'), 'hub and pharmacy OG images must differ');
+
+  const hub = readFileSync(join(PUBLIC, 'index.html'), 'utf8');
+  assert.match(hub, /<meta property="og:image" content="https:\/\/azzubair\.ly\/dalil-tobruk\/og\.png">/);
+  assert.match(hub, /<meta name="twitter:image" content="https:\/\/azzubair\.ly\/dalil-tobruk\/og\.png">/);
+  assert.ok(hub.includes('id="i-hub-mark"'), 'hub page must define the compass mark');
+  assert.match(hub, /<svg class="brand-mark" aria-hidden="true"><use href="#i-hub-mark"\/><\/svg>/);
+  const hubHeader = hub.slice(hub.indexOf('<header'), hub.indexOf('</header>'));
+  assert.ok(!hubHeader.includes('#i-mark'), 'hub header must not use the capsule mark');
+
+  const notFound = readFileSync(join(PUBLIC, '404.html'), 'utf8');
+  assert.match(notFound, /<use href="#i-hub-mark"\/>/);
+  assert.match(notFound, /<p class="credit">إعداد وتطوير: /);
+
+  const admin = readFileSync(join(PUBLIC, 'admin', 'index.html'), 'utf8');
+  assert.match(admin, /<circle cx="24" cy="24" r="19\.2"/);
+  assert.ok(!/rotate\(-45/.test(admin), 'admin header should use the hub compass mark');
+
   for (const name of ['icon-180.png', 'icon-192.png', 'icon-512.png']) {
     const buf = readFileSync(join(PUBLIC, 'icons', name));
     assert.equal(buf.subarray(1, 4).toString('latin1'), 'PNG');

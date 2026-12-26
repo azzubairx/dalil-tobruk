@@ -530,7 +530,7 @@
     if (phones.length) {
       contact = `<div class="phone-rows">${phoneRows}</div>`;
     } else {
-      contact = `<p class="no-phone">لا يوجد رقم عام موثّق لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : pharmacy.origin === 'facebook_page' ? ' ضمن صفحات فيسبوك' : ''}. يمكنك تقييمها أو البحث عنها على الخريطة.</p>`;
+      contact = `<p class="no-phone">لا يوجد رقم تواصل منشور لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : pharmacy.origin === 'facebook_page' ? ' ضمن صفحات فيسبوك' : ''}. يمكن تقييمها أو البحث عنها على الخريطة.</p>`;
       if (pharmacy.facebook) {
         contact += `<a class="btn btn-fb" href="${esc(pharmacy.facebook)}" target="_blank" rel="noopener noreferrer">${ICON.ext}<span>صفحة الصيدلية على فيسبوك</span></a>`;
       }
@@ -570,7 +570,7 @@
           <span class="rating-count">${esc(pluralAr(ratings.count, PLURAL.rating))}</span>
           ${provisional ? '<span class="provisional-badge">متوسط مبدئي</span>' : ''}
         </div>`
-      : '<span class="score-empty">بلا تقييم زوار بعد</span>';
+      : '<span class="score-empty">دون تقييم زوار بعد</span>';
 
     const rateButton = `<button type="button" class="btn-rate${my ? ' is-mine' : ''}" data-rate-id="${esc(pharmacy.id)}" aria-haspopup="dialog">${my ? ICON.edit : ICON.star}<span>${my ? 'عدّل تقييمك' : 'قيّم الصيدلية'}</span></button>`;
 
@@ -591,7 +591,7 @@
 
     const emptyRatingHTML = hasRatings
       ? ''
-      : '<p class="rating-empty">لم يقيّمها زائر بعد. اضغط «قيّم الصيدلية» لتكون أول من يشارك.</p>';
+      : '<p class="rating-empty">لا توجد تقييمات زوار لهذه الصيدلية بعد.</p>';
 
     const provisionalHTML = provisional
       ? `<p class="provisional-note">${ICON.alert}<span>عدد التقييمات قليل (${esc(pluralAr(ratings.count, PLURAL.rating))})؛ المتوسط مبدئي حتى تصل إلى ${PROVISIONAL_THRESHOLD} تقييمات على الأقل.</span></p>`
@@ -697,7 +697,7 @@
     if (!pharmacy) return;
     const bits = [
       areaLabel(pharmacy),
-      (pharmacy.phones || []).length ? 'لها رقم تواصل' : 'بلا رقم موثّق',
+      (pharmacy.phones || []).length ? 'لها رقم تواصل' : 'دون رقم منشور',
     ];
     if (Number(pharmacy.ratings?.count || 0) > 0) {
       const count = Number(pharmacy.ratings.count);
@@ -806,7 +806,7 @@
     svg.innerHTML = `${grid}${water}${compass}${watermark}${dots}`;
     svg.setAttribute('aria-label', `خريطة تخطيطية لتوزيع ${points.length} صيدلية في طبرق`);
     if (dom.mapCaveat) {
-      dom.mapCaveat.textContent = `خريطة تخطيطية بإحداثيات Google Maps. النقاط خارج الإطار (${outside}) مثبتة على الحافة، وبلا إحداثيات: ${missing}.`;
+      dom.mapCaveat.textContent = `خريطة تخطيطية بإحداثيات Google Maps. النقاط خارج الإطار (${outside}) مثبتة على الحافة، والنقاط دون إحداثيات: ${missing}.`;
     }
   }
 
@@ -946,7 +946,7 @@
       state.suggestionSubmitting = false;
       dom.suggestForm.reset();
       if (dom.suggestDialog.open) dom.suggestDialog.close();
-      showToast('شكرًا لك، وصل اقتراحك للمراجعة.');
+      showToast('تم إرسال الاقتراح، وسيُراجع قبل الإضافة.');
     } catch (error) {
       state.suggestionSubmitting = false;
       dom.suggestSubmit.disabled = false;
@@ -1032,7 +1032,7 @@
       state.reportSubmitting = false;
       dom.reportForm.reset();
       if (dom.reportDialog.open) dom.reportDialog.close();
-      showToast('شكرًا لك، وصل البلاغ وسيراجعه مشرفو الدليل.');
+      showToast('تم إرسال البلاغ، وسيراجعه مشرفو الدليل.');
     } catch (error) {
       state.reportSubmitting = false;
       dom.reportSubmit.disabled = false;
@@ -1153,7 +1153,7 @@
         const newButton = card ? card.querySelector('.btn-rate') : null;
         if (newButton) newButton.focus({ preventScroll: true });
       }
-      showToast(hadMine ? 'تم تحديث تقييمك.' : 'تم حفظ تقييمك.');
+      showToast(hadMine ? 'تم تحديث التقييم.' : 'تم حفظ التقييم.');
     } catch (error) {
       showRateError('تعذر حفظ التقييم الآن. تحقق من اتصالك ثم حاول مرة أخرى.');
     } finally {

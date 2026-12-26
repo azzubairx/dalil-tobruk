@@ -787,7 +787,7 @@
         : `تعديل نشط · ${stamp}`;
       dom.editorStatus.className = `admin-pill ${override.hidden ? 'admin-pill--hidden' : 'admin-pill--override'}`;
     } else {
-      dom.editorStatus.textContent = 'القيم الأساسية بلا تعديل';
+      dom.editorStatus.textContent = 'القيم الأساسية دون تعديل';
       dom.editorStatus.className = 'admin-pill admin-pill--base';
     }
 
