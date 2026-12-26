@@ -314,7 +314,7 @@ test('pharmacy page has rating and suggestion dialogs and no public method text'
   assert.ok(!existsSync(join(PUBLIC, 'downloads')), 'public/downloads must not be published');
   assert.ok(!/href="[^"]*downloads\//.test(html), 'pharmacy page still links to downloads');
   assert.ok(!/\sdownload(?:\s|=|>)/.test(html), 'pharmacy page still has download attributes');
-  assert.match(html, /href="mailto:azzubairx@proton\.me\?subject=[^"]+"/);
+  assert.match(html, /href="mailto:contact@azzubair\.ly\?subject=[^"]+"/);
   assert.match(html, /طلب نسخة Excel أو CSV/);
   assert.match(html, /<p class="credit">إعداد وتطوير: <a href="https:\/\/azzubair\.ly"[^>]*>azzubair\.ly<\/a><\/p>/);
   assert.ok(!/صنع بواسطة|صُنع بواسطة/.test(html), 'old credit wording remains on pharmacy page');
@@ -420,6 +420,107 @@ test('logo assets are non-cross and per-page social previews exist', () => {
     const buf = readFileSync(join(PUBLIC, 'icons', name));
     assert.equal(buf.subarray(1, 4).toString('latin1'), 'PNG');
     assert.ok(buf.length > 2000);
+  }
+});
+
+test('developer support option and contact email are wired with QR assets', () => {
+  const LYPAY = 'LY07007033033011366389010';
+  const ONEPAY = '033011366389010';
+  const EMAIL = 'contact@azzubair.ly';
+
+  for (const rel of ['support.js', 'payments/lypay-qr.webp', 'payments/onepay-qr.webp']) {
+    const file = join(PUBLIC, rel);
+    assert.ok(existsSync(file), `missing public/${rel}`);
+    assert.ok(statSync(file).size > 0, `empty public/${rel}`);
+  }
+
+  const webpInfo = (buf) => {
+    assert.equal(buf.subarray(0, 4).toString('latin1'), 'RIFF');
+    assert.equal(buf.subarray(8, 12).toString('latin1'), 'WEBP');
+    const chunk = buf.subarray(12, 16).toString('latin1');
+    if (chunk === 'VP8 ') {
+      return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+    }
+    if (chunk === 'VP8X') {
+      return { width: buf.readUIntLE(24, 3) + 1, height: buf.readUIntLE(27, 3) + 1 };
+    }
+    throw new Error(`unexpected WebP chunk ${chunk}`);
+  };
+  for (const rel of ['payments/lypay-qr.webp', 'payments/onepay-qr.webp']) {
+    const info = webpInfo(readFileSync(join(PUBLIC, rel)));
+    assert.equal(info.width, 560, `${rel} width`);
+    assert.equal(info.height, 560, `${rel} height`);
+  }
+
+  const supportJs = readFileSync(join(PUBLIC, 'support.js'), 'utf8');
+  assert.match(supportJs, /support-panel-template/);
+  assert.match(supportJs, /data-support-trigger/);
+  assert.match(supportJs, /navigator\.clipboard/);
+  assert.match(supportJs, /Escape/);
+  assert.match(supportJs, /pointerenter/);
+  assert.match(supportJs, /aria-expanded/);
+  assert.ok(!/service_role|SUPABASE_SERVICE|sb_secret/i.test(supportJs), 'support.js must not contain secrets');
+  assert.ok(!/(?:src|href)="\//.test(supportJs), 'support.js uses root-absolute paths');
+
+  const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
+  assert.match(css, /\.support-panel\s*\{/);
+  assert.match(css, /\.support-panel\[hidden\]/);
+  assert.match(css, /\.support-methods\s*\{/);
+  assert.match(css, /unicode-bidi:\s*isolate/);
+  assert.ok(!/Amiri/i.test(css), 'Amiri font reference found in CSS');
+
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  assert.ok(!readme.includes('azzubairx@proton.me'), 'README still references the old email');
+  assert.ok(readme.includes(EMAIL), 'README must document the contact email');
+  assert.ok(readme.includes(LYPAY), 'README must document the LYPAY account');
+  assert.ok(readme.includes(ONEPAY), 'README must document the ONEPAY account');
+
+  for (const [rel, prefix] of [['index.html', ''], ['pharmacies/index.html', '../']]) {
+    const html = readFileSync(join(PUBLIC, rel), 'utf8');
+    const where = `public/${rel}`;
+
+    assert.ok(!html.includes('azzubairx@proton.me'), `${where} still references the old email`);
+    assert.match(html, new RegExp(`<script defer src="${prefix}support\\.js"><\\/script>`), `${where}: support.js not loaded`);
+    assert.equal((html.match(/<template id="support-panel-template">/g) || []).length, 1, `${where}: support template`);
+    for (const id of ['i-heart', 'i-copy', 'i-close']) {
+      assert.match(html, new RegExp(`<symbol id="${id}" viewBox=`), `${where}: missing symbol #${id}`);
+    }
+
+    const menus = (html.match(/data-support-menu/g) || []).length;
+    const triggers = (html.match(/data-support-trigger/g) || []).length;
+    assert.ok(menus >= 2, `${where}: expected header and footer support menus`);
+    assert.equal(triggers, menus, `${where}: every support menu needs one trigger`);
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+    assert.match(header, /data-support-trigger/, `${where}: header support trigger missing`);
+    assert.match(footer, /data-support-trigger/, `${where}: footer support trigger missing`);
+    for (const trigger of header.matchAll(/<button[^>]*data-support-trigger[^>]*>[\s\S]*?<\/button>/g)) {
+      assert.match(trigger[0], /دعم المطور/, `${where}: trigger label`);
+      assert.match(trigger[0], /type="button"/, `${where}: trigger must be type=button`);
+      assert.match(trigger[0], /#i-heart/, `${where}: trigger icon`);
+    }
+
+    const template = html.slice(html.indexOf('<template id="support-panel-template">'));
+    for (const value of [LYPAY, ONEPAY]) {
+      assert.ok(template.includes(`>${value}<`), `${where}: missing account ${value}`);
+      assert.ok(template.includes(`data-copy="${value}"`), `${where}: missing copy action for ${value}`);
+    }
+    assert.ok(template.includes(`src="${prefix}payments/lypay-qr.webp"`), `${where}: LYPAY QR path`);
+    assert.ok(template.includes(`src="${prefix}payments/onepay-qr.webp"`), `${where}: ONEPAY QR path`);
+    for (const img of template.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(img[0], /width="560"/);
+      assert.match(img[0], /height="560"/);
+      assert.match(img[0], /alt="[^"]+"/);
+    }
+    assert.match(template, new RegExp(`href="mailto:${EMAIL.replace('.', '\\.')}"`), `${where}: support email link`);
+    assert.ok(template.includes('الدعم اختياري'), `${where}: optional support wording`);
+    assert.match(template, /role="status"/, `${where}: copy status region`);
+    assert.match(template, /تحويل مصرفي/, `${where}: bank transfer wording`);
+    const uses = [...template.matchAll(/<use href="#([^"]+)"\/>/g)].map((m) => m[1]);
+    for (const id of uses) {
+      assert.ok(html.includes(`id="${id}"`), `${where}: template references missing symbol #${id}`);
+    }
+    assert.ok(!/(?:src|href)="\//.test(html), `${where} uses root-absolute paths`);
   }
 });
 

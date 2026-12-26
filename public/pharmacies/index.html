@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../vendor/supabase.js"></script>
   <script defer src="../app.js"></script>
+  <script defer src="../support.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#directory">تجاوز إلى الدليل</a>
@@ -88,6 +89,13 @@
       <path d="M12 4.2 21 19.5H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
       <path d="M12 9.5v4.8M12 17v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2S4.8 15.9 4.8 10.4A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.2 2.7c0 5.5-7.2 9.8-7.2 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <div class="hero-shell">
@@ -103,6 +111,12 @@
         <a class="nav-link" href="../">دليل طبرق</a>
         <a class="nav-link" href="#directory">الصيدليات</a>
         <button type="button" class="nav-link" data-open-suggest>اقترح صيدلية</button>
+        <div class="support-menu" data-support-menu>
+          <button type="button" class="nav-link support-trigger" data-support-trigger>
+            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-heart"/></svg>
+            دعم المطور
+          </button>
+        </div>
         <a class="nav-link nav-link-pill" href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
           azzubair.ly
           <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
@@ -279,10 +293,16 @@
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
             اقترح صيدلية
           </button>
-          <a href="mailto:azzubairx@proton.me?subject=%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D9%86%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA%20%D8%B7%D8%A8%D8%B1%D9%82">
+          <a href="mailto:contact@azzubair.ly?subject=%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D9%86%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA%20%D8%B7%D8%A8%D8%B1%D9%82">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             طلب نسخة Excel أو CSV
           </a>
+          <div class="support-menu" data-support-menu>
+            <button type="button" class="support-trigger" data-support-trigger>
+              <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              دعم المطور
+            </button>
+          </div>
           <a href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
             azzubair.ly
             <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
@@ -464,5 +484,52 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="support-panel-template">
+    <div class="support-panel" data-support-panel hidden>
+      <div class="support-panel-head">
+        <div>
+          <p class="support-kicker">دعم اختياري</p>
+          <h2 class="support-title" data-support-title>دعم المطور</h2>
+        </div>
+        <button type="button" class="support-close" data-support-close aria-label="إغلاق نافذة دعم المطور">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <p class="support-intro">يسهم الدعم في استمرار تطوير دليل طبرق وتحديث بياناته. يمكن تقديم الدعم عبر تحويل مصرفي في شمال إفريقيا بإحدى الخدمتين:</p>
+      <div class="support-methods">
+        <section class="support-method" aria-label="الدعم عبر LYPAY">
+          <div class="support-method-head">
+            <span class="support-brand">LYPAY</span>
+            <span class="support-tag">تحويل مصرفي · شمال إفريقيا</span>
+          </div>
+          <p class="support-account" dir="ltr">LY07007033033011366389010</p>
+          <figure class="support-qr">
+            <img src="../payments/lypay-qr.webp" width="560" height="560" loading="lazy" decoding="async" alt="رمز QR للتحويل المصرفي عبر LYPAY إلى الحساب LY07007033033011366389010">
+          </figure>
+          <button type="button" class="support-copy" data-copy="LY07007033033011366389010">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span>نسخ رقم LYPAY</span>
+          </button>
+        </section>
+        <section class="support-method" aria-label="الدعم عبر ONEPAY">
+          <div class="support-method-head">
+            <span class="support-brand">ONEPAY</span>
+            <span class="support-tag">تحويل مصرفي · شمال إفريقيا</span>
+          </div>
+          <p class="support-account" dir="ltr">033011366389010</p>
+          <figure class="support-qr">
+            <img src="../payments/onepay-qr.webp" width="560" height="560" loading="lazy" decoding="async" alt="رمز QR للتحويل المصرفي عبر ONEPAY إلى الحساب 033011366389010">
+          </figure>
+          <button type="button" class="support-copy" data-copy="033011366389010">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span>نسخ رقم ONEPAY</span>
+          </button>
+        </section>
+      </div>
+      <p class="support-note">الدعم اختياري ولا يؤثر في ظهور البيانات أو ترتيبها في الدليل. لإشعار المطور بالتحويل أو للاستفسار: <a href="mailto:contact@azzubair.ly">contact@azzubair.ly</a></p>
+      <p class="support-status" role="status" aria-live="polite" data-support-status></p>
+    </div>
+  </template>
 </body>
 </html>
