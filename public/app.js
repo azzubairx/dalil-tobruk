@@ -341,6 +341,7 @@
     }
     const previous = initial ? new Map() : state.byId;
     const list = [];
+    const baseIds = new Set(state.baseAll.map((base) => base.id));
     for (const base of state.baseAll) {
       const override = overrides.get(base.id);
       if (override && override.hidden) continue;
@@ -367,12 +368,58 @@
           merged.admin_updated = true;
         }
       }
+      merged.origin = base.origin || merged.origin || 'directory';
       merged.directions_url = directionsUrlFor(merged);
       merged._index = base._index;
       merged._search = buildSearchText(merged);
       const prior = previous.get(base.id);
       merged.ratings = (prior && prior.ratings) || base.ratings || { count: 0, overall: null, criteria: {} };
       merged.my_rating = (prior && prior.my_rating) || base.my_rating || null;
+      list.push(merged);
+    }
+
+    let additionIndex = 0;
+    for (const [id, override] of overrides) {
+      if (baseIds.has(id)) continue;
+      const patch = override && override.patch && typeof override.patch === 'object' ? override.patch : null;
+      const structured = Boolean(
+        patch &&
+        typeof patch.name === 'string' && patch.name.trim() &&
+        typeof patch.area === 'string' && patch.area.trim() &&
+        typeof patch.address === 'string' && patch.address.trim(),
+      );
+      const isAddition = override.is_addition === true || structured;
+      if (!isAddition || override.hidden) continue;
+      additionIndex += 1;
+      const updatedOn = isoDate(override.updated_at) || (state.meta ? state.meta.verified_on : '');
+      const merged = {
+        id,
+        name: patch.name,
+        aliases: Array.isArray(patch.aliases) ? JSON.parse(JSON.stringify(patch.aliases)) : [],
+        area: patch.area,
+        address: patch.address,
+        lat: Number.isFinite(patch.lat) ? patch.lat : null,
+        lng: Number.isFinite(patch.lng) ? patch.lng : null,
+        phones: Array.isArray(patch.phones) ? JSON.parse(JSON.stringify(patch.phones)) : [],
+        facebook: typeof patch.facebook === 'string' ? patch.facebook : null,
+        website: typeof patch.website === 'string' ? patch.website : null,
+        maps_url: typeof patch.maps_url === 'string' ? patch.maps_url : null,
+        google_rating: Number.isFinite(patch.google_rating) ? patch.google_rating : null,
+        google_reviews: Number.isFinite(patch.google_reviews) ? patch.google_reviews : null,
+        notes: typeof patch.notes === 'string' ? patch.notes : null,
+        origin: 'admin',
+        verified_on: updatedOn,
+        admin_updated_on: updatedOn,
+        admin_updated: true,
+      };
+      if (!Array.isArray(merged.aliases)) merged.aliases = [];
+      if (!Array.isArray(merged.phones)) merged.phones = [];
+      merged.directions_url = directionsUrlFor(merged);
+      merged._index = state.baseAll.length + additionIndex;
+      merged._search = buildSearchText(merged);
+      const prior = previous.get(id);
+      merged.ratings = (prior && prior.ratings) || { count: 0, overall: null, criteria: {} };
+      merged.my_rating = (prior && prior.my_rating) || null;
       list.push(merged);
     }
     state.overrides = overrides;
@@ -530,7 +577,7 @@
     if (phones.length) {
       contact = `<div class="phone-rows">${phoneRows}</div>`;
     } else {
-      contact = `<p class="no-phone">لا يوجد رقم تواصل منشور لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : pharmacy.origin === 'facebook_page' ? ' ضمن صفحات فيسبوك' : ''}. يمكن تقييمها أو البحث عنها على الخريطة.</p>`;
+      contact = `<p class="no-phone">لا يوجد رقم تواصل منشور لهذه الصيدلية${pharmacy.origin === 'directory' ? ' ضمن أدلة فيسبوك' : pharmacy.origin === 'facebook_page' ? ' ضمن صفحات فيسبوك' : pharmacy.origin === 'admin' ? ' حتى الآن' : ''}. يمكن تقييمها أو البحث عنها على الخريطة.</p>`;
       if (pharmacy.facebook) {
         contact += `<a class="btn btn-fb" href="${esc(pharmacy.facebook)}" target="_blank" rel="noopener noreferrer">${ICON.ext}<span>صفحة الصيدلية على فيسبوك</span></a>`;
       }
@@ -555,7 +602,7 @@
     const tags = `
       <div class="card-tags">
         <span class="tag tag-area"${pharmacy.area === 'غير مذكور' ? ' title="المنطقة التفصيلية غير مذكورة في المصدر"' : ''}>${esc(areaLabel(pharmacy))}</span>
-        ${pharmacy.origin === 'directory' ? '<span class="tag tag-soft">من دليل فيسبوك</span>' : pharmacy.origin === 'facebook_page' ? '<span class="tag tag-soft">من فيسبوك</span>' : ''}
+        ${pharmacy.origin === 'directory' ? '<span class="tag tag-soft">من دليل فيسبوك</span>' : pharmacy.origin === 'facebook_page' ? '<span class="tag tag-soft">من فيسبوك</span>' : pharmacy.origin === 'admin' ? '<span class="tag tag-soft">مضافة حديثًا</span>' : ''}
       </div>`;
 
     const aliasHTML = (pharmacy.aliases || []).length
@@ -877,10 +924,81 @@
     document.documentElement.classList.add('modal-open');
   }
 
+  function findSuggestMatches(query) {
+    const target = normalizeText(query);
+    if (target.length < 2) return [];
+    const matches = [];
+    for (const pharmacy of state.all) {
+      const name = normalizeText(pharmacy.name);
+      const aliases = (pharmacy.aliases || []).map(normalizeText);
+      let score = 0;
+      if (name === target) score = 3;
+      else if (name.startsWith(target)) score = 2;
+      else if (name.includes(target) || aliases.some((alias) => alias === target || alias.includes(target))) score = 1;
+      if (score > 0) matches.push({ pharmacy, score });
+    }
+    matches.sort((a, b) => b.score - a.score || a.pharmacy.name.localeCompare(b.pharmacy.name, 'ar'));
+    return matches.slice(0, 5).map((item) => item.pharmacy);
+  }
+
+  function renderSuggestMatches() {
+    if (!dom.suggestMatches) return;
+    const raw = dom.suggestName ? dom.suggestName.value : '';
+    const query = normalizeText(raw);
+    const matches = findSuggestMatches(raw);
+    if (!matches.length) {
+      dom.suggestMatches.hidden = true;
+      dom.suggestMatches.innerHTML = '';
+      if (dom.suggestDuplicateNote) {
+        dom.suggestDuplicateNote.hidden = false;
+        dom.suggestDuplicateNote.textContent = query.length < 2
+          ? 'اكتب اسم الصيدلية أولًا؛ سنعرض لك أي صيدلية مشابهة مدرجة في الدليل.'
+          : 'لا توجد صيدلية بهذا الاسم في الدليل. تأكد من الاسم والمنطقة قبل الإرسال.';
+      }
+      return;
+    }
+    if (dom.suggestDuplicateNote) dom.suggestDuplicateNote.hidden = true;
+    const exact = matches.some((pharmacy) => normalizeText(pharmacy.name) === query);
+    dom.suggestMatches.hidden = false;
+    dom.suggestMatches.innerHTML = `
+      <p class="suggest-match-title">${exact ? 'يبدو أن هذه الصيدلية مدرجة بالفعل في الدليل:' : 'صيدليات مشابهة مدرجة في الدليل:'}</p>
+      <ul class="suggest-match-list">
+        ${matches.map((pharmacy) => `<li>
+          <span class="suggest-match-info"><strong>${esc(pharmacy.name)}</strong><span>${esc(areaLabel(pharmacy))}</span></span>
+          <button type="button" class="suggest-match-link" data-suggest-show="${esc(pharmacy.id)}">عرض البطاقة</button>
+        </li>`).join('')}
+      </ul>`;
+  }
+
+  function showPharmacyFromSuggest(id) {
+    const pharmacy = state.byId.get(id);
+    if (!pharmacy) return;
+    if (dom.suggestDialog.open) dom.suggestDialog.close();
+    state.query = pharmacy.name;
+    dom.search.value = pharmacy.name;
+    dom.searchClear.hidden = false;
+    state.area = '';
+    dom.area.value = '';
+    state.filter = 'all';
+    state.sort = 'alpha';
+    dom.sort.value = 'alpha';
+    state.visible = PAGE_SIZE;
+    syncControls();
+    render();
+    window.setTimeout(() => {
+      const card = dom.grid.querySelector(`[data-card-id="${safeId(pharmacy.id)}"]`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      const title = card.querySelector('.card-title');
+      if (title) title.focus({ preventScroll: true });
+    }, 80);
+  }
+
   function openSuggestDialog() {
     state.suggestionSubmitting = false;
     dom.suggestForm.reset();
     hideSuggestError();
+    renderSuggestMatches();
     dom.suggestSubmit.disabled = false;
     dom.suggestSubmit.textContent = 'أرسل الاقتراح';
     openModal(dom.suggestDialog);
@@ -909,6 +1027,7 @@
       address: pick('address'),
       phone: pick('phone'),
       notes: pick('notes'),
+      confirmed: Boolean(dom.suggestConfirm && dom.suggestConfirm.checked),
     };
   }
 
@@ -921,6 +1040,13 @@
       dom.suggestName.focus();
       return;
     }
+    const matches = findSuggestMatches(values.name);
+    const exact = matches.find((pharmacy) => normalizeText(pharmacy.name) === normalizeText(values.name));
+    if (exact) {
+      renderSuggestMatches();
+      showSuggestError(`توجد صيدلية مدرجة بالاسم نفسه: «${exact.name}». يمكنك عرض بطاقتها للتأكد، أو الإبلاغ عن خطأ في بياناتها.`);
+      return;
+    }
     if (values.phone) {
       const digits = values.phone.replace(/\D/g, '');
       if (digits.length < 7 || digits.length > 15) {
@@ -928,6 +1054,11 @@
         dom.suggestPhone.focus();
         return;
       }
+    }
+    if (!values.confirmed) {
+      showSuggestError('يجب تأكيد أن الصيدلية غير موجودة في الدليل قبل إرسال الاقتراح.');
+      if (dom.suggestConfirm) dom.suggestConfirm.focus();
+      return;
     }
 
     state.suggestionSubmitting = true;
@@ -945,6 +1076,7 @@
       });
       state.suggestionSubmitting = false;
       dom.suggestForm.reset();
+      renderSuggestMatches();
       if (dom.suggestDialog.open) dom.suggestDialog.close();
       showToast('تم إرسال الاقتراح، وسيُراجع قبل الإضافة.');
     } catch (error) {
@@ -1294,8 +1426,18 @@
     });
     dom.rateForm.addEventListener('submit', submitRating);
 
-    dom.suggestForm.addEventListener('input', hideSuggestError);
+    dom.suggestForm.addEventListener('input', () => {
+      hideSuggestError();
+      renderSuggestMatches();
+    });
     dom.suggestForm.addEventListener('submit', submitSuggestion);
+    if (dom.suggestMatches) {
+      dom.suggestMatches.addEventListener('click', (event) => {
+        const show = event.target.closest('[data-suggest-show]');
+        if (!show) return;
+        showPharmacyFromSuggest(show.getAttribute('data-suggest-show'));
+      });
+    }
     dom.reportForm.addEventListener('input', hideReportError);
     dom.reportForm.addEventListener('submit', submitReport);
 
@@ -1350,6 +1492,9 @@
     dom.suggestPhone = $('suggest-phone');
     dom.suggestSubmit = $('suggest-submit');
     dom.suggestError = $('suggest-error');
+    dom.suggestConfirm = $('suggest-confirm');
+    dom.suggestMatches = $('suggest-matches');
+    dom.suggestDuplicateNote = $('suggest-duplicate-note');
     dom.reportDialog = $('report-dialog');
     dom.reportForm = $('report-form');
     dom.reportSub = $('report-sub');

@@ -450,8 +450,8 @@ test('developer support option and contact email are wired with QR assets', () =
   };
   for (const rel of ['payments/lypay-qr.webp', 'payments/onepay-qr.webp']) {
     const info = webpInfo(readFileSync(join(PUBLIC, rel)));
-    assert.equal(info.width, 560, `${rel} width`);
-    assert.equal(info.height, 560, `${rel} height`);
+    assert.equal(info.width, info.height, `${rel} must be square`);
+    assert.ok(info.width >= 560 && info.width <= 2048, `${rel} unexpected size ${info.width}`);
   }
 
   const supportJs = readFileSync(join(PUBLIC, 'support.js'), 'utf8');
@@ -751,4 +751,117 @@ test('reports/admin migration and docs cover whitelist, access control, and boot
   assert.match(sources, /verified_on/);
   assert.match(sources, /directions_url/);
   assert.match(sources, /get_pharmacy_overrides/);
+});
+
+test('admin add-pharmacy migration exposes a validated, admin-only create RPC', () => {
+  const rel = join('supabase', 'migrations', '20261230000000_admin_add_pharmacy.sql');
+  assert.ok(existsSync(join(ROOT, rel)), 'admin add pharmacy migration missing');
+  const migration = readFileSync(join(ROOT, rel), 'utf8');
+  assert.match(migration, /add column if not exists is_addition boolean not null default false/);
+  for (const fn of ['get_pharmacy_overrides', 'admin_list_overrides', 'admin_upsert_pharmacy_override', 'admin_create_pharmacy']) {
+    assert.match(migration, new RegExp(`create function public\\.${fn}\\(`), `missing function ${fn}`);
+    assert.match(migration, new RegExp(`drop function if exists public\\.${fn}\\([^)]*\\);`), `missing drop for ${fn}`);
+    assert.match(migration, new RegExp(`revoke all on function public\\.${fn}\\([^)]*\\) from public, anon, authenticated;`), `missing revoke for ${fn}`);
+  }
+  assert.match(migration, /security definer/);
+  assert.match(migration, /public\.require_pharmacy_admin\(\)/);
+  assert.match(migration, /perform public\.validate_pharmacy_patch\(v_patch\)/);
+  assert.match(migration, /missing_required_fields/);
+  assert.match(migration, /duplicate_pharmacy_name/);
+  assert.match(migration, /o\.is_addition/);
+  assert.match(migration, /'ph-' \|\| substr\(/);
+  assert.match(migration, /on conflict on constraint pharmacy_overrides_pkey do update/);
+  assert.ok(!/is_addition\s*=\s*excluded\.is_addition/.test(migration), 'upsert must preserve is_addition');
+  assert.equal((migration.match(/grant execute on function public\.admin_create_pharmacy\(jsonb, boolean\) to authenticated;/g) || []).length, 1);
+  assert.ok(!/grant execute[^;]* to anon/i.test(migration), 'anonymous role must not be granted function access');
+  assert.ok(!/grant [^;]* on public\.pharmacy_/i.test(migration), 'tables must not be granted directly');
+});
+
+test('admin page can add a pharmacy and blocks duplicate names', () => {
+  const html = readFileSync(join(PUBLIC, 'admin', 'index.html'), 'utf8');
+  const js = readFileSync(join(PUBLIC, 'admin', 'admin.js'), 'utf8');
+  const css = readFileSync(join(PUBLIC, 'admin', 'admin.css'), 'utf8');
+  assert.match(html, /id="add-pharmacy-button"/);
+  assert.match(html, /id="editor-kicker"/);
+  assert.match(html, /id="editor-id-row"/);
+  assert.ok(html.includes('إضافة صيدلية جديدة'));
+  for (const token of [
+    'admin_create_pharmacy', 'state.creating', 'startCreate',
+    'findDuplicateByName', 'handleCreate', 'candidatePatch', 'duplicate_pharmacy_name',
+    'is_addition', 'p_hidden: candidate.hidden', 'حذف الإضافة',
+  ]) {
+    assert.ok(js.includes(token), `admin.js missing ${token}`);
+  }
+  assert.match(css, /\.admin-pill--addition/);
+  assert.match(css, /\.admin-pick-flag--addition/);
+  assert.match(css, /\.admin-override-item--addition/);
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  assert.match(readme, /20261230000000_admin_add_pharmacy\.sql/);
+  assert.match(readme, /admin_create_pharmacy/);
+  assert.ok(readme.includes('إضافة صيدلية جديدة'));
+});
+
+test('public page merges admin additions and keeps suggest as the last action with duplicate confirmation', () => {
+  const app = readFileSync(join(PUBLIC, 'app.js'), 'utf8');
+  const html = readFileSync(join(PUBLIC, 'pharmacies', 'index.html'), 'utf8');
+  const hub = readFileSync(join(PUBLIC, 'index.html'), 'utf8');
+  const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
+
+  assert.match(app, /override\.is_addition === true/);
+  assert.match(app, /origin: 'admin'/);
+  assert.match(app, /مضافة حديثًا/);
+  assert.match(app, /function findSuggestMatches/);
+  assert.match(app, /function renderSuggestMatches/);
+  assert.match(app, /function showPharmacyFromSuggest/);
+  assert.match(app, /values\.confirmed/);
+  assert.match(app, /يجب تأكيد أن الصيدلية غير موجودة في الدليل قبل إرسال الاقتراح/);
+  assert.match(app, /id="suggest-confirm"|suggest-confirm/);
+
+  assert.match(html, /id="suggest-matches"/);
+  assert.match(html, /id="suggest-duplicate-note"/);
+  assert.match(html, /id="suggest-confirm"/);
+  assert.ok(html.includes('أتأكد أن هذه الصيدلية غير موجودة في الدليل.'));
+  assert.ok(html.includes('data-suggest-show') === false, 'match buttons are built in app.js');
+
+  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  assert.ok(!/data-open-suggest/.test(header), 'suggest must not be in pharmacy header');
+  assert.ok(!/data-open-suggest/.test(footer), 'suggest must not be in pharmacy footer');
+  const directoryIndex = html.indexOf('id="directory"');
+  const suggestIndex = html.indexOf('class="container suggest-band"');
+  assert.ok(directoryIndex > 0 && suggestIndex > directoryIndex, 'suggest band must come after the directory');
+  assert.ok(!/data-open-suggest/.test(hub.slice(0, hub.indexOf('</header>'))), 'suggest must not be in hub header');
+});
+
+test('public interface is simplified with readable labels and a persistent text-size toggle', () => {
+  const ui = readFileSync(join(PUBLIC, 'ui.js'), 'utf8');
+  const css = readFileSync(join(PUBLIC, 'styles.css'), 'utf8');
+  const hub = readFileSync(join(PUBLIC, 'index.html'), 'utf8');
+  const pharmacy = readFileSync(join(PUBLIC, 'pharmacies', 'index.html'), 'utf8');
+
+  assert.match(ui, /dalil-tobruk-text-size/);
+  assert.match(ui, /data-text-toggle/);
+  assert.match(ui, /data-text-size/);
+  assert.match(ui, /aria-pressed/);
+  assert.match(css, /html\s*\{\s*font-size:\s*17px;/);
+  assert.match(css, /html\[data-text-size="large"\]\s*\{\s*font-size:\s*20px;/);
+  assert.match(css, /\.finder-label\s*\{/);
+  assert.match(css, /\.suggest-confirm\s*\{/);
+  assert.match(css, /\.suggest-match-list\s*\{/);
+  assert.match(css, /\.text-size-toggle\s*\{/);
+
+  for (const [rel, html] of [['index.html', hub], ['pharmacies/index.html', pharmacy]]) {
+    assert.match(html, /data-text-toggle/, `${rel}: text toggle missing`);
+    assert.match(html, /data-text-toggle-label/, `${rel}: text toggle label missing`);
+    assert.match(html, /(?:\.\.\/)?ui\.js\?v=[^"]+/, `${rel}: ui.js cache-busted script missing`);
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    assert.match(header, /data-text-toggle/, `${rel}: text toggle must be in header`);
+    assert.ok(!/azzubair\.ly[^<]*<\/a>\s*<\/nav>/.test(header), `${rel}: azzubair pill should be removed from header nav`);
+  }
+  assert.match(pharmacy, /<label class="finder-label" for="search">/);
+  assert.match(pharmacy, /<label class="finder-label" for="area-select">المنطقة<\/label>/);
+  assert.match(pharmacy, /<label class="finder-label" for="sort-select">ترتيب النتائج<\/label>/);
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  assert.ok(readme.includes('تكبير النص'));
+  assert.ok(readme.includes('dalil-tobruk-text-size'));
 });

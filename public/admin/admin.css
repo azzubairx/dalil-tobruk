@@ -1080,3 +1080,22 @@
     transition: none;
   }
 }
+
+/* ---------- Admin-added pharmacies ---------- */
+
+.admin-pill--addition {
+  background: #e8eef4;
+  border-color: #b9cfe2;
+  color: #1f4566;
+}
+
+.admin-pick-flag--addition {
+  border-color: #b9cfe2;
+  background: #e8eef4;
+  color: #1f4566;
+}
+
+.admin-override-item--addition {
+  border-color: #c5d8e8;
+  background: #f3f8fc;
+}

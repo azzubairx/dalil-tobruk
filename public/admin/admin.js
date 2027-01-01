@@ -60,6 +60,10 @@
     invalid_google_rating: 'تقييم جوجل يجب أن يكون رقمًا بين 1 و5.',
     invalid_google_reviews: 'عدد مراجعات جوجل غير صالح.',
     invalid_notes: 'الملاحظات تتجاوز 2000 حرف.',
+    invalid_pharmacy_id: 'معرف الصيدلية غير صالح.',
+    missing_required_fields: 'الاسم والمنطقة والعنوان حقول مطلوبة لإضافة صيدلية جديدة.',
+    duplicate_pharmacy_name: 'توجد صيدلية مضافة بالاسم نفسه. غيّر الاسم أو عدّل الصيدلية الموجودة.',
+    id_generation_failed: 'تعذر توليد معرف جديد للصيدلية. حاول مرة أخرى.',
     report_not_found: 'البلاغ غير موجود.',
     suggestion_not_found: 'الاقتراح غير موجود.',
     invalid_status: 'الحالة المختارة غير صالحة.',
@@ -79,6 +83,7 @@
     suggestionFilter: 'pending',
     activeTab: 'reports',
     selectedId: null,
+    creating: false,
     editorDirty: false,
     busy: false,
     loginBusy: false,
@@ -125,7 +130,13 @@
   }
 
   function pharmacyName(id) {
-    return state.baseById.get(id)?.name || id;
+    const base = state.baseById.get(id);
+    if (base?.name) return base.name;
+    const override = state.overrides.get(id);
+    if (override?.patch && typeof override.patch.name === 'string' && override.patch.name.trim()) {
+      return override.patch.name.trim();
+    }
+    return id;
   }
 
   function initDb() {
@@ -208,6 +219,7 @@
     state.suggestionFilter = 'pending';
     state.activeTab = 'reports';
     state.selectedId = null;
+    state.creating = false;
     state.editorDirty = false;
     state.busy = false;
     if (dom.reportsFilter) dom.reportsFilter.value = 'pending';
@@ -346,25 +358,26 @@
   }
 
   function normalizeBase(base) {
+    const source = base && typeof base === 'object' ? base : {};
     return {
-      name: base.name || '',
-      aliases: Array.isArray(base.aliases) ? base.aliases.slice() : [],
-      area: base.area || '',
-      address: base.address || '',
-      lat: isNumeric(base.lat) ? base.lat : null,
-      lng: isNumeric(base.lng) ? base.lng : null,
-      phones: (Array.isArray(base.phones) ? base.phones : []).map((phone) => ({
+      name: source.name || '',
+      aliases: Array.isArray(source.aliases) ? source.aliases.slice() : [],
+      area: source.area || '',
+      address: source.address || '',
+      lat: isNumeric(source.lat) ? source.lat : null,
+      lng: isNumeric(source.lng) ? source.lng : null,
+      phones: (Array.isArray(source.phones) ? source.phones : []).map((phone) => ({
         local: phone.local,
         intl: phone.intl,
         kind: phone.kind,
         whatsapp: Boolean(phone.whatsapp),
       })),
-      facebook: base.facebook || null,
-      website: base.website || null,
-      maps_url: base.maps_url || null,
-      google_rating: isNumeric(base.google_rating) ? base.google_rating : null,
-      google_reviews: isNumeric(base.google_reviews) ? base.google_reviews : null,
-      notes: base.notes || null,
+      facebook: source.facebook || null,
+      website: source.website || null,
+      maps_url: source.maps_url || null,
+      google_rating: isNumeric(source.google_rating) ? source.google_rating : null,
+      google_reviews: isNumeric(source.google_reviews) ? source.google_reviews : null,
+      notes: source.notes || null,
     };
   }
 
@@ -379,6 +392,56 @@
       }
     }
     return merged;
+  }
+
+  function isAddition(id) {
+    if (!id || state.baseById.has(id)) return false;
+    const override = state.overrides.get(id);
+    if (!override) return false;
+    if (override.is_addition === true) return true;
+    const patch = override.patch;
+    return Boolean(
+      patch && typeof patch === 'object' &&
+      typeof patch.name === 'string' && patch.name.trim() &&
+      typeof patch.area === 'string' && patch.area.trim() &&
+      typeof patch.address === 'string' && patch.address.trim(),
+    );
+  }
+
+  function hasPharmacy(id) {
+    return Boolean(id) && (state.baseById.has(id) || isAddition(id));
+  }
+
+  function effectiveRecord(id) {
+    const base = state.baseById.get(id) || null;
+    const override = state.overrides.get(id) || null;
+    return {
+      id,
+      base,
+      override,
+      merged: mergeOverride(base, override),
+      addition: isAddition(id),
+    };
+  }
+
+  function effectiveList() {
+    const additions = [];
+    for (const id of state.overrides.keys()) {
+      if (isAddition(id)) additions.push(effectiveRecord(id));
+    }
+    additions.sort((a, b) =>
+      new Date(b.override?.updated_at || 0).getTime() - new Date(a.override?.updated_at || 0).getTime());
+    return additions.concat(state.pharmacies.map((pharmacy) => effectiveRecord(pharmacy.id)));
+  }
+
+  function findDuplicateByName(name, excludeId = null) {
+    const target = normalizeText(name);
+    if (!target) return null;
+    for (const record of effectiveList()) {
+      if (excludeId && record.id === excludeId) continue;
+      if (normalizeText(record.merged.name) === target) return record;
+    }
+    return null;
   }
 
   function sameValue(a, b) {
@@ -411,9 +474,9 @@
       renderReports();
       renderSuggestions();
       if (state.selectedId) {
-        if (!state.baseById.has(state.selectedId)) {
+        if (!hasPharmacy(state.selectedId)) {
           clearEditor();
-        } else if (!state.editorDirty) {
+        } else if (!state.editorDirty && !state.creating) {
           fillEditor(state.selectedId);
         }
       }
@@ -653,7 +716,9 @@
       renderOverridesList();
       renderPharmacyResults();
       updateStats();
-      if (state.selectedId && state.baseById.has(state.selectedId) && !state.editorDirty) {
+      if (state.selectedId && !hasPharmacy(state.selectedId)) {
+        clearEditor();
+      } else if (state.selectedId && !state.editorDirty && !state.creating) {
         fillEditor(state.selectedId);
       }
       return true;
@@ -671,27 +736,43 @@
       .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
     dom.overridesEmpty.hidden = rows.length > 0;
     dom.overridesList.innerHTML = rows.map((override) => {
-      const base = state.baseById.get(override.pharmacy_id);
-      const name = base?.name || override.pharmacy_id;
+      const id = override.pharmacy_id;
+      const addition = isAddition(id);
+      const record = effectiveRecord(id);
+      const name = pharmacyName(id);
       const keys = override.patch && typeof override.patch === 'object' ? Object.keys(override.patch) : [];
-      const fieldsText = keys.length
-        ? keys.map((key) => FIELD_LABELS[key] || key).join('، ')
-        : 'إخفاء فقط دون تعديل الحقول';
-      return `<article class="admin-override-item" data-override-id="${esc(override.pharmacy_id)}">
+      const fieldsText = addition
+        ? `المنطقة: ${record.merged.area || 'غير مذكورة'} · العنوان: ${record.merged.address || 'غير مذكور'}`
+        : (keys.length
+          ? keys.map((key) => FIELD_LABELS[key] || key).join('، ')
+          : 'إخفاء فقط دون تعديل الحقول');
+      let pill;
+      if (addition) {
+        pill = override.hidden
+          ? '<span class="admin-pill admin-pill--addition">مضافة ومخفية من الدليل</span>'
+          : '<span class="admin-pill admin-pill--addition">صيدلية مضافة</span>';
+      } else if (override.hidden) {
+        pill = '<span class="admin-pill admin-pill--hidden">مخفية من الدليل</span>';
+      } else {
+        pill = '<span class="admin-pill admin-pill--override">ظاهرة بتعديل</span>';
+      }
+      const actions = addition
+        ? `<button type="button" class="admin-btn admin-btn--small admin-btn--ghost" data-edit-override="${esc(id)}">تحرير</button>
+           <button type="button" class="admin-btn admin-btn--small admin-btn--danger-ghost" data-revert-override="${esc(id)}">حذف الإضافة</button>`
+        : `<button type="button" class="admin-btn admin-btn--small admin-btn--ghost" data-edit-override="${esc(id)}">تحرير</button>
+           <button type="button" class="admin-btn admin-btn--small admin-btn--danger-ghost" data-revert-override="${esc(id)}">إزالة التعديل</button>`;
+      return `<article class="admin-override-item${addition ? ' admin-override-item--addition' : ''}" data-override-id="${esc(id)}">
         <div>
           <h4>${esc(name)}</h4>
           <p class="admin-item-meta">
-            ${override.hidden
-              ? '<span class="admin-pill admin-pill--hidden">مخفية من الدليل</span>'
-              : '<span class="admin-pill admin-pill--override">ظاهرة بتعديل</span>'}
+            ${pill}
             <span>${esc(formatDateTime(override.updated_at))}</span>
-            <code dir="ltr">${esc(override.pharmacy_id)}</code>
+            <code dir="ltr">${esc(id)}</code>
           </p>
-          <p class="admin-override-fields">الحقول المعدّلة: ${esc(fieldsText)}</p>
+          <p class="admin-override-fields">${addition ? 'بيانات السجل: ' : 'الحقول المعدّلة: '}${esc(fieldsText)}</p>
         </div>
         <div class="admin-override-actions">
-          <button type="button" class="admin-btn admin-btn--small admin-btn--ghost" data-edit-override="${esc(override.pharmacy_id)}">تحرير</button>
-          <button type="button" class="admin-btn admin-btn--small admin-btn--danger-ghost" data-revert-override="${esc(override.pharmacy_id)}">إزالة التعديل</button>
+          ${actions}
         </div>
       </article>`;
     }).join('');
@@ -705,32 +786,43 @@
       return;
     }
     const query = normalizeText(state.searchQuery);
-    const list = query
-      ? state.pharmacies.filter((pharmacy) => normalizeText([
-        pharmacy.id,
-        pharmacy.name,
-        ...(Array.isArray(pharmacy.aliases) ? pharmacy.aliases : []),
-        pharmacy.area,
-        pharmacy.address,
-        ...(Array.isArray(pharmacy.phones) ? pharmacy.phones.map((phone) => `${phone.local} ${phone.intl}`) : []),
-      ].join(' ')).includes(query))
-      : state.pharmacies;
-    const shown = list.slice(0, 80);
+    const records = effectiveList();
+    const filtered = query
+      ? records.filter((record) => {
+        const p = record.merged;
+        return normalizeText([
+          record.id,
+          p.name,
+          ...(Array.isArray(p.aliases) ? p.aliases : []),
+          p.area,
+          p.address,
+          ...(Array.isArray(p.phones) ? p.phones.map((phone) => `${phone.local} ${phone.intl}`) : []),
+        ].join(' ')).includes(query);
+      })
+      : records;
+    const shown = filtered.slice(0, 80);
     dom.pharmacyResultsSummary.textContent = query
-      ? `عرض ${shown.length} من ${list.length} نتيجة`
-      : `عرض ${shown.length} من ${list.length} صيدلية`;
+      ? `عرض ${shown.length} من ${filtered.length} نتيجة`
+      : `عرض ${shown.length} من ${filtered.length} صيدلية`;
     if (!shown.length) {
       dom.pharmacyResults.innerHTML = '<p class="admin-empty">لا توجد صيدليات مطابقة للبحث.</p>';
       return;
     }
-    dom.pharmacyResults.innerHTML = shown.map((pharmacy) => {
-      const override = state.overrides.get(pharmacy.id);
-      const phone = Array.isArray(pharmacy.phones) && pharmacy.phones[0] ? pharmacy.phones[0].local : '';
-      const selected = pharmacy.id === state.selectedId ? ' is-selected' : '';
-      return `<button type="button" class="admin-pick${selected}" data-pick-id="${esc(pharmacy.id)}">
-        <span class="admin-pick-name">${esc(pharmacy.name)}</span>
-        <span class="admin-pick-meta">${esc(areaLabel(pharmacy))}${phone ? ` · <bdi dir="ltr">${esc(phone)}</bdi>` : ''}</span>
-        ${override ? `<span class="admin-pick-flag">${override.hidden ? 'مخفية' : 'معدّلة'}</span>` : ''}
+    dom.pharmacyResults.innerHTML = shown.map((record) => {
+      const p = record.merged;
+      const override = record.override;
+      const phone = Array.isArray(p.phones) && p.phones[0] ? p.phones[0].local : '';
+      const selected = record.id === state.selectedId ? ' is-selected' : '';
+      let flag = '';
+      if (record.addition) {
+        flag = `<span class="admin-pick-flag admin-pick-flag--addition">${override?.hidden ? 'مضافة ومخفية' : 'مضافة'}</span>`;
+      } else if (override) {
+        flag = `<span class="admin-pick-flag">${override.hidden ? 'مخفية' : 'معدّلة'}</span>`;
+      }
+      return `<button type="button" class="admin-pick${selected}" data-pick-id="${esc(record.id)}">
+        <span class="admin-pick-name">${esc(p.name || record.id)}</span>
+        <span class="admin-pick-meta">${esc(areaLabel(p))}${phone ? ` · <bdi dir="ltr">${esc(phone)}</bdi>` : ''}</span>
+        ${flag}
       </button>`;
     }).join('');
   }
@@ -756,32 +848,66 @@
     dom.editorSuccess.hidden = false;
   }
 
+  function editorSaveText() {
+    return state.creating ? 'إضافة الصيدلية' : 'حفظ التعديل';
+  }
+
   function clearEditor() {
     state.selectedId = null;
+    state.creating = false;
     state.editorDirty = false;
     dom.editorForm.hidden = true;
     dom.editorEmpty.hidden = false;
     hideEditorMessages();
+    if (dom.editorSave) {
+      dom.editorSave.textContent = editorSaveText();
+      dom.editorReset.textContent = 'إلغاء التغييرات';
+    }
+  }
+
+  function resetEditorFields() {
+    dom.fieldName.value = '';
+    dom.fieldArea.value = '';
+    dom.fieldAddress.value = '';
+    dom.fieldAliases.value = '';
+    dom.fieldPhones.value = '';
+    dom.fieldLat.value = '';
+    dom.fieldLng.value = '';
+    dom.fieldFacebook.value = '';
+    dom.fieldWebsite.value = '';
+    dom.fieldMapsUrl.value = '';
+    dom.fieldGoogleRating.value = '';
+    dom.fieldGoogleReviews.value = '';
+    dom.fieldNotes.value = '';
+    dom.fieldHidden.checked = false;
   }
 
   function fillEditor(id) {
-    const base = state.baseById.get(id);
-    if (!base) {
+    const record = effectiveRecord(id);
+    if (!record.base && !record.addition) {
       clearEditor();
       return;
     }
-    const override = state.overrides.get(id) || null;
-    const effective = mergeOverride(base, override);
+    state.creating = false;
+    state.selectedId = id;
+    const { base, override, merged: effective, addition } = record;
     const phones = Array.isArray(effective.phones) ? effective.phones : [];
     const aliases = Array.isArray(effective.aliases) ? effective.aliases : [];
 
     dom.editorEmpty.hidden = true;
     dom.editorForm.hidden = false;
-    dom.editorTitle.textContent = effective.name || base.name;
+    dom.editorKicker.textContent = addition ? 'إضافة صيدلية جديدة' : 'بطاقة الصيدلية';
+    dom.editorTitle.textContent = effective.name || base?.name || id;
     dom.editorId.textContent = id;
+    dom.editorIdRow.hidden = false;
 
-    if (override) {
-      const stamp = formatDateTime(override.updated_at);
+    const stamp = formatDateTime(override?.updated_at);
+    if (addition) {
+      dom.editorStatus.textContent = override?.hidden
+        ? `صيدلية مضافة · مخفية من الدليل${stamp ? ` · ${stamp}` : ''}`
+        : `صيدلية مضافة${stamp ? ` · ${stamp}` : ''}`;
+      dom.editorStatus.className = 'admin-pill admin-pill--addition';
+    } else if (override) {
       dom.editorStatus.textContent = override.hidden
         ? `تعديل نشط · مخفية من الدليل · ${stamp}`
         : `تعديل نشط · ${stamp}`;
@@ -806,12 +932,43 @@
     dom.fieldNotes.value = effective.notes || '';
     dom.fieldHidden.checked = Boolean(override?.hidden);
     dom.editorRevert.hidden = !override;
+    dom.editorRevert.textContent = addition ? 'حذف الإضافة' : 'إزالة التعديل';
+    dom.editorSave.textContent = editorSaveText();
+    dom.editorReset.textContent = 'إلغاء التغييرات';
     state.editorDirty = false;
     hideEditorMessages();
   }
 
+  function startCreate() {
+    if (state.busy) return;
+    if (state.editorDirty && !window.confirm('لديك تغييرات غير محفوظة في المحرر. هل تريد تجاهلها وبدء إضافة صيدلية جديدة؟')) {
+      return;
+    }
+    switchTab('overrides');
+    state.creating = true;
+    state.selectedId = null;
+    state.editorDirty = false;
+    dom.editorEmpty.hidden = true;
+    dom.editorForm.hidden = false;
+    dom.editorKicker.textContent = 'إضافة صيدلية جديدة';
+    dom.editorTitle.textContent = 'صيدلية جديدة';
+    dom.editorIdRow.hidden = true;
+    dom.editorStatus.textContent = 'إضافة جديدة لم تُحفظ بعد';
+    dom.editorStatus.className = 'admin-pill admin-pill--addition';
+    resetEditorFields();
+    dom.editorRevert.hidden = true;
+    dom.editorSave.textContent = editorSaveText();
+    dom.editorReset.textContent = 'إلغاء الإضافة';
+    hideEditorMessages();
+    renderPharmacyResults();
+    dom.fieldName.focus();
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      dom.editorForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function selectPharmacy(id) {
-    if (!state.baseById.has(id)) return;
+    if (!hasPharmacy(id)) return;
     state.selectedId = id;
     fillEditor(id);
     renderPharmacyResults();
@@ -821,7 +978,7 @@
   }
 
   function requestSelectPharmacy(id) {
-    if (id === state.selectedId) return;
+    if (id === state.selectedId && !state.creating) return;
     if (state.editorDirty && !window.confirm('لديك تغييرات غير محفوظة في المحرر. هل تريد تجاهلها واختيار صيدلية أخرى؟')) {
       return;
     }
@@ -830,13 +987,13 @@
 
   async function openEditorFor(pharmacyId) {
     if (!state.datasetLoaded) await loadDataset();
-    if (!state.baseById.has(pharmacyId)) {
+    if (!hasPharmacy(pharmacyId)) {
       switchTab('overrides');
-      showPanelError(dom.overridesError, 'تعذر العثور على هذه الصيدلية في ملف البيانات الأساسي.');
+      showPanelError(dom.overridesError, 'تعذر العثور على هذه الصيدلية في البيانات الحالية.');
       return;
     }
     switchTab('overrides');
-    const name = state.baseById.get(pharmacyId).name;
+    const name = pharmacyName(pharmacyId);
     dom.pharmacySearch.value = name;
     state.searchQuery = name;
     renderPharmacyResults();
@@ -970,13 +1127,18 @@
     dom.editorSave.disabled = busy;
     dom.editorReset.disabled = busy;
     dom.editorRevert.disabled = busy;
-    dom.editorSave.textContent = busy ? 'جارٍ المعالجة...' : 'حفظ التعديل';
+    dom.addPharmacyButton.disabled = busy;
+    dom.editorSave.textContent = busy ? 'جارٍ المعالجة...' : editorSaveText();
   }
 
   async function revertSelected(message) {
     if (!state.selectedId || state.busy) return;
     const id = state.selectedId;
     if (!state.overrides.has(id)) return;
+    const wasAddition = isAddition(id);
+    const removedMessage = wasAddition
+      ? 'حُذفت الصيدلية المضافة من الدليل.'
+      : 'أُزيل التعديل وعادت القيم الأساسية.';
     setEditorBusy(true);
     hideEditorMessages();
     try {
@@ -985,14 +1147,19 @@
       state.editorDirty = false;
       const refreshed = await loadOverrides();
       if (reverted === false) {
-        showToast('لم يكن هناك تعديل محفوظ لهذه الصيدلية.');
+        showToast(wasAddition ? 'لم تكن الصيدلية المضافة محفوظة.' : 'لم يكن هناك تعديل محفوظ لهذه الصيدلية.');
       } else {
-        showToast('أُزيل التعديل وعادت القيم الأساسية.');
+        showToast(removedMessage);
       }
       if (refreshed) {
-        showEditorSuccess(message || 'أُزيل التعديل وعادت القيم الأساسية.');
+        if (wasAddition) {
+          if (state.selectedId === id) clearEditor();
+          renderPharmacyResults();
+        } else if (reverted !== false) {
+          showEditorSuccess(message || removedMessage);
+        }
       } else {
-        showEditorError('أُزيل التعديل، لكن تعذر تحديث القائمة. اضغط تحديث.');
+        showEditorError('أُزيل السجل، لكن تعذر تحديث القائمة. اضغط تحديث.');
       }
     } catch (error) {
       state.busy = false;
@@ -1004,11 +1171,63 @@
     }
   }
 
+  function candidatePatch(candidate) {
+    const patch = {};
+    for (const key of OVERRIDE_KEYS) patch[key] = candidate[key];
+    return patch;
+  }
+
+  function duplicateMessage(dup) {
+    return `توجد صيدلية أخرى بالاسم نفسه: «${dup.merged.name}» (${dup.id}). تحقق من الدليل قبل الإضافة.`;
+  }
+
+  async function handleCreate(candidate) {
+    const dup = findDuplicateByName(candidate.name);
+    if (dup) {
+      showEditorError(duplicateMessage(dup));
+      return;
+    }
+    const patch = candidatePatch(candidate);
+    setEditorBusy(true);
+    try {
+      const rows = await callRpc('admin_create_pharmacy', {
+        p_patch: patch,
+        p_hidden: candidate.hidden,
+      });
+      const created = Array.isArray(rows) ? rows[0] : rows;
+      const newId = created?.pharmacy_id || null;
+      state.busy = false;
+      state.creating = false;
+      state.editorDirty = false;
+      const refreshed = newId ? await loadOverrides() : false;
+      if (newId && !refreshed) {
+        state.overrides.set(newId, created);
+        renderOverridesList();
+        updateStats();
+      }
+      if (newId) selectPharmacy(newId);
+      showToast('أُضيفت الصيدلية الجديدة إلى الدليل.');
+      if (newId && refreshed) {
+        showEditorSuccess('أُضيفت الصيدلية. تظهر للزوار في الموقع العام عند تحديث الصفحة.');
+      } else if (newId) {
+        showEditorSuccess('أُضيفت الصيدلية، لكن تعذر تحديث القائمة. اضغط تحديث.');
+      } else {
+        showEditorError('أُضيفت الصيدلية، لكن تعذر تحديد معرفها. اضغط تحديث.');
+      }
+    } catch (error) {
+      state.busy = false;
+      if (!(await handleAdminFailure(error))) {
+        showEditorError(translateServerError(error) || 'تعذر إضافة الصيدلية. حاول مرة أخرى.');
+      }
+    } finally {
+      setEditorBusy(false);
+    }
+  }
+
   async function handleSave(event) {
     event.preventDefault();
-    if (!state.selectedId || state.busy) return;
-    const base = state.baseById.get(state.selectedId);
-    if (!base) return;
+    if (state.busy) return;
+    if (!state.creating && !state.selectedId) return;
     hideEditorMessages();
 
     let candidate;
@@ -1020,13 +1239,63 @@
       return;
     }
 
+    if (state.creating) {
+      await handleCreate(candidate);
+      return;
+    }
+
+    const id = state.selectedId;
+    const record = effectiveRecord(id);
+    if (!record.base && !record.addition) return;
+
+    if (record.addition) {
+      const dup = findDuplicateByName(candidate.name, id);
+      if (dup) {
+        showEditorError(duplicateMessage(dup));
+        return;
+      }
+      const before = record.override || null;
+      const hidden = candidate.hidden;
+      if (before && !state.editorDirty && before.hidden === hidden) {
+        showEditorSuccess('لا توجد تغييرات جديدة لحفظها.');
+        return;
+      }
+      const patch = candidatePatch(candidate);
+      setEditorBusy(true);
+      try {
+        await callRpc('admin_upsert_pharmacy_override', {
+          p_pharmacy_id: id,
+          p_patch: patch,
+          p_hidden: hidden,
+        });
+        state.busy = false;
+        state.editorDirty = false;
+        const refreshed = await loadOverrides();
+        showToast('تم حفظ بيانات الصيدلية المضافة.');
+        if (refreshed) {
+          showEditorSuccess('تم حفظ البيانات. تظهر التحديثات للزوار في الموقع العام عند تحديث الصفحة.');
+        } else {
+          showEditorError('حُفظت البيانات، لكن تعذر تحديث القائمة. اضغط تحديث.');
+        }
+      } catch (error) {
+        state.busy = false;
+        if (!(await handleAdminFailure(error))) {
+          showEditorError(translateServerError(error) || 'تعذر حفظ البيانات. حاول مرة أخرى.');
+        }
+      } finally {
+        setEditorBusy(false);
+      }
+      return;
+    }
+
+    const base = record.base;
     const baseNorm = normalizeBase(base);
     const patch = {};
     for (const key of OVERRIDE_KEYS) {
       if (!sameValue(candidate[key], baseNorm[key])) patch[key] = candidate[key];
     }
     const hidden = candidate.hidden;
-    const before = state.overrides.get(state.selectedId) || null;
+    const before = record.override || null;
     const hasPatch = Object.keys(patch).length > 0;
 
     if (!hasPatch && !hidden) {
@@ -1038,7 +1307,6 @@
       return;
     }
 
-    const id = state.selectedId;
     setEditorBusy(true);
     try {
       await callRpc('admin_upsert_pharmacy_override', {
@@ -1068,13 +1336,21 @@
   async function handleRevertButton() {
     if (!state.selectedId || state.busy) return;
     if (!state.overrides.has(state.selectedId)) return;
-    if (!window.confirm('إزالة جميع التعديلات على هذه الصيدلية والعودة إلى البيانات الأساسية؟')) return;
+    const addition = isAddition(state.selectedId);
+    const question = addition
+      ? 'حذف هذه الصيدلية المضافة من الدليل نهائيًا؟'
+      : 'إزالة جميع التعديلات على هذه الصيدلية والعودة إلى البيانات الأساسية؟';
+    if (!window.confirm(question)) return;
     await revertSelected();
   }
 
   async function revertOverrideById(id) {
     if (!id || state.busy) return;
-    if (!window.confirm(`إزالة جميع التعديلات المحفوظة على «${pharmacyName(id)}» والعودة إلى البيانات الأساسية؟`)) return;
+    const addition = isAddition(id);
+    const question = addition
+      ? `حذف الصيدلية المضافة «${pharmacyName(id)}» نهائيًا من الدليل؟`
+      : `إزالة جميع التعديلات المحفوظة على «${pharmacyName(id)}» والعودة إلى البيانات الأساسية؟`;
+    if (!window.confirm(question)) return;
     state.busy = true;
     hidePanelError(dom.overridesError);
     try {
@@ -1082,9 +1358,11 @@
       if (id === state.selectedId) state.editorDirty = false;
       state.busy = false;
       const refreshed = await loadOverrides();
-      showToast('أُزيل التعديل وعادت القيم الأساسية.');
+      const done = addition ? 'حُذفت الصيدلية المضافة من الدليل.' : 'أُزيل التعديل وعادت القيم الأساسية.';
+      showToast(done);
       if (refreshed && id === state.selectedId) {
-        showEditorSuccess('أُزيل التعديل وعادت القيم الأساسية.');
+        if (addition) clearEditor();
+        else showEditorSuccess(done);
       }
     } catch (error) {
       state.busy = false;
@@ -1129,6 +1407,7 @@
       await loadSuggestions();
     });
     dom.overridesRefresh.addEventListener('click', refreshOverridesPanel);
+    dom.addPharmacyButton.addEventListener('click', startCreate);
 
     dom.reportsList.addEventListener('click', (event) => {
       const save = event.target.closest('[data-save-report]');
@@ -1164,11 +1443,18 @@
 
     dom.editorForm.addEventListener('submit', handleSave);
     dom.editorForm.addEventListener('input', () => {
-      if (state.selectedId) state.editorDirty = true;
+      if (state.selectedId || state.creating) state.editorDirty = true;
       hideEditorMessages();
     });
     dom.editorReset.addEventListener('click', () => {
-      if (!state.selectedId || state.busy) return;
+      if (state.busy) return;
+      if (state.creating) {
+        if (state.editorDirty && !window.confirm('إلغاء إضافة الصيدلية الجديدة؟')) return;
+        clearEditor();
+        renderPharmacyResults();
+        return;
+      }
+      if (!state.selectedId) return;
       if (state.editorDirty && !window.confirm('إلغاء التغييرات غير المحفوظة واستعادة القيم المحفوظة؟')) return;
       fillEditor(state.selectedId);
     });
@@ -1203,13 +1489,16 @@
     dom.suggestionsList = $('suggestions-list');
     dom.suggestionsError = $('suggestions-error');
     dom.overridesRefresh = $('overrides-refresh');
+    dom.addPharmacyButton = $('add-pharmacy-button');
     dom.overridesError = $('overrides-error');
     dom.pharmacySearch = $('pharmacy-search');
     dom.pharmacyResultsSummary = $('pharmacy-results-summary');
     dom.pharmacyResults = $('pharmacy-results');
     dom.editorEmpty = $('editor-empty');
     dom.editorForm = $('editor-form');
+    dom.editorKicker = $('editor-kicker');
     dom.editorTitle = $('editor-title');
+    dom.editorIdRow = $('editor-id-row');
     dom.editorId = $('editor-id');
     dom.editorStatus = $('editor-status');
     dom.fieldName = $('field-name');

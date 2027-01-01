@@ -12,7 +12,7 @@
   <link rel="preload" href="../fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=20261226b">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
   <link rel="stylesheet" href="admin.css">
   <script defer src="../vendor/supabase.js"></script>
   <script defer src="admin.js"></script>
@@ -85,7 +85,7 @@
           <strong class="admin-stat-value" id="stat-suggestions">0</strong>
         </article>
         <article class="admin-stat">
-          <span class="admin-stat-label">تعديلات نشطة على البيانات</span>
+          <span class="admin-stat-label">تعديلات وإضافات نشطة</span>
           <strong class="admin-stat-value" id="stat-overrides">0</strong>
         </article>
       </div>
@@ -123,7 +123,7 @@
         <header class="admin-panel-head">
           <div>
             <h2>اقتراحات إضافة صيدليات</h2>
-            <p>صيدليات يقترحها الزوار ولا تظهر في الدليل. تُضاف السجلات الجديدة إلى ملف البيانات عبر التحديث الدوري، وتُدار هنا حالة المراجعة فقط.</p>
+            <p>صيدليات يقترحها الزوار ولا تظهر في الدليل. راجعها هنا، أو أضف الصيدلية مباشرة من قسم تعديل الصيدليات عبر زر «إضافة صيدلية جديدة».</p>
           </div>
           <div class="admin-toolbar">
             <label class="admin-inline-field">
@@ -147,9 +147,12 @@
         <header class="admin-panel-head">
           <div>
             <h2>تعديل بيانات الصيدليات</h2>
-            <p>تُحفظ التعديلات مستقلة عن ملف البيانات الأساسي وتُدمج معه في الموقع العام. إخفاء الصيدلية يستبعدها من القائمة والخريطة والإحصاءات العامة دون حذف بياناتها.</p>
+            <p>عدّل بيانات الصيدليات القائمة أو أضف صيدلية جديدة. تُحفظ التعديلات والإضافات مستقلة عن ملف البيانات الأساسي وتُدمج معه في الموقع العام. إخفاء الصيدلية يستبعدها من القائمة والخريطة والإحصاءات العامة دون حذف بياناتها.</p>
           </div>
-          <button type="button" class="admin-btn admin-btn--ghost" id="overrides-refresh">تحديث</button>
+          <div class="admin-toolbar">
+            <button type="button" class="admin-btn admin-btn--primary" id="add-pharmacy-button">إضافة صيدلية جديدة</button>
+            <button type="button" class="admin-btn admin-btn--ghost" id="overrides-refresh">تحديث</button>
+          </div>
         </header>
 
         <p class="admin-alert admin-alert--error" id="overrides-error" role="alert" hidden></p>
@@ -166,15 +169,15 @@
 
           <div class="admin-editor">
             <div class="admin-empty" id="editor-empty">
-              <p>اختر صيدلية من القائمة لعرض بياناتها وتعديلها.</p>
+              <p>اختر صيدلية من القائمة لعرض بياناتها وتعديلها، أو اضغط «إضافة صيدلية جديدة» لإدخال صيدلية غير موجودة في الدليل.</p>
             </div>
 
             <form class="admin-editor-form" id="editor-form" novalidate hidden>
               <header class="admin-editor-head">
                 <div>
-                  <p class="admin-kicker">بطاقة الصيدلية</p>
+                  <p class="admin-kicker" id="editor-kicker">بطاقة الصيدلية</p>
                   <h3 id="editor-title">اسم الصيدلية</h3>
-                  <p class="admin-editor-id">المعرف: <code id="editor-id" dir="ltr"></code></p>
+                  <p class="admin-editor-id" id="editor-id-row">المعرف: <code id="editor-id" dir="ltr"></code></p>
                 </div>
                 <span class="admin-pill admin-pill--override-status" id="editor-status"></span>
               </header>
@@ -257,10 +260,10 @@
 
         <section class="admin-overrides" aria-labelledby="active-overrides-title">
           <header class="admin-overrides-head">
-            <h3 id="active-overrides-title">التعديلات النشطة</h3>
-            <p>كل صيدلية لها تعديل محفوظ في قاعدة البيانات.</p>
+            <h3 id="active-overrides-title">التعديلات والإضافات النشطة</h3>
+            <p>كل تعديل أو صيدلية مضافة محفوظة في قاعدة البيانات.</p>
           </header>
-          <p class="admin-empty" id="overrides-empty" hidden>لا توجد تعديلات نشطة على البيانات الأساسية.</p>
+          <p class="admin-empty" id="overrides-empty" hidden>لا توجد تعديلات أو إضافات نشطة.</p>
           <div class="admin-overrides-list" id="overrides-list"></div>
         </section>
       </section>

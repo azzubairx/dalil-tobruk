@@ -37,7 +37,8 @@
   <link rel="preload" href="../fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=20261226b">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <script defer src="../ui.js?v=20261230"></script>
   <script defer src="../vendor/supabase.js"></script>
   <script defer src="../app.js"></script>
   <script defer src="../support.js?v=20261226b"></script>
@@ -120,17 +121,15 @@
       <nav class="top-nav" aria-label="روابط الدليل">
         <a class="nav-link" href="../">دليل طبرق</a>
         <a class="nav-link" href="#directory">الصيدليات</a>
-        <button type="button" class="nav-link" data-open-suggest>اقترح صيدلية</button>
         <div class="support-menu" data-support-menu>
           <button type="button" class="nav-link support-trigger" data-support-trigger>
             <svg class="icon icon-xs" aria-hidden="true"><use href="#i-heart"/></svg>
             دعم المطور
           </button>
         </div>
-        <a class="nav-link nav-link-pill" href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
-          azzubair.ly
-          <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
-        </a>
+        <button type="button" class="nav-link text-size-toggle" data-text-toggle aria-pressed="false">
+          <span data-text-toggle-label>تكبير النص</span>
+        </button>
       </nav>
     </header>
 
@@ -142,20 +141,16 @@
           <span class="eyebrow-sep" aria-hidden="true">·</span>
           <span>آخر تحقق <time datetime="2026-12-25" data-verified-date>25 ديسمبر 2026</time></span>
         </p>
-        <h1 id="hero-title">دليل صيدليات طبرق <em>وتقييمات الزوار.</em></h1>
+        <h1 id="hero-title">دليل صيدليات طبرق <em>بأرقامها وعناوينها.</em></h1>
         <p class="lede">
-          <span data-meta="count">157</span> صيدلية في طبرق، بعناوينها وأرقام التواصل المنشورة عنها وصفحاتها على فيسبوك.
-          ولكل صيدلية تقييم رقمي من الزوار وفق أربعة معايير، دون تعليقات نصية.
+          <span data-meta="count">157</span> صيدلية في طبرق، مع العنوان ورقم التواصل وصفحة فيسبوك إن وُجدت.
+          ابحث عن الصيدلية القريبة منك، واتصل بها، واطّلع على تقييم الزوار.
         </p>
         <div class="hero-actions">
           <a class="btn btn-amber" href="#finder" id="hero-browse">
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            تصفّح الدليل
+            ابحث عن صيدلية
           </a>
-          <button class="btn btn-ghost" type="button" data-open-suggest>
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            اقترح صيدلية
-          </button>
         </div>
         <dl class="hero-stats" aria-label="أرقام الدليل">
           <div>
@@ -208,29 +203,35 @@
     <section class="finder" id="finder" aria-label="البحث والتصفية">
       <div class="container finder-inner">
         <div class="search-row">
-          <div class="search-box">
-            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <label class="sr-only" for="search">ابحث في الدليل</label>
-            <input id="search" type="search" placeholder="ابحث بالاسم، المنطقة، أو رقم الهاتف" autocomplete="off" spellcheck="false" enterkeyhint="search">
-            <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            <button type="button" id="search-clear" class="clear-btn" aria-label="مسح البحث" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-            </button>
+          <div class="finder-field finder-field--search">
+            <label class="finder-label" for="search">ابحث بالاسم أو المنطقة أو رقم الهاتف</label>
+            <div class="search-box">
+              <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="search" type="search" placeholder="مثال: صيدلية النور أو حي الزهور" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button type="button" id="search-clear" class="clear-btn" aria-label="مسح البحث" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="select-box">
-            <label class="sr-only" for="area-select">تصفية حسب المنطقة</label>
-            <select id="area-select">
-              <option value="">كل المناطق</option>
-            </select>
+          <div class="finder-field">
+            <label class="finder-label" for="area-select">المنطقة</label>
+            <div class="select-box">
+              <select id="area-select">
+                <option value="">كل المناطق</option>
+              </select>
+            </div>
           </div>
-          <div class="select-box">
-            <label class="sr-only" for="sort-select">ترتيب النتائج</label>
-            <select id="sort-select">
-              <option value="alpha">الترتيب: الأبجدي</option>
-              <option value="visitor-rating">الأعلى تقييمًا للزوار</option>
-              <option value="visitor-count">الأكثر تقييمًا للزوار</option>
-              <option value="google">الأعلى تقييمًا على جوجل</option>
-            </select>
+          <div class="finder-field">
+            <label class="finder-label" for="sort-select">ترتيب النتائج</label>
+            <div class="select-box">
+              <select id="sort-select">
+                <option value="alpha">الأبجدي</option>
+                <option value="visitor-rating">الأعلى تقييمًا للزوار</option>
+                <option value="visitor-count">الأكثر تقييمًا للزوار</option>
+                <option value="google">الأعلى تقييمًا على جوجل</option>
+              </select>
+            </div>
           </div>
         </div>
         <div class="chips" role="group" aria-label="تصفية سريعة">
@@ -273,8 +274,8 @@
       <div class="suggest-band-card">
         <div class="suggest-band-copy">
           <p class="suggest-kicker">إضافة إلى الدليل</p>
-          <h2 id="suggest-band-title">إضافة صيدلية غير مدرجة</h2>
-          <p>إذا كانت هناك صيدلية في طبرق لا تظهر في الدليل، يمكن إرسال اسمها ومنطقتها ورقم التواصل إن توفر لمراجعتها قبل الإضافة.</p>
+          <h2 id="suggest-band-title">صيدلية غير موجودة في الدليل؟</h2>
+          <p>تأكد أولًا من عدم وجودها في القائمة أعلاه، ثم أرسل اسمها ومنطقتها ورقم التواصل إن توفر لمراجعتها قبل الإضافة.</p>
         </div>
         <button type="button" class="btn btn-amber" data-open-suggest>
           <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -299,10 +300,6 @@
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
             دليل طبرق
           </a>
-          <button type="button" data-open-suggest>
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            اقترح صيدلية
-          </button>
           <a href="mailto:contact@azzubair.ly?subject=%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D9%86%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA%20%D8%B7%D8%A8%D8%B1%D9%82">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             طلب نسخة Excel أو CSV
@@ -313,10 +310,6 @@
               دعم المطور
             </button>
           </div>
-          <a href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
-            azzubair.ly
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -432,6 +425,14 @@
             <label for="suggest-notes">ملاحظات <span class="field-opt">اختياري</span></label>
             <textarea id="suggest-notes" name="notes" rows="3" maxlength="500" placeholder="أي تفاصيل تساعدنا في التحقق من الصيدلية"></textarea>
           </div>
+        </div>
+        <div class="suggest-duplicates">
+          <p class="suggest-duplicate-note" id="suggest-duplicate-note">اكتب اسم الصيدلية أولًا؛ سنعرض لك أي صيدلية مشابهة مدرجة في الدليل.</p>
+          <div class="suggest-matches" id="suggest-matches" aria-live="polite" hidden></div>
+          <label class="suggest-confirm" for="suggest-confirm">
+            <input type="checkbox" id="suggest-confirm" name="confirm_not_listed">
+            <span>أتأكد أن هذه الصيدلية غير موجودة في الدليل.</span>
+          </label>
         </div>
         <p class="rate-note">
           <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>

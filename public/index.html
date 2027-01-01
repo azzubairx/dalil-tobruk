@@ -37,7 +37,8 @@
   <link rel="preload" href="fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261226b">
+  <link rel="stylesheet" href="styles.css?v=20261230">
+  <script defer src="ui.js?v=20261230"></script>
   <script defer src="hub.js"></script>
   <script defer src="support.js?v=20261226b"></script>
 </head>
@@ -119,10 +120,9 @@
             دعم المطور
           </button>
         </div>
-        <a class="nav-link nav-link-pill" href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
-          azzubair.ly
-          <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
-        </a>
+        <button type="button" class="nav-link text-size-toggle" data-text-toggle aria-pressed="false">
+          <span data-text-toggle-label>تكبير النص</span>
+        </button>
       </nav>
     </header>
 
@@ -134,19 +134,15 @@
           <span class="eyebrow-sep" aria-hidden="true">·</span>
           <span>محدّث بتاريخ <time datetime="2026-12-25" data-verified-date>25 ديسمبر 2026</time></span>
         </p>
-        <h1 id="hub-title">كل ما تحتاجه في طبرق، <em>في مكان واحد.</em></h1>
+        <h1 id="hub-title">دليل طبرق <em>لخدمات المدينة.</em></h1>
         <p class="lede">
-          أدلة مستقلة ومختصرة للمدينة. ابدأ بدليل صيدليات طبرق بأرقام التواصل وتقييمات الزوار،
+          ابدأ بدليل صيدليات طبرق: العناوين، أرقام التواصل، وتقييمات الزوار.
           وأدلة العيادات والمحلات والخدمات تصل تباعًا.
         </p>
         <div class="hero-actions">
           <a class="btn btn-amber" href="pharmacies/">
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            تصفّح دليل الصيدليات
-          </a>
-          <a class="btn btn-ghost" href="pharmacies/?suggest=1">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            اقترح صيدلية
+            افتح دليل الصيدليات
           </a>
         </div>
         <dl class="hero-stats hub-stats" aria-label="أرقام دليل طبرق">
@@ -302,20 +298,12 @@
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
             دليل الصيدليات
           </a>
-          <a href="pharmacies/?suggest=1">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            اقترح صيدلية
-          </a>
           <div class="support-menu" data-support-menu>
             <button type="button" class="support-trigger" data-support-trigger>
               <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
               دعم المطور
             </button>
           </div>
-          <a href="https://azzubair.ly" target="_blank" rel="noopener noreferrer">
-            azzubair.ly
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
         </nav>
       </div>
       <div class="footer-bottom">
